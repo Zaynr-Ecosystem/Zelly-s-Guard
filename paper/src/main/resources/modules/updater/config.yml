@@ -1,0 +1,30 @@
+# Copyright (c) 2026 Zar
+#
+# This file is part of Zelly's Guard <https://github.com/Zaynr-Ecosystem/Zelly-s-Guard>.
+#
+# Zelly's Guard is free software: you can redistribute it and/or modify it
+# under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version. It is distributed WITHOUT ANY
+# WARRANTY. See the LICENSE file at the root of this repository.
+
+# Checks the release tags on GitHub and tells the console and admins. Never downloads anything.
+# Requires a full server restart.
+# Type: boolean. Default: false. Allowed values: true, false. Recommended: true on a server with internet access.
+enabled: true
+
+# Check shortly after the server starts.
+# Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+check_on_start: true
+
+# Hours between later checks. 0 = only the start check.
+# Type: integer. Default: 24. Allowed values: 0-720. Recommended: 24.
+check_interval_hours: 24
+
+# GitHub repository whose release tags are compared with this version.
+# Type: text, owner/name. Default: "Zaynr-Ecosystem/Zelly-s-Guard". Allowed values: any public repository. Recommended: the default.
+repository: "Zaynr-Ecosystem/Zelly-s-Guard"
+
+# Tell players with zguard.admin about a newer version when they join.
+# Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+notify_admins: true

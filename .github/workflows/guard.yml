@@ -1,0 +1,114 @@
+# Copyright (c) 2026 Zar
+#
+# This file is part of Zelly's Guard <https://github.com/Zaynr-Ecosystem/Zelly-s-Guard>.
+#
+# Zelly's Guard is free software: you can redistribute it and/or modify it
+# under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version. It is distributed WITHOUT ANY
+# WARRANTY. See the LICENSE file at the root of this repository.
+
+name: Guard CI
+
+on:
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - '**.md'
+      - '.gitignore'
+  pull_request:
+    branches: [ main ]
+    paths-ignore:
+      - '**.md'
+      - '.gitignore'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  build-and-test:
+    name: Build and Test
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Install Python dependencies
+        run: pip install pyyaml
+
+      - name: Check source code compliance
+        run: python3 .github/scripts/check_sources.py
+
+      - name: Compile and run test suite
+        run: ./gradlew build --no-daemon
+
+      - name: Run Python script tests
+        run: python3 -m unittest discover -s .github/scripts -p "test_*.py" -v
+
+      - name: Resolve server matrix
+        id: matrix
+        run: |
+          cd .github/scripts
+          echo "matrix=$(python3 -c 'import json, server_smoke as s; print(json.dumps(s.matrix(s.declared_versions(open("../../gradle.properties").read()))))')" >> "$GITHUB_OUTPUT"
+
+      - name: Upload compiled plugin artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZellysGuard-jar
+          path: paper/build/libs/ZellysGuard-*.jar
+
+  diagnostics:
+    name: Real server ${{ matrix.project }} ${{ matrix.version }}
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.build-and-test.outputs.matrix) }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Download compiled plugin artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ZellysGuard-jar
+          path: dist
+
+      - name: Run diagnostics on a real server
+        run: |
+          echo "| Project | Version | Result |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| --- | --- | --- |" >> "$GITHUB_STEP_SUMMARY"
+          set +e
+          python3 .github/scripts/server_smoke.py --jar "$(ls dist/ZellysGuard-*.jar)" --project "${{ matrix.project }}" --version "${{ matrix.version }}" --java "$JAVA_HOME/bin/java" --workdir build/server --summary "$GITHUB_STEP_SUMMARY"
+          code=$?
+          if [ "$code" = "3" ]; then echo "::notice::${{ matrix.project }} ${{ matrix.version }} skipped, no server build"; exit 0; fi
+          exit $code
+
+      - name: Upload server console log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: server-${{ matrix.project }}-${{ matrix.version }}
+          path: build/server/console.log

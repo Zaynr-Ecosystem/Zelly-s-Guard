@@ -1,0 +1,169 @@
+# Copyright (c) 2026 Zar
+#
+# This file is part of Zelly's Guard <https://github.com/Zaynr-Ecosystem/Zelly-s-Guard>.
+#
+# Zelly's Guard is free software: you can redistribute it and/or modify it
+# under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version. It is distributed WITHOUT ANY
+# WARRANTY. See the LICENSE file at the root of this repository.
+
+config-version: 3
+
+# Language code of the active translation file (en, es). Ignored while nexus.follow_language is on
+# and Zelly's Nexus is installed.
+language_file: "es"
+
+# Chat message look. The prefix is MiniMessage; leave it empty to hide it.
+theme:
+  prefix: "<#8FD3FF>[ZG]</#8FD3FF>"
+  # Hex colours (RRGGBB) of each message role.
+  colors:
+    text: "F2F2F2"
+    muted: "B0B0B8"
+    success: "8FEDB7"
+    warning: "FFE08A"
+    error: "FF8A8A"
+    highlight: "FFB38A"
+    accent: "8FD3FF"
+
+# Where each message appears: chat, actionbar, title or none. /zg messages delivery edits it in game.
+messages:
+  delivery:
+    # Channel of each kind of message
+    kinds:
+      denied: actionbar
+      notice: actionbar
+      cooldown: actionbar
+      result: chat
+      error: chat
+      info: chat
+    # One message with its own channel, as <message.key>: chat|actionbar|title|none
+    overrides: {}
+    # Same message to the same player on action bar or title at most once per window, in milliseconds
+    throttle_ms: 1500
+    # Title fade in, stay and fade out, in ticks
+    title_times:
+      fade_in: 5
+      stay: 40
+      fade_out: 10
+
+# Shown when a text is missing in every language file.
+fallback_string: "Unknown translation"
+
+# Add new texts to language files on start and refresh shipped texts you never edited, keeping edited ones.
+replace_translations: true
+
+# Widest row of buttons in vanilla dialogs. Buttons grow to fit their label up to this limit. 600 fits GUI Scale 3 on
+# 1920x1080; use 460 when your players play at GUI Scale 4.
+# Type: integer, pixels. Default: 600. Allowed values: 300 to 1000. Recommended: 600.
+dialog_max_row_width: 600
+
+# How dialog menus look. Changes apply at once.
+dialog:
+  # Item pictures before button labels in vanilla dialogs.
+  sprites: true
+  # Clients older than this protocol see no pictures. 773 is Minecraft 1.21.9.
+  sprite_min_protocol: 773
+  # Width of grid buttons in pixels (150-300). A row never passes dialog_max_row_width.
+  button_width: 220
+  # Every Guard dialog keeps one size, so the mouse does not travel between screens: the same row width
+  # (dialog_max_row_width) and two columns. Turn off to let each screen shrink to its content.
+  fixed_size: true
+  # Width of the text above the buttons, in pixels.
+  body_width: 400
+  # Entries shown on each page of a list; rounded up so each full page ends on a complete row.
+  page_size: 12
+  # Most characters a text box of the configuration editor accepts.
+  text_max_length: 256
+  # Visible lines of the boxes for lists, lore and messages.
+  text_lines: 4
+  # Colours of switches and values on buttons (hex).
+  colors:
+    "on": "#55FF55"
+    "off": "#AAAAAA"
+    number: "#55FFFF"
+    text: "#FFFF55"
+
+# Search box of the configuration editor and /zg config search <text>.
+config_search:
+  # Results on each page.
+  page_size: 12
+  # Characters needed before searching.
+  min_chars: 2
+  # Last changed settings remembered per admin until the server restarts (0 turns it off).
+  recent_size: 6
+
+# Bare /zg opens the user menu. false prints the help instead (menus stay available with /zg menu and /zg admin).
+use-menus: true
+
+# Use native forms for Bedrock players through Floodgate.
+bedrock_forms: true
+
+# Show the first-start setup notice to administrators.
+setup_notice: true
+
+# Apply the recommended setup on the next start, then reset this key to false.
+apply_recommended_on_start: false
+
+admin_tiers:
+  # Segment administrator capabilities by tier. When false, zguard.admin grants every capability.
+  enabled: false
+
+# Recommend installing BlockProt Reloaded for per-block protection.
+blockprot_recommendation: true
+
+# Default colorblind setting for new players.
+colorblind_default: false
+
+# Enable the admin prank tools. Off unless your server needs them.
+pranks_enabled: false
+
+# Personal data in text boxes players fill in (claim names, welcome and farewell texts).
+privacy:
+  pii:
+    # Show a reminder not to type real names, addresses, e-mails or phone numbers.
+    warn: true
+    # block = ask again, mask = replace with ***, off = no filter. The typed text is never logged.
+    mode: block
+    # A group of digits is a phone number from this many digits.
+    min_phone_digits: 7
+  # Let players (/zg mydata export) and admins (/zg data export) write the stored data of a player to data/exports/.
+  export_enabled: true
+  # Days to keep the lines of logs/data-deletions.log (0 keeps them forever). Old lines are removed daily.
+  audit_days: 365
+
+# Every call Guard makes to another server, and the switch that turns it off (list: /zg data network).
+network:
+  # Ask GitHub for newer releases (api.github.com). Applies on /zg reload.
+  update_checks: true
+  # Anonymous bStats statistics (bstats.org). Applies on restart. bStats also has its own switch in plugins/bStats/config.yml.
+  metrics_enabled: true
+
+# What the server console may do with /zg config: full (modules and settings), toggles (list,
+# enable, disable and read only) or off. Players with the admin permission are not affected.
+console_control: "full"
+
+logs:
+  # Days to keep the daily files in logs/ (reloads, migrations); older files are deleted on start.
+  keep_days: 14
+  # Also write detailed lines to logs/debug/. Turn on only while diagnosing a problem.
+  debug: false
+
+backups:
+  # How many timestamped folders to keep in backups/ (created before each data migration).
+  keep: 10
+
+nexus:
+  # Use the language selected in Zelly's Nexus when it is installed (applied on start and on /zg reload).
+  # While on, it wins over language_file. Picking a language with /zg lang turns it off.
+  follow_language: true
+  integrate_command_and_menu: true
+
+# Automatic configuration and module reloading on file change.
+# When enabled, the plugin watches configuration files and automatically hot-reloads
+# without requiring /zg reload or full server restarts.
+auto_reload:
+  enabled: true
+  check_interval_seconds: 3
+  notify_admins: true

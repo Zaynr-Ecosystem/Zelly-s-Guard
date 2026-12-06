@@ -1,0 +1,70 @@
+# Copyright (c) 2026 Zar
+#
+# This file is part of Zelly's Guard <https://github.com/Zaynr-Ecosystem/Zelly-s-Guard>.
+#
+# Zelly's Guard is free software: you can redistribute it and/or modify it
+# under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version. It is distributed WITHOUT ANY
+# WARRANTY. See the LICENSE file at the root of this repository.
+
+# Death graves and recovery settings
+# Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+enabled: true
+
+# Minutes before an unopened grave breaks and drops its items and experience on the ground. 0 = never.
+# Type: integer, minutes. Default: 60. Allowed values: 0-1440. Recommended: 60.
+expiration_minutes: 60
+
+# Percentage of experience points preserved in the grave upon death (0 - 100)
+# Type: integer. Default: 80. Allowed values: 0-100. Recommended: 80.
+retain_xp_percent: 80
+
+# Give the player a compass pointing directly to their death location
+# Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+give_compass: true
+
+# Spawn a floating hologram above the grave showing the owner's name
+# Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+hologram: true
+
+block:
+  # Place a real grave block where the player died (the hologram stays above it)
+  # Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+  enabled: true
+  # Block on top of the grave
+  # Type: text, any block material. Default: "PLAYER_HEAD". Allowed values: any block material. Recommended: "PLAYER_HEAD".
+  material: "PLAYER_HEAD"
+  # Block under the grave block; leave it empty for no base
+  # Type: text, any block material. Default: "MOSSY_COBBLESTONE". Allowed values: any block material or "". Recommended: "MOSSY_COBBLESTONE".
+  base: "MOSSY_COBBLESTONE"
+
+compass_menu:
+  # Sneak and right-click with the grave compass to open the grave menu
+  # Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+  enabled: true
+
+path:
+  # Offer a particle trail from the player to the grave in the grave menu
+  # Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+  enabled: true
+  # Seconds the trail stays visible
+  # Type: integer, seconds. Default: 10. Allowed values: 1 to 120. Recommended: 10.
+  duration_seconds: 10
+  # Particle used to draw the trail
+  # Type: text, any Bukkit particle name. Default: "END_ROD". Allowed values: any particle without extra data. Recommended: "END_ROD".
+  particle: "END_ROD"
+  # Longest stretch of trail drawn in front of the player
+  # Type: integer, blocks. Default: 48. Allowed values: 4 to 256. Recommended: 48.
+  length_blocks: 48
+
+teleport:
+  # Offer teleporting to the grave in the grave menu (needs zguard.graves.teleport)
+  # Type: boolean. Default: false. Allowed values: true, false. Recommended: false.
+  enabled: false
+  # Experience levels a teleport costs
+  # Type: integer. Default: 0. Allowed values: 0 to 1000. Recommended: 0.
+  cost_levels: 0
+  # Seconds before the same player can teleport to a grave again
+  # Type: integer, seconds. Default: 300. Allowed values: 0 to 86400. Recommended: 300.
+  cooldown_seconds: 300

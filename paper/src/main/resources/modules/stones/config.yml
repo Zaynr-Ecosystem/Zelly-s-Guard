@@ -1,0 +1,60 @@
+# Copyright (c) 2026 Zar
+#
+# This file is part of Zelly's Guard <https://github.com/Zaynr-Ecosystem/Zelly-s-Guard>.
+#
+# Zelly's Guard is free software: you can redistribute it and/or modify it
+# under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version. It is distributed WITHOUT ANY
+# WARRANTY. See the LICENSE file at the root of this repository.
+
+# Protection stones module configuration.
+# Placing a tagged protection stone creates an automatic cubic claim for the player.
+# Give stones with /zg stone give, or from the Protection Stones menu.
+
+# Whether the protection stones module is active. Requires a full server restart.
+# Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+enabled: true
+
+# Version of this file's layout. Do not edit.
+config_version: 2
+
+# Only a stone item given by this plugin creates a protected area, so mined ores never do.
+# Set to false to restore the old behaviour: any block of a stone material creates one.
+# Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+require_tag: true
+
+# Breaking a protection stone drops its item again. The block never drops ore.
+# Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+drop_on_break: true
+
+# Maximum number of active protection stones one player can place simultaneously.
+# Type: integer. Default: 5. Allowed values: 1-1000. Recommended: 5.
+max_per_player: 5
+
+# The stones. Each one needs its own block (material) and radius [x, y, z] (x and z 1-256, y 1-512).
+# name and lore are MiniMessage overrides; leave them empty to use the language files.
+# glow shows the enchantment glint. price above 0 allows /zg stone buy when an economy is installed.
+# item_model (optional) is a resource pack model written as namespace:key.
+tiers:
+  small:
+    material: COAL_ORE
+    radius: [10, 10, 10]
+    name: ""
+    lore: []
+    glow: true
+    price: 0
+  medium:
+    material: IRON_ORE
+    radius: [20, 20, 20]
+    name: ""
+    lore: []
+    glow: true
+    price: 0
+  large:
+    material: DIAMOND_ORE
+    radius: [40, 40, 40]
+    name: ""
+    lore: []
+    glow: true
+    price: 0

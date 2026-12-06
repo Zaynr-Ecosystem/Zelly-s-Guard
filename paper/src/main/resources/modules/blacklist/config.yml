@@ -1,0 +1,21 @@
+# Copyright (c) 2026 Zar
+#
+# This file is part of Zelly's Guard <https://github.com/Zaynr-Ecosystem/Zelly-s-Guard>.
+#
+# Zelly's Guard is free software: you can redistribute it and/or modify it
+# under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version. It is distributed WITHOUT ANY
+# WARRANTY. See the LICENSE file at the root of this repository.
+
+# Whether the blacklist module is active. Requires a full server restart.
+# Type: boolean. Default: false. Allowed values: true, false. Recommended: false.
+enabled: true
+
+# Notify staff members when a player attempts to use a blacklisted block
+# Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+notify_admins: true
+
+# Material names blocked by the blacklist module
+# Type: string_list. Default: []. Allowed values: Bukkit Material names.
+denied_blocks: []

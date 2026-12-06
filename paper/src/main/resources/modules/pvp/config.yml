@@ -1,0 +1,26 @@
+# Copyright (c) 2026 Zar
+#
+# This file is part of Zelly's Guard <https://github.com/Zaynr-Ecosystem/Zelly-s-Guard>.
+#
+# Zelly's Guard is free software: you can redistribute it and/or modify it
+# under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version. It is distributed WITHOUT ANY
+# WARRANTY. See the LICENSE file at the root of this repository.
+
+# Player versus Player (PvP) toggles
+# Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+enabled: true
+
+# Default PvP state for new players joining the server
+# Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+default_enabled: true
+
+# Cooldown in seconds before a player can toggle PvP mode again (/zg pvp)
+# Type: integer. Default: 30. Allowed values: 0-600. Recommended: 30.
+toggle_cooldown_seconds: 30
+
+# Minutes after a player's first join during which nobody can hurt them in PvP and they cannot hurt others.
+# Players can end it early with /zg pvp newbie off. 0 turns newbie protection off.
+# Type: integer. Default: 0. Allowed values: 0-10080. Recommended: 10.
+newbie_protection_minutes: 0

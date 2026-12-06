@@ -1,0 +1,2038 @@
+# Copyright (c) 2026 Zar
+#
+# This file is part of Zelly's Guard <https://github.com/Zaynr-Ecosystem/Zelly-s-Guard>.
+#
+# Zelly's Guard is free software: you can redistribute it and/or modify it
+# under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version. It is distributed WITHOUT ANY
+# WARRANTY. See the LICENSE file at the root of this repository.
+
+prefix: '[Zelly''s Guard]'
+boot:
+  version: Zelly's Guard v%s
+  build: 'Compilación de %s: %s compiladas, %s publicadas'
+  platform: Minecraft 26.x (familia Paper)
+  language: 'Idioma: Español'
+  tagline: Protección integral para Paper y Folia
+  mojang_notice: 'No es un producto oficial de Minecraft. No está aprobado por Mojang ni por Microsoft ni asociado con ellos.'
+  detecting: Detectando integraciones...
+  manager: (ModuleManager) -> Habilitando manager...
+  summary: '%s/%s módulos cargados en %sms (%s desactivados, %s fallidos)'
+  network_title: 'Conexiones salientes (una sola lista para todos los plugins de Zaynr)'
+  network_sends: 'envía: %s'
+  module_failed: El módulo %s no pudo iniciarse
+  group_land: 'Terreno y protección'
+  group_combat: 'Combate y PvP'
+  group_world: 'Mundo y seguridad'
+  group_admin: 'Administración y herramientas'
+  group_other: 'Otros'
+status:
+  loaded_in: cargado en %sms
+  disabled: desactivado
+  failed: fallido
+  found: encontrado
+  not_found: no encontrado
+  "on": ACTIVADO
+  "off": DESACTIVADO
+state:
+  enabled: Activado
+  disabled: Desactivado
+plugin:
+  disabled: Zelly's Guard desactivado.
+update:
+  available: 'Zelly''s Guard %s está disponible: %s'
+  check_failed: 'No se pudo comprobar si hay actualizaciones (%1$s). Desactiva la comprobación con network.update_checks si este servidor no tiene internet.'
+  uptodate: Zelly's Guard %s está actualizado.
+  no_releases: 'Zelly''s Guard %s: todavía no hay versiones públicas con las que comparar.'
+config:
+  invalid: '%s en %s tiene un valor no válido (%s); usando el valor predeterminado
+    %s.'
+  added: Se añadieron %s claves faltantes a %s.
+  saved: Guardado %s = %s.
+  restart_required: '%s surtirá efecto tras reiniciar el servidor.'
+config_cli:
+  usage: 'Uso: /zg config modules | enable <módulo> | disable <módulo> | get <módulo> [ajuste] | set <módulo> <ajuste> <valor>'
+  module: '%s: %s'
+  toggled: 'El módulo ''%s'' está ahora %s.'
+  value: '%s %s = %s'
+  saved: '%s: %s cambiado a %s.'
+  unknown_module: 'No existe el módulo ''%s''. Míralos con /zg config modules.'
+  unknown_key: '''%s'' no tiene el ajuste ''%s''. Míralos con /zg config get %s.'
+  bad_value: '''%s'' no vale para %s. Valor esperado como: %s.'
+  no_switch: 'El módulo ''%s'' no se puede activar ni desactivar. Cambia sus ajustes con /zg config set.'
+  blocked: 'El control desde consola está limitado: cambia console_control en config.yml (full, toggles u off).'
+  'on': 'activado'
+  'off': 'desactivado'
+storage:
+  connected: Almacenamiento listo (%s).
+  failed: 'No se pudo iniciar el almacenamiento: %s'
+  retry: 'Falló la escritura en la base de datos, reintentando en %ss: %s'
+  unwritten: '%s escrituras en cola no pudieron guardarse antes del apagado.'
+link:
+  nexus_found: Zelly's Nexus detectado, enlace activo.
+  nexus_absent: Zelly's Nexus no está instalado, ejecutando en modo independiente.
+  nexus_opened: Interfaz de Nexus abierta.
+cmd:
+  no_permission: Sin permiso. Pide acceso a un admin o usa /zg help.
+  auth_required: Debes autenticarte primero antes de usar Zelly's Guard.
+  dialogs_unavailable: 'Este servidor no puede mostrar menús. Actualiza Paper a la última versión o pon use-menus: false en config.yml y usa los comandos /zg.'
+  players_only: Solo los jugadores pueden usar esto.
+  unknown: Subcomando desconocido. Usa /zg help.
+  lock_moved: 'Los bloqueos ahora los gestiona BlockProt Reloaded. Usa /zg blockprot o sus comandos.'
+  reloaded: Configuración recargada en %sms.
+  usage: 'Uso: %s'
+  subcommands: 'Subcomandos:'
+  none: Ninguno
+  recommended_applied: La configuración recomendada de %s se ha aplicado.
+  recommended_already: La configuración recomendada de %s ya estaba aplicada. Usa
+    force para aplicarla de nuevo.
+  recommended_undone: Se han restaurado los valores guardados antes de la configuración
+    recomendada de %s.
+  recommended_nothing: No hay nada que deshacer para %s.
+  recommended_unknown: Destino desconocido %s. Usa all, config, modules o el nombre
+    de un módulo.
+  recommended_failed: La configuración recomendada de %s no se ha podido aplicar.
+    Revisa la consola.
+  recommended_restart: Hace falta reiniciar el servidor para que los cambios surtan
+    efecto.
+  recommended_usage: 'Uso: %s'
+  recommended_cascade: 'También se ejecutó la configuración recomendada (%s) en: %s'
+  dialogs_old_client: 'Tu versión de Minecraft no puede mostrar menús; necesitan la 1.21.6 o más reciente. Usa los comandos /zg, por ejemplo /zg claim members.'
+setup:
+  guide_title: 'Zelly''s Guard - Guía de primer inicio'
+  guide_step_1: '%s módulos recomendados están desactivados.'
+  guide_step_2: 'Revisa cada módulo en plugins/ZellysGuard/config.yml o en plugins/ZellysGuard/modules/<module>/config.yml.'
+  guide_step_3: 'Aplica la configuración recomendada:'
+  guide_step_4: 'Documentación:'
+  guide_click: 'Haz clic para ejecutar este comando'
+  guide_open: 'Haz clic para abrir la documentación'
+dialog:
+  module_help: '¿Qué es esto?'
+  search_title: 'Resultados'
+  search_field: 'Nombre o palabra de la opción'
+  search_button: 'Buscar'
+  search_hint: 'Escribe parte de un nombre, clave o descripción. Valen los dos idiomas.'
+  search_count: 'Resultados de "%2$s": %1$s'
+  search_empty: 'Sin resultados. Prueba una palabra más corta.'
+  search_short: 'Escribe al menos %s caracteres.'
+  search_recent: 'Recientes'
+  search_recent_tip: 'Las últimas opciones que cambiaste, hasta reiniciar el servidor.'
+  search_no_recent: 'Aún no has cambiado ninguna opción.'
+  search_console: '%s = %s'
+  search_usage: 'Uso: /zg config search <texto>'
+  form_edit: 'Editar esta página'
+  form_edit_tip: 'Cambia los interruptores, números y listas de esta página y guárdalos a la vez.'
+  form_body: 'Nada cambia hasta que pulses Guardar.'
+  value_long: 'ver detalle'
+  value_entries: '%s entradas'
+  close: Cerrar
+  back: Volver
+  home: Inicio
+  home_tip: Volver al menú principal
+  vanilla_menu: "Menú vanilla"
+  return_to: Volver a %s
+  return_previous: Volver a la pantalla anterior
+  previous: "◄ Anterior"
+  next: "Siguiente ►"
+  page: "Página %s de %s"
+  section_general: "General"
+  section_actions: "Acciones del módulo"
+  section_options: "Opciones"
+  section_overview: "Resumen"
+  section_use: "Usar"
+  section_protection: "Protección"
+  section_people: "Personas y acceso"
+  section_setup: "Configuración"
+  section_maintenance: "Mantenimiento"
+  section_danger: "Zona de peligro"
+  sections_hint: "Elige una sección para editar sus opciones."
+  section_count: "%s opciones en esta sección"
+  confirm_title: "Confirmar"
+  confirm_bulk: "Esto cambia muchos ajustes o recarga el plugin de una vez. ¿Continuar?"
+  empty_value: "(vacío)"
+  unit:
+    seconds: "Unidad: segundos"
+    minutes: "Unidad: minutos"
+    hours: "Unidad: horas"
+    days: "Unidad: días"
+    ticks: "Unidad: ticks (20 por segundo)"
+    blocks: "Unidad: bloques"
+    ms: "Unidad: milisegundos"
+    percent: "Unidad: porcentaje"
+  toggle_all_enable: "Activar todos"
+  toggle_all_disable: "Desactivar todos"
+  toggle_all_tip: "Activa o desactiva todos los módulos del plugin a la vez"
+  global_settings: "Ajustes Globales"
+  global_settings_tip: "Ajustes del núcleo, UI e idiomas"
+  apply_recommended: "Aplicar Recomendados"
+  apply_recommended_tip: "Aplica los valores recomendados a todos los módulos"
+  module_status_on: "● %s: ACTIVADO"
+  module_status_off: "○ %s: DESACTIVADO"
+  click_to_open: Clic para abrir
+  click_to_toggle: Clic para alternar
+  click_to_edit: Clic para editar
+  value_current: "Valor actual: %s"
+  save: Guardar
+  status: 'Estado: '
+  value_range: 'El valor debe estar entre %s y %s'
+  value_invalid_int: 'Número inválido: %s'
+  value_invalid_decimal: 'Decimal inválido: %s'
+  value_valid_options: 'Opciones validas: %s'
+  module_settings: 'Ajustes del módulo'
+  module_settings_tip: 'Edita todas las opciones de este módulo'
+data:
+  usage: 'Uso: /zg data (abre el menú), /zg data <view|export|delete> <jugador|uuid> [-y], /zg data network, /zg data purge'
+  purged: 'Se borraron %1$s archivos de registro y %2$s líneas de auditoría que superaban su tiempo de retención.'
+  exported: 'Se exportaron los datos de %1$s a %2$s.'
+  export_disabled: 'La exportación está desactivada. Un administrador puede activarla con privacy.export_enabled en /zg config.'
+  export_failed: 'No se pudieron leer o escribir los datos. Revisa la consola y ejecuta el comando otra vez.'
+  view_none: 'Guard no guarda nada de %1$s.'
+  view_header: 'Datos que Guard guarda de %1$s:'
+  view_name: 'Nombre de parcela: %1$s'
+  view_blocks: 'Bloques de parcela: %1$s ganados, %2$s de bonificación.'
+  view_regions: 'Regiones y parcelas de las que eres dueño o tienes confianza: %1$s.'
+  view_logs: 'Acciones registradas: %1$s (primera %2$s, última %3$s).'
+  view_graves: 'Tumbas: %1$s.'
+  delete_hint: 'Esto borra de forma permanente todo lo que Guard guardó sobre %1$s, incluidas sus parcelas y sus tumbas con los objetos. Confirma con %2$s'
+  delete_prompt: 'Nombre o UUID del jugador'
+  delete_confirm: '¿Borrar todo lo que Guard guardó sobre %1$s? Se eliminan sus parcelas y sus tumbas, con los objetos. No se puede deshacer.'
+  deleted: 'Datos de %1$s borrados: %2$s parcelas eliminadas, %3$s regiones editadas, %4$s tumbas eliminadas.'
+  audit: '%1$s borró los datos guardados de %2$s.'
+  unknown_player: 'Guard no conoce a ningún jugador llamado %1$s. Usa su UUID.'
+  invalid_name: 'Escribe un nombre o UUID de jugador, sin espacios.'
+  failed: 'No se pudieron borrar los datos del jugador. Revisa la consola y repite el comando.'
+
+network:
+  title: 'Conexiones salientes'
+  header: 'Conexiones salientes de Guard. Una llamada solo se hace mientras su interruptor está activado:'
+  boot_header: 'Conexiones salientes:'
+  footer: 'Desactiva un interruptor en /zg config (network). Nada más sale de este servidor.'
+  line: '%1$s (%2$s): %3$s. Envía: %4$s. Interruptor: %5$s'
+  'on': 'ACTIVADA'
+  'off': 'DESACTIVADA'
+  fixed: 'siempre activa'
+  no_switch: 'ninguno (Paper carga las bibliotecas)'
+  call:
+    updater:
+      name: 'Búsqueda de actualizaciones'
+      sends: 'una petición de la lista pública de versiones, nada de los jugadores'
+    metrics:
+      name: 'Estadísticas de bStats'
+      sends: 'estadísticas anónimas del servidor y del plugin, sin nombres ni direcciones de jugadores'
+    database:
+      name: 'Base de datos remota'
+      sends: 'todo lo que Guard guarda, al servidor que elegiste, solo con almacenamiento mysql'
+    libraries:
+      name: 'Descarga de bibliotecas'
+      sends: 'nada sobre ti; Paper descarga los controladores de base de datos una vez y los conserva'
+
+privacy:
+  title: 'Privacidad y datos de jugadores'
+  hub_tip: 'Conexiones salientes, y ver, exportar, depurar o borrar los datos que guarda Guard.'
+  body: 'Qué guarda Guard, durante cuánto tiempo y qué envía fuera se explica en la página Privacidad de la wiki.'
+  network: 'Conexiones salientes'
+  network_tip: 'Cada llamada que Guard hace a otro servidor y el interruptor que la desactiva.'
+  view: 'Ver datos de un jugador'
+  view_tip: 'Muestra en el chat lo que Guard guardó de un jugador, conectado o no.'
+  export: 'Exportar datos de un jugador'
+  export_tip: 'Escribe lo que Guard guardó de un jugador en un archivo de data/exports/.'
+  purge: 'Depurar datos caducados ahora'
+  purge_tip: 'Borra archivos de registro y líneas de auditoría que superan su tiempo de retención y muestra cuántos.'
+
+mydata:
+  usage: 'Uso: /zg mydata [view|export]'
+  title: 'Mis datos'
+  tip: 'Mira lo que Guard guardó de ti y expórtalo a un archivo.'
+  export: 'Exportar mis datos'
+  export_tip: 'Escribe tus datos en un archivo de data/exports/ que el operador del servidor puede entregarte.'
+  exported: 'Tus datos se escribieron en %1$s. Pide el archivo al operador del servidor.'
+  footer: 'Solo un administrador puede borrarlos: pídeselo al operador del servidor.'
+
+hub:
+  data: 'Borrar datos de jugador'
+  data_tip: 'Borra todo lo que Guard guardó sobre un jugador, conectado o no. No se puede deshacer.'
+  worlds: 'Mundos'
+  worlds_tip: 'Perfiles de mundo: reglas, límites y qué mundo los usa'
+  stats:
+    claims: 'Bloques de parcela usados: %s / %s · Parcelas: %s'
+    stones: 'Piedras de protección: %s / %s'
+  placements:
+    open: Ubicaciones
+    tip: Tus parcelas y piedras de protección, con coordenadas y dimensión.
+    title: Tus ubicaciones
+    empty: Aún no tienes parcelas ni piedras de protección. Usa /zg help claim para aprender a reclamar terreno.
+    stone_row: '%s, %s, %s · %s'
+    claim_tip: Clic para abrir los ajustes de esta parcela.
+    stone_tip: Piedra de protección. Rómpela para liberar el área.
+  user:
+    title: Zelly's Guard
+    header: Tu protección de un vistazo.
+  admin:
+    title: Administración de Guard
+    header: Controles de protección del servidor.
+    open: Administración
+  config: Configuración
+  languages: Idiomas
+  languages_tip: Cambiar el archivo de idioma activo del plugin
+  nexus: Abrir Zelly's Nexus
+  regions: Regiones y claims
+  regions_tip: Inspecciona claims, miembros, flags y límites
+  stones: Piedras de protección
+  stones_tip: Consulta las piedras colocadas y sus límites
+  pranks: Centro de bromas
+  pranks_tip: Niveles de bromas interactivas y utilidades divertidas
+  blockprot: BlockProt Reloaded
+  blockprot_tip: Abre tu menú de bloqueos de BlockProt Reloaded
+  blockprot_admin_tip: Abre el menú de administración de BlockProt Reloaded
+  connected_section: 'Plugins conectados'
+  nexus_link: "Zelly's Nexus"
+  nexus_link_tip: "Conectado. Abre el menú de administración de Zelly's Nexus"
+  about: Acerca de Zelly's Guard
+  modules: Módulos
+  modules_tip: Qué módulos están activos, por grupos, y qué hace cada uno
+  version: 'Versión: %s'
+  project: Protección del ecosistema por Zar
+  close_tip: Salir del menú
+  admin_tip: Configuración del sistema, depuración y recarga
+  nexus_tip: Cambiar al menú del ecosistema Zelly's Nexus
+  reload: Recargar configuraciones
+  reload_tip: Recarga la configuración raíz y los archivos modulares
+  reload_run_tip: Haz clic para recargar
+  config_tip: Inspecciona y modifica los parámetros del sistema
+  back_tip: Volver al menú principal
+  integrations: Integraciones
+  integrations_tip: Plugins conectados y ecosistema
+  graves: Tumbas y Recuperación
+  graves_tip: Recuperar objetos y ubicar lugares de muerte
+  combat: Combate y PvP
+  combat_tip: Modo PvP personal y marcado en combate
+  logging: Registro de Acciones
+  logging_tip: Inspeccionar cambios de bloques y reversiones
+  antixray: Monitor Anti-Rayos X
+  antixray_tip: Reportes de sospecha y alertas de minería
+  blacklist: Bloques Restringidos
+  blacklist_tip: Prevenir colocación de bloques restringidos
+  debug: Diagnóstico
+  debug_tip: Ejecuta la autocomprobación de Guard y muestra el resultado en el chat
+  dialogs_available: 'Menús de diálogo: disponibles en este servidor.'
+  dialogs_missing: 'Menús de diálogo: no disponibles en este servidor. Actualiza Paper o pon use-menus: false en config.yml.'
+lang:
+  title: Idiomas
+  entry: '%s (%s%%)'
+  active: 'Idioma activo: %s'
+  enable_all: Activar todos
+  disable_all: Desactivar todos
+  replace: 'Actualizar archivos de idioma al iniciar: %s'
+  option_en: English (en)
+  option_en_tip: Cambiar idioma a Inglés
+  option_es: Español (es)
+  option_es_tip: Cambiar idioma a Español
+  option_other_tip: 'Cambia Guard al archivo de idioma "%s".'
+  invalid: 'Idioma no soportado ''%s''. Usa: en, es.'
+  following: 'Se sigue el idioma de Zelly''s Nexus. Al elegir un idioma aquí, Guard deja de seguirlo.'
+  follow_off: 'Guard ya no sigue el idioma de Nexus. Vuelve a activar nexus.follow_language en los ajustes.'
+editor:
+  title: 'Configuración: %s'
+  module: Módulo %s
+  value: Valor
+  invalid: 'Valor no válido para %s: %s'
+module:
+  integrations:
+    title: Integraciones
+    description: Conexiones con otros plugins y mods.
+    what: 'Detecta Zelly''s Nexus, Floodgate, PlaceholderAPI, LuckPerms y BlockProt Reloaded y conecta Guard con ellos.'
+    usage: '/zg integrations'
+    example: '/zg integrations'
+  updater:
+    title: Actualizaciones
+    description: "Avisa cuando hay una versión nueva."
+    what: "Compara esta versión con las etiquetas publicadas en GitHub y avisa en la consola y a los administradores. Nunca descarga nada."
+    usage: '/zg config updater'
+    example: '/zg config updater'
+  debug:
+    title: Diagnóstico
+    description: Autocomprobación y herramientas de depuración.
+    what: 'Ejecuta autocomprobaciones que dicen a un admin qué falla.'
+    usage: '/zg debug [run] [grupo]'
+    example: '/zg debug run persistence'
+  regions:
+    title: Regiones
+    description: Zonas protegidas con flags y miembros.
+    what: 'Los admins protegen zonas como el spawn y fijan con permisos qué se puede hacer dentro.'
+    usage: '/zg region <here|info|list|create|delete|flag|tp|sethome|show>'
+    example: '/zg region create spawn 30'
+  stones:
+    title: Piedras de protección
+    description: Bloques que protegen una zona al colocarse.
+    what: 'Un jugador coloca una piedra de protección y la zona de alrededor queda protegida.'
+    usage: '/zg stone [info|list|buy|give|tier]'
+    example: '/zg stone list'
+  claims:
+    title: Reclamos
+    description: Reclamos de jugadores hechos con la varita de pala dorada.
+    what: 'Los jugadores marcan dos esquinas con la pala de oro para proteger su terreno y eligen quién puede construir.'
+    usage: '/zg claim [menu|wand|list|trust|untrust|flags|abandon]'
+    example: '/zg claim trust Steve'
+  blacklist:
+    title: Bloques restringidos
+    description: Bloques que los jugadores no pueden colocar.
+    what: 'Impide que los jugadores coloquen los bloques de la lista.'
+    usage: '/zg blacklist [list|add <material>|remove <material>|menu]'
+    example: '/zg blacklist add TNT'
+  logging:
+    title: Registro de acciones
+    description: Historial de bloques, contenedores y chat con reversión.
+    what: 'Registra quién cambió bloques y contenedores para que un admin lo consulte y lo deshaga.'
+    usage: '/zg log <inspect|lookup|rollback|restore|apply|cancel|purge> [filtros]'
+    example: '/zg log lookup u:Steve t:2h'
+  combat:
+    title: Combate
+    description: Marca de combate y reglas anti-escape.
+    what: 'Marca a quien está luchando: bloquea comandos de huida y puede castigar la desconexión.'
+    usage: '/zg config combat'
+    example: '/zg config set combat tag_duration_seconds 20'
+  pvp:
+    title: PvP
+    description: Modo PvP personal y protección para novatos.
+    what: 'Cada jugador elige si otros pueden pelear contra él; los nuevos pueden empezar protegidos.'
+    usage: '/zg pvp [on|off|toggle|status|newbie|menu]'
+    example: '/zg pvp off'
+  graves:
+    title: Tumbas
+    description: Los objetos de la muerte se guardan en una tumba.
+    what: 'Al morir un jugador, sus objetos esperan en una tumba que puede volver a encontrar.'
+    usage: '/zg graves [list|info|locate|menu]'
+    example: '/zg graves list'
+  antixray:
+    title: Anti-Rayos X
+    description: Reportes de sospecha y alertas de minería.
+    what: 'Observa cómo minan los jugadores los minerales raros y avisa al equipo si hay patrones sospechosos. No oculta minerales.'
+    usage: '/zg antixray [reports|check <jugador>|reset <jugador>|menu]'
+    example: '/zg antixray check Steve'
+  database:
+    title: Base de datos
+    description: Almacenamiento SQLite o MySQL.
+    what: 'Dónde guarda Guard sus datos: SQLite (un archivo local) o MySQL. Los cambios se aplican tras reiniciar.'
+    usage: '/zg config database'
+    example: '/zg config get database storage.type'
+  worlds:
+    title: Mundos
+    description: Reglas de protección por mundo.
+    what: 'Da a los mundos elegidos sus propias reglas: PvP, parcelas, inventario, dificultad y más.'
+    usage: '/zg worlds [list|info|create|set|enable|disable]'
+    example: '/zg worlds list'
+debug:
+  pass: 'ÉXITO %s: %s'
+  fail: 'FALLO %s: %s'
+  finished: 'Diagnósticos de Guard finalizados: %s superados, %s fallidos (%s en total)'
+  unknown_group: Grupo de diagnósticos desconocido %s.
+config_sections:
+  network: "Conexiones salientes"
+  privacy: "Privacidad"
+  admin_tiers: "Niveles de admin"
+  auto_reload: "Recarga automática"
+  backups: "Copias"
+  logs: "Archivos de registro"
+  messages: "Mensajes"
+  nexus: "Zelly's Nexus"
+  theme: "Aspecto del chat"
+  tiers: "Tipos de piedra"
+  dialog: "Menús"
+  config_search: "Búsqueda"
+  protected_blocks: "Bloques protegidos"
+  block_locks: "Candados de bloques"
+  block: "Bloque"
+  blocks: "Bloques de claim"
+  borders: "Bordes"
+  compass_menu: "Menú de la brújula"
+  default_protection: "Protección por defecto"
+  greetings: "Saludos"
+  locate: "Localizar"
+  map_markers: "Marcadores de mapa"
+  names: "Nombres"
+  path: "Camino"
+  storage: "Almacenamiento"
+  teleport: "Teletransporte"
+  track: "Seguimiento"
+  trust: "Confianza"
+  wand: "Herramienta de claims"
+  worlds: "Mundos"
+config_keys:
+  updater__check_on_start:
+    label: "Buscar versión al arrancar"
+    description: "Busca una versión nueva poco después de arrancar el servidor"
+  updater__check_interval_hours:
+    label: "Horas entre comprobaciones"
+    description: "Horas entre comprobaciones posteriores; 0 solo comprueba al arrancar"
+  updater__repository:
+    label: "Repositorio de versiones"
+    description: "Repositorio de GitHub (dueño/nombre) cuyas etiquetas de versión se comparan"
+  updater__notify_admins:
+    label: "Avisar a administradores"
+    description: "Avisa al entrar a quien tenga zguard.admin si hay una versión nueva"
+  console_control:
+    label: 'Control desde la consola'
+    description: 'Lo que puede hacer la consola con /zg config: full (todo), toggles (sin set) u off (nada).'
+  theme_prefix:
+    label: 'Prefijo del chat'
+    description: "Prefijo de cada mensaje de chat (MiniMessage); vacío lo oculta"
+  theme_colors_text:
+    label: 'Color del chat: texto'
+    description: "Color hex (#RRGGBB) de el texto en el chat y los menús"
+  theme_colors_muted:
+    label: 'Color del chat: atenuado'
+    description: "Color hex (#RRGGBB) de el texto atenuado en el chat y los menús"
+  theme_colors_success:
+    label: 'Color del chat: éxito'
+    description: "Color hex (#RRGGBB) de los éxitos en el chat y los menús"
+  theme_colors_warning:
+    label: 'Color del chat: aviso'
+    description: "Color hex (#RRGGBB) de los avisos en el chat y los menús"
+  theme_colors_error:
+    label: 'Color del chat: error'
+    description: "Color hex (#RRGGBB) de los errores en el chat y los menús"
+  theme_colors_highlight:
+    label: 'Color del chat: destacado'
+    description: "Color hex (#RRGGBB) de los valores destacados en el chat y los menús"
+  theme_colors_accent:
+    label: 'Color del chat: acento'
+    description: "Color hex (#RRGGBB) de los detalles principales en el chat y los menús"
+  setup_notice:
+    label: 'Aviso de primer arranque'
+    description: "Los administradores ven el aviso inicial hasta aplicar la configuración recomendada o desactivar la clave"
+  apply_recommended_on_start:
+    label: 'Recomendados al arrancar'
+    description: "Aplica recommended all en el siguiente arranque y vuelve a false"
+  admin_tiers_enabled:
+    label: 'Niveles de administrador'
+    description: "Separa las capacidades de administración por nivel. En false, zguard.admin concede todas"
+  blockprot_recommendation:
+    label: 'Sugerir BPR'
+    description: "Muestra la recomendación de instalar BlockProt Reloaded cuando falta. Nunca controla el enlace cuando está presente"
+  colorblind_default:
+    label: 'Daltonismo por defecto'
+    description: "Modo daltónico por defecto"
+  network_update_checks:
+    label: 'Búsqueda de actualizaciones'
+    description: 'Pregunta a GitHub por versiones nuevas de Guard. Desactivado: Guard nunca contacta con api.github.com. Se aplica al recargar.'
+  network_metrics_enabled:
+    label: 'Estadísticas de bStats'
+    description: 'Envía estadísticas anónimas del servidor y del plugin a bstats.org. Desactivado: no se envía nada. Se aplica al reiniciar.'
+  privacy_export_enabled:
+    label: 'Permitir exportar datos'
+    description: 'Permite que jugadores y administradores escriban los datos guardados de un jugador en un archivo de data/exports/.'
+  privacy_audit_days:
+    label: 'Días de auditoría'
+    description: 'Días que se conservan las líneas de logs/data-deletions.log. 0 las conserva siempre. La unidad son días.'
+  privacy_pii_warn:
+    label: 'Avisar de datos personales'
+    description: 'Muestra un recordatorio para no escribir nombres reales, direcciones, correos ni teléfonos en las cajas de texto que rellenan los jugadores.'
+  privacy_pii_mode:
+    label: 'Filtro de datos personales'
+    description: 'Qué hacer con un correo o teléfono escrito en una caja de texto: bloquear (pedir de nuevo), ocultar (cambiar por ***) o desactivar.'
+  privacy_pii_min_phone_digits:
+    label: 'Dígitos de teléfono'
+    description: 'Un grupo de dígitos cuenta como teléfono desde esta cantidad de dígitos. La unidad son dígitos.'
+  pranks_enabled:
+    label: 'Bromas de administrador'
+    description: "Permite los comandos de broma de los administradores"
+  nexus_integrate_command_and_menu:
+    label: 'Unirse al menú de Nexus'
+    description: "Integra Guard en los menús y rutas de Zelly's Nexus cuando ambos están activos"
+  auto_reload_enabled:
+    label: 'Recargar archivos cambiados'
+    description: "Observa y recarga automáticamente archivos de configuración editados"
+  auto_reload_check_interval_seconds:
+    label: 'Revisión de archivos'
+    description: "Intervalo de comprobación en segundos del vigilante de archivos"
+  auto_reload_notify_admins:
+    label: 'Avisar al recargar'
+    description: "Avisa a los administradores cuando ocurre una recarga automática"
+  enabled:
+    label: 'Módulo activado'
+    description: "Interruptor del módulo; requiere reinicio"
+  alert_staff:
+    label: 'Avisar al equipo'
+    description: "Alerta al personal ante patrones mineros sospechosos"
+  suspicion_threshold:
+    label: 'Umbral de sospecha'
+    description: "Umbral de ratio de extracción sospechosa"
+  min_veins:
+    label: 'Vetas mínimas'
+    description: "Vetas distintas necesarias en la ventana antes de avisar"
+  window_minutes:
+    label: 'Ventana (minutos)'
+    description: "Minutos de la ventana en la que se compara minería y piedra picada"
+  tracked_ores:
+    label: 'Minerales vigilados'
+    description: "Minerales que vigila el anti rayos X"
+  notify_admins:
+    label: 'Avisar a administradores'
+    description: "Notifica a administradores ante bloqueos"
+  denied_blocks:
+    label: 'Bloques prohibidos'
+    description: "Lista de materiales restringidos"
+  tool_material:
+    label: 'Objeto de reclamo'
+    description: "Material de la pala de reclamo"
+  selection_corner_particle:
+    label: 'Partícula de esquinas'
+    description: "Partícula de selección de esquinas"
+  expiration_days:
+    label: 'Caducidad (días)'
+    description: "Días sin conexión tras los que caduca un claim; 0 nunca"
+  blocks_enabled:
+    label: 'Límite de bloques'
+    description: "Limita el tamaño de los claims con bloques de claim"
+  blocks_starting:
+    label: 'Bloques iniciales'
+    description: "Bloques de claim con los que empieza un jugador"
+  blocks_per_hour:
+    label: 'Bloques por hora'
+    description: "Bloques de claim ganados por hora de juego"
+  blocks_max_accrued:
+    label: 'Máximo de bloques ganados'
+    description: "Máximo de bloques de claim que se pueden ganar jugando"
+  trust_default_level:
+    label: 'Nivel de confianza inicial'
+    description: "Nivel de confianza que se concede si no se indica otro"
+  map_markers_enabled:
+    label: 'Marcas en el mapa'
+    description: "Muestra los claims en los mapas web compatibles"
+  map_markers_label:
+    label: 'Texto de la marca'
+    description: "Nombre de la capa de claims en el mapa"
+  map_markers_color:
+    label: 'Color de la marca'
+    description: "Color de los claims en el mapa (#RRGGBB)"
+  wand_remove_after_use:
+    label: 'Retirar objeto tras usarlo'
+    description: "Retira la herramienta de claims al confirmar o cancelar la selección"
+  wand_selection_action_bar:
+    label: 'Barra de selección'
+    description: "Muestra el tamaño de la selección sobre la barra de objetos"
+  names_max_length:
+    label: 'Nombre más largo'
+    description: "Caracteres máximos del nombre de un claim"
+  borders_duration_seconds:
+    label: 'Duración del borde (s)'
+    description: "Segundos que se ven los bordes de un claim"
+  borders_below:
+    label: 'Borde hacia abajo'
+    description: "Bloques que baja el borde desde el jugador"
+  borders_above:
+    label: 'Borde hacia arriba'
+    description: "Bloques que sube el borde desde el jugador"
+  borders_particle:
+    label: 'Partícula del borde'
+    description: "Partícula con la que se dibuja el borde"
+  borders_step:
+    label: 'Separación del borde'
+    description: "Separación en bloques entre partículas del borde"
+  borders_refresh_ticks:
+    label: 'Refresco del borde (ticks)'
+    description: "Ticks entre redibujados del borde (20 = 1 s)"
+  locate_duration_seconds:
+    label: 'Duración de localizar (s)'
+    description: "Segundos que dura la señal para localizar un claim"
+  locate_particle:
+    label: 'Partícula de localizar'
+    description: "Partícula de la señal de localización"
+  locate_step:
+    label: 'Separación de localizar'
+    description: "Separación en bloques entre partículas de la señal"
+  locate_refresh_ticks:
+    label: 'Refresco de localizar'
+    description: "Ticks entre redibujados de la señal (20 = 1 s)"
+  locate_corners:
+    label: 'Mostrar esquinas'
+    description: "Marca también las esquinas del claim al localizarlo"
+  greetings_enabled:
+    label: 'Saludos de reclamo'
+    description: "Permite mensajes de bienvenida y despedida en los claims"
+  greetings_max_length:
+    label: 'Saludo más largo'
+    description: "Caracteres máximos de un saludo"
+  greetings_allow_colors:
+    label: 'Colores en saludos'
+    description: "Permite colores en los saludos"
+  greetings_cooldown_seconds:
+    label: 'Pausa entre saludos'
+    description: "Segundos entre dos saludos al mismo jugador"
+  tag_duration_seconds:
+    label: 'Marca de combate (s)'
+    description: "Duración de la marca de combate tras daño"
+  disable_elytra:
+    label: 'Sin élitros en combate'
+    description: "Bloquea el vuelo con élitros en combate"
+  punish_disconnect:
+    label: 'Castigar desconexión'
+    description: "Castiga desconexiones durante el combate"
+  actionbar_timer:
+    label: 'Cuenta atrás en la barra'
+    description: "Muestra temporizador en la action bar"
+  blocked_commands:
+    label: 'Comandos bloqueados'
+    description: "Comandos que no se pueden usar durante el combate"
+  storage_sqlite_file:
+    label: 'Archivo SQLite'
+    description: "Archivo SQLite"
+  storage_mysql_host:
+    label: 'Servidor de la base'
+    description: "Host MySQL"
+  storage_mysql_port:
+    label: 'Puerto de la base'
+    description: "Puerto MySQL"
+  storage_mysql_database:
+    label: 'Nombre de la base'
+    description: "Base de datos"
+  storage_mysql_user:
+    label: 'Usuario de la base'
+    description: "Usuario"
+  storage_mysql_password:
+    label: 'Contraseña de la base'
+    description: "Contraseña"
+  storage_mysql_pool_size:
+    label: 'Conexiones'
+    description: "Tamaño del pool"
+  retain_xp_percent:
+    label: 'Experiencia guardada (%)'
+    description: "Porcentaje de experiencia conservada"
+  give_compass:
+    label: 'Entregar brújula'
+    description: "Entrega brújula que apunta a la tumba"
+  retention_days:
+    label: 'Guardar registros (días)'
+    description: "Días de retención de registros en base de datos"
+  queue_batch_size:
+    label: 'Tamaño del lote'
+    description: "Tamaño del lote de acciones antes de guardar"
+  rollback_limit:
+    label: 'Límite de restauración'
+    description: "Cambios máximos que deshace una sola restauración"
+  track_containers:
+    label: 'Registrar contenedores'
+    description: "Registra cambios en cofres y contenedores"
+  track_chat:
+    label: 'Registrar chat'
+    description: "Registra el chat"
+  track_commands:
+    label: 'Registrar comandos'
+    description: "Registra los comandos usados"
+  track_kills:
+    label: 'Registrar muertes'
+    description: "Registra los jugadores y criaturas que matan los jugadores"
+  track_signs:
+    label: 'Registrar carteles'
+    description: "Registra los textos de los carteles"
+  track_fire:
+    label: 'Registrar fuego'
+    description: "Registra los daños del fuego"
+  track_explosions:
+    label: 'Registrar explosiones'
+    description: "Registra los daños de explosiones"
+  track_liquids:
+    label: 'Registrar líquidos'
+    description: "Registra la colocación y el flujo de líquidos"
+  track_mobs:
+    label: 'Registrar cambios de mobs'
+    description: "Registra los bloques que cambian las criaturas"
+  track_command_redact:
+    label: 'Comandos ocultados'
+    description: "Comandos cuyos argumentos se guardan ocultos (contraseñas y mensajes privados)"
+  default_enabled:
+    label: 'PvP activo por defecto'
+    description: "Estado de PvP por defecto para jugadores nuevos"
+  toggle_cooldown_seconds:
+    label: 'Pausa al cambiar PvP'
+    description: "Enfriamiento entre cambios con /zg pvp"
+  newbie_protection_minutes:
+    label: 'Protección a nuevos (min)'
+    description: "Minutos desde la primera entrada sin PvP en ningún sentido; 0 lo desactiva"
+  min_size:
+    label: 'Región mínima'
+    description: "Tamaño mínimo en X y Z"
+  max_size:
+    label: 'Región máxima'
+    description: "Tamaño máximo en X y Z"
+  default_auto_expand_vertical:
+    label: 'Expandir a toda la altura'
+    description: "Expande de bedrock al cielo"
+  entry_titles:
+    label: 'Títulos al entrar'
+    description: "Títulos al entrar y salir de regiones"
+  visualizer_duration_seconds:
+    label: 'Duración del contorno (s)'
+    description: "Duración de las partículas de borde"
+  visualizer_particle:
+    label: 'Partícula del contorno'
+    description: "Tipo de partícula visualizadora"
+  regions__max_per_player:
+    label: 'Regiones por jugador'
+    description: 'Regiones que un jugador puede tener a la vez.'
+  tiers_any_material:
+    label: 'Bloque'
+    description: "Bloque que se coloca como piedra de este tipo"
+  tiers_any_radius:
+    label: 'Radio'
+    description: "Radio de la zona protegida en bloques (X, Y, Z)"
+  tiers_any_name:
+    label: 'Nombre'
+    description: "Nombre del objeto piedra; vacío usa el nombre del idioma"
+  tiers_any_lore:
+    label: 'Descripción del objeto'
+    description: "Descripción del objeto piedra"
+  tiers_any_glow:
+    label: 'Brillo'
+    description: "Hace brillar el objeto piedra"
+  tiers_any_price:
+    label: 'Precio'
+    description: "Precio de la piedra en la economía del servidor; 0 gratis"
+  worlds_any_enabled:
+    label: 'Perfil activo'
+    description: "Si el perfil se aplica"
+  worlds_any_world:
+    label: 'Mundo'
+    description: "Mundo al que se aplica el perfil"
+  worlds_any_alias:
+    label: 'Alias'
+    description: "Nombre visible, usado por Zelly's Nexus"
+  worlds_any_pvp:
+    label: 'PvP'
+    description: "PvP entre jugadores (módulo PvP)"
+  worlds_any_claims_enabled:
+    label: 'Reclamos'
+    description: "Se pueden crear parcelas"
+  worlds_any_claims_max-claims:
+    label: 'Límite de reclamos'
+    description: "Parcelas por jugador; 0 sin límite"
+  worlds_any_claims_max-size:
+    label: 'Tamaño de reclamo'
+    description: "Lado máximo de parcela en bloques; 0 sin límite"
+  worlds_any_keep-inventory:
+    label: 'Conservar inventario'
+    description: "Conservar objetos y experiencia al morir (módulo Tumbas)"
+  worlds_any_allow-pranks:
+    label: 'Bromas'
+    description: "Bromas permitidas (Guard y Zelly's Nexus)"
+  worlds_any_explosions:
+    label: 'Explosiones'
+    description: "false: las explosiones no destruyen bloques, cuadros ni marcos"
+  worlds_any_mob-spawning:
+    label: 'Aparición de mobs'
+    description: "false: sin aparición natural de criaturas"
+  worlds_any_difficulty:
+    label: 'Dificultad'
+    description: "PEACEFUL, EASY, NORMAL, HARD; vacío no cambia el mundo"
+  worlds_any_game-mode:
+    label: 'Modo de juego'
+    description: "Modo al entrar, salvo con zguard.bypass; vacío no cambia nada"
+  worlds_any_respawn-world:
+    label: 'Mundo de reaparición'
+    description: "Mundo donde reaparece quien muere aquí (cama y nexo tienen prioridad)"
+  worlds_any_spawn_x:
+    label: 'Aparición X'
+    description: "X del punto de reaparición; requiere X, Y y Z"
+  worlds_any_spawn_y:
+    label: 'Aparición Y'
+    description: "Y del punto de reaparición"
+  worlds_any_spawn_z:
+    label: 'Aparición Z'
+    description: "Z del punto de reaparición"
+  worlds_any_spawn_yaw:
+    label: 'Aparición: giro'
+    description: "Dirección de la mirada, en grados"
+  worlds_any_spawn_pitch:
+    label: 'Aparición: inclinación'
+    description: "Inclinación de la mirada, en grados"
+  worlds_any_border_size:
+    label: 'Tamaño del borde'
+    description: "Lado del borde del mundo en bloques; vacío no cambia el borde"
+  worlds_any_border_center-x:
+    label: 'Centro del borde X'
+    description: "Centro X del borde"
+  worlds_any_border_center-z:
+    label: 'Centro del borde Z'
+    description: "Centro Z del borde"
+  worlds_any_blockprot-reloaded_enabled:
+    label: 'Bloqueos BPR'
+    description: "Se pueden bloquear bloques (BlockProt Reloaded)"
+  worlds_any_blockprot-reloaded_max-locks:
+    label: 'Máx. bloqueos BPR'
+    description: "Bloqueos por jugador en este mundo; 0 sin límite"
+  dialog_sprites:
+    label: 'Dibujos en botones'
+    description: 'Dibujos de objetos delante del texto en los menús vanilla.'
+  dialog_sprite_min_protocol:
+    label: 'Cliente mínimo con dibujos'
+    description: 'Los clientes por debajo de este protocolo no ven dibujos. 773 es Minecraft 1.21.9.'
+  dialog_button_width:
+    label: 'Ancho de botón'
+    description: 'Ancho de los botones en píxeles. Una fila nunca supera la fila de botones más ancha.'
+  dialog_fixed_size:
+    label: 'Tamaño fijo de diálogos'
+    description: 'Todos los diálogos mantienen el mismo ancho y dos columnas, para no mover el ratón entre pantallas. Desactívalo para que cada pantalla se ajuste a su contenido.'
+  dialog_body_width:
+    label: 'Ancho del texto'
+    description: 'Ancho en píxeles del texto sobre los botones.'
+  dialog_page_size:
+    label: 'Entradas por página'
+    description: 'Entradas por página, redondeadas a filas completas. El menú de ajustes cuenta también sus botones de acción.'
+  dialog_text_max_length:
+    label: 'Longitud del cuadro de texto'
+    description: 'Máximo de caracteres de un cuadro de texto del editor.'
+  dialog_text_lines:
+    label: 'Líneas del cuadro de texto'
+    description: 'Líneas visibles de los cuadros de listas, lore y mensajes.'
+  dialog_colors_on:
+    label: 'Color: activado'
+    description: 'Color hex de un interruptor activado.'
+  dialog_colors_off:
+    label: 'Color: desactivado'
+    description: 'Color hex de un interruptor desactivado.'
+  dialog_colors_number:
+    label: 'Color: números'
+    description: 'Color hex de los números en botones.'
+  dialog_colors_text:
+    label: 'Color: textos'
+    description: 'Color hex de los textos en botones.'
+  config_search_page_size:
+    label: 'Resultados por página'
+    description: 'Resultados de búsqueda por página.'
+  config_search_min_chars:
+    label: 'Búsqueda mínima'
+    description: 'Caracteres necesarios para buscar.'
+  config_search_recent_size:
+    label: 'Opciones recientes'
+    description: 'Últimas opciones cambiadas por admin hasta reiniciar. 0 lo desactiva.'
+  dialog_max_row_width:
+    label: 'Fila de botones más ancha'
+    description: 'Los botones de los diálogos vanilla crecen según su texto, hasta una fila de estos píxeles. 600 cabe con Escala de GUI 3; usa 460 con Escala 4.'
+  expiration_minutes:
+    label: 'Caducidad de la tumba'
+    description: 'Minutos antes de que una tumba sin abrir se rompa y suelte sus objetos y experiencia en el suelo. 0 = nunca.'
+  hologram:
+    label: 'Holograma de la tumba'
+    description: 'Texto flotante sobre la tumba con el nombre del dueño.'
+  protected_blocks_use_blockprot_lockables:
+    label: 'Incluir bloqueables de BPR'
+    description: 'Los visitantes no pueden colocar ni bloquear nada que BlockProt Reloaded pueda bloquear.'
+  protected_blocks_use_blockprot_entities:
+    label: 'Incluir entidades de BPR'
+    description: 'Los visitantes no pueden colocar soportes de armadura ni marcos que BlockProt Reloaded pueda proteger.'
+  protected_blocks_materials:
+    label: 'Bloques protegidos extra'
+    description: 'Nombres de material separados por comas, por ejemplo SPAWNER, BEACON.'
+  protected_blocks_groups:
+    label: 'Grupos de bloques protegidos'
+    description: 'shulker_boxes y containers (todo bloque con inventario), separados por comas.'
+  protected_blocks_plugin_hooks:
+    label: 'Consultar a otros plugins'
+    description: 'Permite que otros plugins impidan a un visitante colocar sus bloques protegidos.'
+  protected_blocks_notice_cooldown_seconds:
+    label: 'Pausa entre avisos'
+    description: 'Tiempo antes de que el mismo jugador vea otro aviso. La unidad son segundos.'
+  block_locks_queue_unloaded:
+    label: 'Cola de cambios de candados'
+    description: 'Los cambios en zonas sin cargar esperan y se aplican al cargar la zona. Desactivado: esos candados se quedan como están.'
+  default_protection_protected_blocks:
+    label: 'Bloques protegidos por defecto'
+    description: 'Los visitantes no pueden colocar ni bloquear bloques protegidos en un claim hasta que su dueño cambie el flag.'
+  block_locks_enabled:
+    label: 'Los candados siguen al claim'
+    description: 'La confianza del claim abre los candados del dueño y el menú del claim los lista.'
+  block_locks_bind_member_locks:
+    label: 'Candados de miembros al dueño'
+    description: 'Un candado puesto por un miembro con Construir o más pertenece al dueño del claim.'
+  block_locks_on_abandon:
+    label: 'Candados de claims borrados'
+    description: 'KEEP los deja con su dueño. UNLOCK los quita cuando el claim se abandona, caduca o se borra.'
+  block_locks_count_cache_seconds:
+    label: 'Caché del contador'
+    description: 'Cuánto se reutiliza el contador de un claim. La unidad son segundos.'
+  block_locks_locks_per_page:
+    label: 'Candados por página'
+    description: 'Filas en una página del menú de candados.'
+  default_protection_protected_blocks:
+    label: 'Proteger bloques protegidos'
+    description: 'Impide a los visitantes colocar y bloquear bloques protegidos, aunque puedan construir.'
+  require_tag:
+    label: 'Solo piedras etiquetadas'
+    description: 'Solo los objetos de /zg stone crean una zona protegida. Apagado: lo hace cualquier bloque de ese material.'
+  drop_on_break:
+    label: 'Devolver la piedra al romper'
+    description: 'Al romper una piedra de protección vuelve a soltar su objeto. Nunca suelta mineral.'
+  punish_action:
+    label: Castigo al desconectar
+    description: 'Qué ocurre cuando un jugador marcado se desconecta. WARN lo anuncia y lo registra. KILL lo mata. DROP_INVENTORY suelta los objetos y conserva la experiencia. DROP_ALL suelta objetos y experiencia. COMMANDS ejecuta los comandos de castigo. NONE no hace nada.'
+  punish_commands:
+    label: Comandos de castigo
+    description: 'Comandos de consola que se ejecutan cuando el castigo es COMMANDS, separados por comas. <player> se sustituye por el nombre del jugador.'
+  logs_keep_days:
+    label: Retención de registros
+    description: Días que se guardan los archivos diarios de logs/ antes de borrarse. La unidad son días.
+  logs_debug:
+    label: Archivo de depuración
+    description: Escribe además líneas detalladas en logs/debug/. Actívalo solo mientras diagnosticas un problema.
+  backups_keep:
+    label: Copias de seguridad
+    description: Cuántas carpetas con fecha se conservan en backups/. La unidad son carpetas.
+  language_file:
+    label: Idioma
+    description: Código de idioma del archivo de traducción activo.
+  fallback_string:
+    label: Texto de respaldo
+    description: Se muestra cuando falta un texto en todos los archivos de idioma.
+  replace_translations:
+    label: Actualizar archivos de idioma
+    description: Añade nuevos textos a los archivos de idioma al iniciar, conservando
+      los editados.
+  dialogs:
+    label: Menús en diálogo
+    description: Usa menús en diálogo nativos para jugadores de Java.
+  use-menus:
+    label: Usar menús
+    description: El /zg a secas abre el menú de usuario. Desactivado muestra la ayuda; todo sigue disponible por comando.
+  bedrock_forms:
+    label: Formularios de Bedrock
+    description: Usa formularios nativos para jugadores de Bedrock mediante Floodgate.
+  storage_type:
+    label: Almacenamiento
+    description: sqlite o mysql.
+  nexus_follow_language:
+    label: Seguir idioma de Nexus
+    description: Usa el idioma seleccionado en Zelly's Nexus cuando esté instalado. Se aplica al arrancar y con /zg reload.
+  block_enabled:
+    label: 'Bloque de tumba'
+    description: 'Pone un bloque de tumba real donde murió el jugador.'
+  block_material:
+    label: 'Material de la tumba'
+    description: 'Bloque superior de la tumba. Por defecto, una cabeza de jugador.'
+  block_base:
+    label: 'Material de la base'
+    description: 'Bloque bajo la tumba. Déjalo vacío para no poner base.'
+  compass_menu_enabled:
+    label: 'Menú de la brújula'
+    description: 'Agáchate y haz clic derecho con la brújula de tumba para abrir el menú de la tumba.'
+  path_enabled:
+    label: 'Rastro hasta la tumba'
+    description: 'Ofrece un rastro de partículas hasta la tumba en su menú.'
+  path_duration_seconds:
+    label: 'Duración del rastro'
+    description: 'Cuánto tiempo se ve el rastro. Unidad: segundos.'
+  path_particle:
+    label: 'Partícula del rastro'
+    description: 'Partícula con la que se dibuja el rastro.'
+  path_length_blocks:
+    label: 'Longitud del rastro'
+    description: 'Tramo máximo de rastro dibujado delante del jugador. Unidad: bloques.'
+  teleport_enabled:
+    label: 'Teletransporte a la tumba'
+    description: 'Ofrece teletransportarse a la tumba. Requiere zguard.graves.teleport.'
+  teleport_cost_levels:
+    label: 'Coste del teletransporte'
+    description: 'Niveles de experiencia que cuesta un teletransporte.'
+  teleport_cooldown_seconds:
+    label: 'Espera del teletransporte'
+    description: 'Tiempo antes de que el mismo jugador pueda volver a teletransportarse a una tumba. Unidad: segundos.'
+  default_protection_build:
+    label: 'Proteger construcción'
+    description: 'Impide a los visitantes poner y romper bloques en reclamos sin ajuste propio. Los miembros siguen su nivel de confianza.'
+  default_protection_interact:
+    label: 'Proteger interacción'
+    description: 'Impide a los visitantes usar puertas, botones y palancas.'
+  default_protection_use:
+    label: 'Proteger uso'
+    description: 'Impide a los visitantes usar bloques que no son contenedores.'
+  default_protection_chest_access:
+    label: 'Proteger contenedores'
+    description: 'Impide a los visitantes abrir cofres, barriles y otros contenedores.'
+  default_protection_pvp:
+    label: 'Bloquear PvP'
+    description: 'Los jugadores no pueden herirse dentro de los reclamos.'
+  default_protection_explosions:
+    label: 'Bloquear explosiones'
+    description: 'La TNT, los creepers y otras explosiones no rompen bloques ni hieren a nadie dentro de los reclamos.'
+  default_protection_fire:
+    label: 'Bloquear propagación del fuego'
+    description: 'El fuego no se propaga ni quema bloques dentro de los reclamos. Los miembros pueden encender fuego.'
+  default_protection_mob_griefing:
+    label: 'Bloquear destrozos de mobs'
+    description: 'Endermen, devastadores, withers y otros mobs hostiles no pueden cambiar bloques dentro de los reclamos.'
+  default_protection_mob_spawning:
+    label: 'Impedir mobs hostiles'
+    description: 'Los mobs hostiles no aparecen de forma natural dentro de los reclamos.'
+  default_protection_entry:
+    label: 'Bloquear entrada'
+    description: 'Los visitantes no pueden entrar en los reclamos.'
+  default_protection_item_drop:
+    label: 'Bloquear soltar objetos'
+    description: 'Los visitantes no pueden soltar objetos dentro de los reclamos.'
+  default_protection_item_pickup:
+    label: 'Bloquear recoger objetos'
+    description: 'Los visitantes no pueden recoger objetos dentro de los reclamos.'
+  max_per_player:
+    label: Piedras por jugador
+    description: Piedras de protección que un jugador puede tener a la vez.
+  messages_delivery_kinds_denied:
+    label: 'Canal de acciones denegadas'
+    description: 'Dónde aparece este tipo de mensaje: chat, actionbar, title o none.'
+  messages_delivery_kinds_notice:
+    label: 'Canal de avisos cortos'
+    description: 'Dónde aparece este tipo de mensaje: chat, actionbar, title o none.'
+  messages_delivery_kinds_cooldown:
+    label: 'Canal de esperas'
+    description: 'Dónde aparece este tipo de mensaje: chat, actionbar, title o none.'
+  messages_delivery_kinds_result:
+    label: 'Canal de resultados'
+    description: 'Dónde aparece este tipo de mensaje: chat, actionbar, title o none.'
+  messages_delivery_kinds_error:
+    label: 'Canal de errores'
+    description: 'Dónde aparece este tipo de mensaje: chat, actionbar, title o none.'
+  messages_delivery_kinds_info:
+    label: 'Canal de ayuda y listas'
+    description: 'Dónde aparece este tipo de mensaje: chat, actionbar, title o none.'
+  messages_delivery_throttle_ms:
+    label: 'Límite de repetición'
+    description: 'Milisegundos antes de repetir el mismo aviso en la barra de acción o título. 0 = sin límite.'
+  messages_delivery_title_times_fade_in:
+    label: 'Aparición del título (ticks)'
+    description: 'Tiempo del título en ticks, 20 ticks = 1 segundo.'
+  messages_delivery_title_times_stay:
+    label: 'Duración del título (ticks)'
+    description: 'Tiempo del título en ticks, 20 ticks = 1 segundo.'
+  messages_delivery_title_times_fade_out:
+    label: 'Desaparición del título (ticks)'
+    description: 'Tiempo del título en ticks, 20 ticks = 1 segundo.'
+region:
+  admin: Administración de Regiones
+  menu:
+    title: Menú de Regiones
+    header: Gestiona e inspecciona regiones reclamadas.
+    my_regions: Mis Regiones
+    here: Ubicación Actual
+    here_tip: Comprobar región en el bloque actual
+    tp: 'Ir a %s'
+    tp_tip: Viaja al punto de teletransporte de esta región
+    show: Mostrar bordes
+    show_tip: Dibuja con partículas los bordes de la región en la que estás
+    create: 'Crear región'
+    create_tip: 'Nombre y radio opcional; sin radio se usa tu selección de WorldEdit'
+    create_field: 'Nombre y radio, por ejemplo spawn 25'
+    flags: 'Flags de región'
+    flags_tip: 'Elige una región, un flag y su estado'
+    delete: 'Borrar región'
+    delete_tip: 'Elige una región y bórrala'
+    delete_confirm: '¿Borrar la región %s? No se puede deshacer.'
+    region_select: 'Región'
+    flag_select: 'Flag'
+    state_select: 'Estado'
+    apply: 'Aplicar flag'
+    apply_tip: 'Aplica el estado elegido al flag'
+  denied: 'No puedes hacer eso aquí: esta zona está protegida.'
+  loaded: '%s regiones cargadas.'
+  none_here: No hay regiones en esta ubicación.
+  list_here: 'Regiones aquí:'
+  list_entry: '  - %s (prioridad: %s)'
+  list: 'Regiones:'
+  list_locks: '- %s (candados: %s)'
+  info: 'Región: %s (Mundo: %s, Prioridad: %s)'
+  created: 'Región ''%s'' creada (radio %s).'
+  exists: 'Ya existe una región llamada ''%s''.'
+  deleted: 'Región ''%s'' eliminada.'
+  not_found: 'Región ''%s'' no encontrada.'
+  invalid_radius: 'El radio debe ser un entero positivo.'
+  too_large: 'La región supera el tamaño máximo (%s bloques por lado).'
+  limit_reached: 'Has alcanzado el número máximo de regiones (%s).'
+  flag_set: 'Bandera ''%s'' establecida en %s en la región ''%s''.'
+  flag_cleared: 'Bandera ''%s'' eliminada de la región ''%s''.'
+  teleported: 'Teletransportado a la región ''%s''.'
+  shown: 'Mostrando los bordes de ''%s'' durante %s segundos.'
+  no_selection: 'Selecciona antes una zona con la varita de WorldEdit (//wand), o indica un radio: /zg region create <name> <radius>.'
+  created_selection: 'Región ''%s'' creada con tu selección de WorldEdit (%s x %s x %s bloques).'
+  title_claim: 'Parcela de %s'
+  title_subclaim: 'Subdivisión de %s'
+  title_stone: 'Zona protegida'
+  no_home: 'La región ''%s'' no tiene un punto al que teletransportarse.'
+  home_set: 'Punto de teletransporte de la región ''%s'' fijado donde estás.'
+  home_outside: 'Ponte dentro de la región ''%s'' para fijar su punto de teletransporte.'
+  protected_blocks:
+    place_denied: 'No puedes colocar %s en %s. Pide a %s confianza de Construir (/zg claim trust).'
+    lock_denied: 'No puedes poner candado a %s en %s. Pide a %s confianza de Construir (/zg claim trust).'
+stone:
+  unknown_tier: 'Esta piedra de protección está desactualizada o ya no existe. Pide una nueva a un administrador.'
+  unknown_name: 'No existe ninguna piedra llamada %s. Usa /zg stone list.'
+  cannot_craft: 'Una piedra de protección no se puede usar como material.'
+  cannot_smelt: 'Una piedra de protección no se puede fundir ni usar como combustible.'
+  given: 'Se entregaron %s × %s a %s.'
+  received: 'Recibiste %s × %s. Colócala para proteger la zona.'
+  player_offline: '%s no está conectado. Inténtalo cuando entre.'
+  usage_give: 'Uso: /zg stone give <jugador> <piedra|all> [cantidad 1-640]'
+  usage_tier: 'Uso: /zg stone tier set <piedra> <campo> <valor> | /zg stone tier delete <piedra> confirm'
+  edit_saved: 'Piedra guardada.'
+  edit_invalid: 'Ese valor no es válido para este ajuste. La piedra no cambió.'
+  edit_duplicate: 'Otra piedra ya usa ese bloque. Elige uno distinto.'
+  edit_bad_id: 'Los nombres de piedra usan de 1 a 32 letras minúsculas, números o _ y no pueden ser ''all''.'
+  edit_failed: 'No se pudieron guardar los ajustes de la piedra. Revisa la consola.'
+  delete_confirm_hint: 'Ejecuta /zg stone tier delete %s confirm para eliminar esta piedra.'
+  deleted: 'Piedra eliminada. Las ya colocadas siguen protegiendo, pero no sueltan nada.'
+  list:
+    header: 'Piedras de protección (nombre, zona, precio):'
+    row: '%s: %s, %s×%s, precio %s'
+  buy:
+    ok: 'Compraste %s por %s.'
+    no_money: 'No tienes %s. Consigue más e inténtalo de nuevo.'
+    disabled: 'Esa piedra no está a la venta.'
+  item:
+    name:
+      small: 'Piedra de protección (pequeña)'
+      medium: 'Piedra de protección (mediana)'
+      large: 'Piedra de protección (grande)'
+      custom: 'Piedra de protección (%s×%s)'
+    lore:
+      small: "Colócala para proteger una zona de %s×%s.\nRómpela para quitar la protección."
+      medium: "Colócala para proteger una zona de %s×%s.\nRómpela para quitar la protección."
+      large: "Colócala para proteger una zona de %s×%s.\nRómpela para quitar la protección."
+      custom: "Colócala para proteger una zona de %s×%s.\nRómpela para quitar la protección."
+  field:
+    material: 'Bloque'
+    material_tip: 'Bloque que aparenta la piedra (nombre del material, único por piedra)'
+    radius_x: 'Radio X'
+    radius_x_tip: 'Bloques protegidos a cada lado, este y oeste (1-256)'
+    radius_y: 'Radio Y'
+    radius_y_tip: 'Bloques protegidos arriba y abajo (1-512)'
+    radius_z: 'Radio Z'
+    radius_z_tip: 'Bloques protegidos a cada lado, norte y sur (1-256)'
+    name: 'Nombre del objeto'
+    name_tip: 'Texto MiniMessage; vacío o - usa el archivo de idioma'
+    lore: 'Descripción del objeto'
+    lore_tip: 'Líneas MiniMessage separadas por |; vacío o - usa el archivo de idioma'
+    glow: 'Brillo'
+    glow_tip: 'Muestra el brillo de encantamiento en el objeto'
+    price: 'Precio'
+    price_tip: 'Coste en dinero de la economía; 0 impide comprarla'
+    item_model: 'Modelo del objeto'
+    item_model_tip: 'Modelo opcional de resource pack (namespace:key); - lo quita'
+  created: Piedra de protección colocada. Esta área ahora está protegida.
+  removed: Piedra de protección retirada. El área ya no está protegida.
+  overlap: Esta área de protección se superpondría con una región que no es tuya.
+  limit: Alcanzaste el límite de %s piedras de protección.
+  not_owner: Solo el dueño puede romper esta piedra de protección.
+  limit_info: 'Límite de piedras de protección: %s'
+  menu:
+    empty: 'Todavía no hay piedras configuradas.'
+    give_all: 'Darme todas las piedras'
+    give_all_tip: 'Una de cada piedra configurada va a tu inventario'
+    reload: 'Recargar'
+    reload_tip: 'Recarga la configuración y los idiomas'
+    tier: '%s · %s×%s · %s'
+    tier_tip: 'Edita esta piedra: bloque, tamaño, nombre, descripción, precio y más'
+    new: 'Nueva piedra'
+    new_tip: 'Crea una piedra con su propio bloque y tamaño'
+    new_id: 'Nombre de la nueva piedra (minúsculas, números, _)'
+    buy: 'Comprar %s (%s)'
+    buy_tip: 'Paga con tu saldo y recibe una piedra'
+    give_me: 'Dármela'
+    give_me_tip: 'Una piedra va a tu inventario'
+    give_player: 'Dar a un jugador'
+    give_player_tip: 'Elige un jugador conectado y una cantidad'
+    player: 'Jugador'
+    amount: 'Cantidad'
+    give: 'Entregar'
+    delete: 'Eliminar piedra'
+    delete_tip: 'Quita esta piedra de la configuración'
+    delete_confirm: '¿Eliminar %s? Las ya colocadas siguen protegiendo, pero no sueltan nada.'
+    price_free: 'no se vende'
+    tier_button: '%s · %s×%s'
+    short:
+      small: 'Pequeña'
+      medium: 'Mediana'
+      large: 'Grande'
+    default: 'texto del idioma'
+    title: Piedras de Protección
+    header: Protege áreas automáticamente colocando piedras de protección.
+    info: Límites de Piedras
+    info_tip: Ver radio de protección y límites de colocación
+    regions: Mis Áreas Protegidas
+    regions_tip: Lista tus reclamos de piedras activos
+    here: Verificar Ubicación Actual
+    here_tip: Inspeccionar protección en este bloque
+stones:
+  economy_failed: 'Una compra de piedra no pudo acceder a la economía: %s'
+  save_failed: 'No se pudo guardar el archivo de ajustes de piedras: %s'
+  migrated: 'Piedras de protección migradas a objetos etiquetados: %s tipos convertidos, %s piedras colocadas conservadas. Copia: %s'
+  migration_failed: 'No se pudieron migrar las piedras de protección y ninguna funcionará hasta corregirlo: %s'
+  invalid_tier: 'Se omitió la piedra de protección %s: revisa su bloque (único) y su radio.'
+claim:
+  default_name: 'Reclamo de %s #%s'
+  default_subname: 'Subreclamo de %s #%s'
+  dimension_overworld: 'Mundo normal'
+  dimension_nether: 'Nether'
+  dimension_end: 'El End'
+  selection_cancelled: 'Selección de reclamo cancelada. La vista previa se ha borrado. Usa /zg claim wand para volver a tener la vara.'
+  borders_shown: 'Mostrando los bordes de %s durante %s segundos.'
+  locate_shown: '%s está en %s, %s, %s (a %s bloques, %s). Un haz lo marca durante %s segundos.'
+  locate_other_world: '%s está en %s, %s, %s en %s (%s). Ve a ese mundo para ver su haz.'
+  rename_invalid: 'El nombre de un reclamo necesita de 1 a %s caracteres, sin códigos de color ni el signo |.'
+  renamed: 'Reclamo renombrado a %s.'
+  transfer_denied: 'Solo el dueño puede hacerlo, y el nuevo dueño debe ser otra persona.'
+  transferred: '%s ahora pertenece a %s.'
+  greetings_unavailable: 'Los mensajes de bienvenida y despedida están desactivados en este servidor.'
+  greeting_too_long: 'Un mensaje necesita de 1 a %s caracteres. Usa on u off para cambiarlo.'
+  greeting_updated: 'Mensaje de bienvenida: %s.'
+  farewell_updated: 'Mensaje de despedida: %s.'
+  state_on: 'activado'
+  state_off: 'desactivado'
+  member_line: '- %s: %s'
+  wand_name: 'Varita de reclamo'
+  wand_lore: 'Clic derecho en dos esquinas. Mayús+clic derecho confirma; Mayús+clic izquierdo cancela.'
+  progress_first: 'Seleccionando terreno… 1/2 · Clic derecho en la otra esquina · Mayús+clic izquierdo cancela'
+  progress_ready: 'Seleccionando terreno… 2/2 · Mayús+clic derecho confirma · Mayús+clic izquierdo cancela'
+  progress_resize: 'Cambiando el tamaño… Clic derecho en la nueva esquina · Mayús+clic izquierdo cancela'
+  progress_done: 'Listo'
+  menu_flags_page: 'Permisos'
+  menu_flags_page_tip: 'Lo que pueden hacer los visitantes en este reclamo'
+  menu_flags_header: '%s: haz clic en un permiso para cambiar entre por defecto, denegado y permitido.'
+  menu_rename: 'Nombre'
+  menu_rename_tip: 'Ponle a este reclamo un nombre que reconozcas. Escribe reset para el nombre por defecto.'
+  menu_locate: 'Localizar'
+  menu_locate_tip: 'Muestra un haz en el centro del reclamo y sus coordenadas'
+  menu_blocks: 'Bloques de reclamo'
+  menu_blocks_tip: 'Cuántos bloques de reclamo tienes, usas y te quedan'
+  menu_transfer: 'Transferir'
+  menu_transfer_tip: 'Escribe el nombre del jugador que será dueño de este reclamo'
+  menu_transfer_confirm: '¿Dar %s a %s? Dejarás de ser su dueño.'
+  selector_row: '%s, %s · %s · %s bloques'
+  first_point: Primer punto de reclamo establecido.
+  second_point: Segundo punto de reclamo establecido. Selección lista.
+  reset: Selección de reclamo reiniciada. Primer punto establecido.
+  created: Reclamo creado (%s bloques).
+  abandoned: Reclamo abandonado.
+  trusted: Jugador %s añadido a la confianza del reclamo.
+  untrusted: Jugador %s eliminado de la confianza del reclamo.
+  list: 'Lista de reclamos:'
+  not_in_claim: No estás dentro de un reclamo de tu propiedad.
+  select_prompt: 'No estás dentro de un reclamo. Elige uno con /zg claim list o /zg claim select <número|nombre>.'
+  selected: 'Reclamo seleccionado: %s.'
+  select_invalid: 'Ningún reclamo coincide con ese número o nombre. Usa /zg claim list.'
+  info: '%s (%s): x %s a %s, z %s a %s, %s bloques'
+  first_claim_hint: 'Aún no tienes reclamos. Obtén la herramienta con /zg claim wand, haz clic derecho en dos esquinas opuestas y después usa Mayús+clic derecho o escribe /zg claim confirm.'
+  preview: 'Vista previa: %s x %s = %s bloques, te quedarán %s. Mayús+clic derecho (o /zg claim confirm) confirma; clic derecho en otro bloque empieza de nuevo.'
+  confirm_none: 'No hay nada que confirmar. Selecciona primero dos esquinas con la varita de reclamos.'
+  confirm_expired: 'Tu selección caducó. Vuelve a seleccionar las esquinas.'
+  create_hint: 'Haz clic derecho en dos esquinas opuestas y confirma con Mayús+clic derecho (o /zg claim confirm).'
+  too_far: 'Esa esquina está demasiado lejos (máximo %s bloques).'
+  menu_select_title: 'Elige un reclamo'
+  menu_select_header: 'Elige el reclamo que quieres gestionar. No hace falta estar dentro.'
+  privacy_warning: 'No escribas aquí tu nombre real, dirección, correo ni teléfono. Otros jugadores pueden leer este texto.'
+  privacy_blocked: 'Ese texto parece un correo o un teléfono, así que no se guardó. Escribe un apodo o una descripción general.'
+  privacy_masked: 'Se ocultó con *** un correo o teléfono antes de guardar. No compartas datos personales.'
+  menu_section_view: 'Resumen'
+  menu_section_people: 'Personas y acceso'
+  menu_section_edit: 'Editar y herramientas'
+  flags_group_build: 'Construir y usar'
+  flags_group_damage: 'Daño y combate'
+  flags_group_visitors: 'Visitantes y objetos'
+  selector_here: '(estás aquí)'
+  list_header: 'Tus reclamos (%s de %s bloques usados):'
+  list_select: 'Clic para seleccionar este reclamo'
+  too_small: 'El reclamo es muy pequeño: el tamaño mínimo es de %s bloques.'
+  overlap: Esta área se superpone con un reclamo existente.
+  world_mismatch: Las esquinas del reclamo deben estar en el mismo mundo.
+  wand_given: 'Herramienta de reclamo entregada (%s). Haz clic derecho en dos esquinas para reclamar.'
+  too_large: 'El reclamo supera el tamaño máximo (%s bloques por lado).'
+  limit_reached: 'Has alcanzado el número máximo de reclamos (%s).'
+  disabled_world: 'Los reclamos están deshabilitados en este mundo.'
+  flag_set: 'Bandera ''%s'' establecida en %s en tu reclamo.'
+  flag_cleared: 'Bandera ''%s'' eliminada de tu reclamo.'
+  flag_invalid: 'Bandera o valor inválido. Usa allow, deny o none.'
+  trust_set: '%s ahora tiene confianza %s en esta parcela.'
+  trust_invalid: 'Nivel de confianza desconocido. Usa access, container, build o manage.'
+  trust_denied: 'No puedes cambiar la confianza de ese jugador en esta parcela.'
+  members: 'Miembros de %s:'
+  blocks_disabled: 'Los bloques de parcela están desactivados en este servidor.'
+  blocks_invalid_amount: 'La cantidad debe ser un número entero mayor que cero.'
+  blocks_adjusted: 'Bloques de parcela de %s cambiados en %s; el total ahora es %s.'
+  blocks_status: 'Bloques de parcela: %s disponibles, %s usados, %s en total.'
+  blocks_insufficient: 'No tienes suficientes bloques de parcela: esta parcela necesita %s y tienes %s disponibles.'
+  entry_denied: 'No tienes permiso para entrar en esta parcela.'
+  menu_title: 'Ajustes de parcela'
+  menu_header: 'Dueño: %s. Área: %s bloques. Miembros: %s.'
+  menu_open: 'Ajustes de esta parcela'
+  menu_open_tip: 'Miembros, niveles de confianza y banderas de la parcela donde estás'
+  menu_members: 'Miembros'
+  menu_members_tip: 'Cambia o quita la confianza de cada miembro'
+  menu_add: 'Añadir miembro'
+  menu_add_tip: 'Da confianza a un jugador por su nombre'
+  menu_add_label: 'Nombre del jugador'
+  menu_member_header: 'Elige el nivel de confianza de %s.'
+  menu_remove: 'Quitar de la parcela'
+  menu_member_select: 'Miembro'
+  menu_level_select: 'Nivel de confianza'
+  menu_apply_level: 'Cambiar nivel'
+  menu_player_select: 'Jugador conectado'
+  menu_type_name: 'Escribir un nombre'
+  menu_type_name_tip: 'Añade a un jugador desconectado escribiendo su nombre'
+  menu_apply_level_tip: 'Da al miembro elegido el nivel de confianza elegido'
+  menu_remove_tip: 'Saca de la parcela al miembro elegido'
+  menu_remove_confirm: '¿Quitar a %s de esta parcela?'
+  menu_abandon: 'Abandonar parcela'
+  menu_abandon_tip: 'Borra esta parcela y sus subdivisiones y recupera los bloques de parcela'
+  menu_abandon_confirm: '¿Abandonar %s y todas sus subdivisiones? No se puede deshacer.'
+  menu_confirm_yes: 'Sí, hazlo'
+  menu_confirm_no: 'No, volver'
+  menu_borders: 'Mostrar bordes'
+  menu_borders_tip: 'Dibuja con partículas los bordes de esta parcela'
+  menu_wand: 'Obtener la herramienta'
+  menu_wand_tip: 'Reclamar: clic derecho en dos esquinas y confirma. Redimensionar: clic derecho en una esquina de tu reclamo y después en la nueva esquina. Subdividir: activa antes el modo subdivisión.'
+  menu_greeting: 'Mensaje de bienvenida'
+  menu_farewell: 'Mensaje de despedida'
+  menu_text_tip: 'Se muestra al entrar o salir; admite códigos de color con &, déjalo vacío para quitarlo'
+  menu_text_save: 'Guardar'
+  flag_name_build: 'Construir para todos'
+  flag_name_interact: 'Usar bloques para todos'
+  menu_flag: '%s: %s'
+  menu_flag_tip: 'Lo que pueden hacer los visitantes (no miembros). Los miembros siguen su nivel de confianza. Pulsa para cambiar: predeterminado, bloqueado, permitido'
+  menu_no_claim_help: 'Aún no tienes reclamos. Obtén la herramienta, haz clic derecho en dos esquinas opuestas de la zona y después usa Mayús+clic derecho (o escribe /zg claim confirm) para confirmar.'
+  state_default: '(predeterminado)'
+  state_allow: 'permitido'
+  state_deny: 'bloqueado'
+  level_access: 'Acceso (puertas, botones)'
+  level_container: 'Contenedores'
+  level_build: 'Construir'
+  level_manage: 'Gestionar'
+  flag_name_pvp: 'PvP'
+  flag_name_mob_spawning: 'Aparición de monstruos'
+  flag_name_mob_griefing: 'Destrozos de mobs'
+  flag_name_fire: 'Fuego'
+  flag_name_explosions: 'Explosiones'
+  flag_name_entry: 'Entrada de extraños'
+  flag_name_use: 'Puertas, botones y palancas'
+  flag_name_chest_access: 'Cofres para todos'
+  flag_name_item_drop: 'Soltar objetos'
+  flag_name_item_pickup: 'Recoger objetos'
+  invalid_name: '''%s'' no es un nombre de jugador válido.'
+  resize_start: 'Redimensionando esta parcela: haz clic derecho donde irá la nueva esquina.'
+  resized: 'Parcela redimensionada a %s bloques.'
+  resize_cuts_subdivision: 'El nuevo tamaño cortaría una subdivisión; reduce o quita la subdivisión primero.'
+  subdivide_on: 'Modo subdivisión activado: haz clic derecho en dos esquinas dentro de tu parcela. Vuelve a usar /zg claim subdivide para salir.'
+  subdivide_off: 'Modo subdivisión desactivado.'
+  subdivided: 'Subdivisión creada (%s bloques).'
+  subdivide_outside: 'Una subdivisión debe quedar entera dentro de tu parcela.'
+  expired: 'Se eliminó la parcela %s; todos sus dueños llevaban más de %s días inactivos.'
+  menu_subdivide: 'Activar modo subdivisión'
+  menu_subdivide_stop: 'Desactivar modo subdivisión'
+  menu_subdivide_tip: 'Separa una parte de la parcela con sus propios miembros y banderas'
+  menu_resize_hint: 'Para redimensionar, haz clic derecho con la herramienta en una esquina de la parcela y después en la nueva esquina.'
+  menu_adjust_blocks: 'Ajustar bloques de parcela'
+  menu_adjust_blocks_tip: 'Da o quita bloques extra: un nombre de jugador y una cantidad, negativa para quitar'
+  menu_adjust_blocks_label: 'Jugador y cantidad, por ejemplo Steve 500'
+  flag_name_inherit: 'Heredar confianza del padre'
+  flag_name_protected_blocks: 'Bloques protegidos para todos'
+  flag_desc_protected_blocks: 'Aparte de Construir: si se deniega, los visitantes no pueden colocar ni bloquear cofres, generadores y otros bloques protegidos, aunque puedan construir.'
+  locks:
+    api_old: 'Este BlockProt Reloaded es anterior a la 1.4.7; solo se enlazan sus menús. Actualízalo a la 1.4.7 o posterior.'
+    update_failed: 'Falló una actualización de candados del claim. Revisa el candado en el juego y lee el error de abajo.'
+    queue_broken: 'No se pudo leer la cola de candados pendientes. Se guardó como %s y empieza una nueva vacía.'
+    no_strangers: 'No hay candados de extraños en %s.'
+    name: 'Candados'
+    button: 'Candados (%s)'
+    button_tip: 'Bloques con candado de este claim. Pulsa uno para abrir su menú.'
+    count_tip: 'Bloques con candado: %s'
+    title: 'Candados de %s'
+    header: '%s: %s candados del claim, %s de miembros.'
+    row: '(%s, %s, %s) · %s'
+    row_tip: 'Abre el menú de candado de BlockProt Reloaded de este bloque.'
+    empty: 'Aún no hay bloques con candado. Coloca un cofre y haz clic derecho agachado para bloquearlo.'
+    transferred: 'Candados pasados al nuevo dueño: %s hechos, %s esperan a que cargue su zona.'
+    manage_denied: 'Solo el dueño del candado o un miembro con confianza de Gestionar puede cambiarlo.'
+    remove_strangers: 'Quitar candados de extraños (%s)'
+    remove_strangers_tip: 'Desbloquea los bloques cerrados por jugadores que no son miembros de este claim.'
+    remove_strangers_confirm: '¿Quitar %s candados de jugadores que no son miembros de %s? Los bloques se quedan, sin candado.'
+    removed: 'Candados de extraños quitados: %s hechos, %s esperan a que cargue su zona.'
+    audit: '%s quitó %s candados de extraños en %s (%s); %s en espera.'
+    open_failed: 'No se pudo abrir ese menú. Comprueba que el bloque siga con candado y que puedas usar BlockProt Reloaded.'
+    unavailable: 'Los candados de claim necesitan BlockProt Reloaded con la API de claims y block_locks.enabled activado en los ajustes de claims.'
+  greeting_message: 'Saludo del terreno'
+  farewell_message: 'Despedida del terreno'
+lock:
+  blockprot_linked: 'BlockProt Reloaded detectado: protección avanzada de bloques
+    vinculada.'
+  blockprot_active: BlockProt Reloaded está activo. Agáchate y haz clic derecho para
+    gestionar tu bloqueo.
+  blockprot_recommended: Se recomienda BlockProt Reloaded para protección completa
+    de contenedores.
+  blockprot_missing: BlockProt Reloaded no está instalado; los bloqueos de bloques
+    individuales no están disponibles.
+  blockprot_disabled: BlockProt Reloaded está instalado pero desactivado. Actívalo
+    para gestionar bloqueos.
+  blockprot_use_commands: 'En este servidor BlockProt funciona con comandos: escribe /bp help para proteger y compartir tus cofres.'
+  blockprot_menus_disabled: 'Los menús de BlockProt Reloaded están desactivados. Pon use_menus: true en plugins/BlockProtReloaded/config.yml.'
+log:
+  unavailable: El registro de acciones está desactivado. Activa el módulo de registro para usarlo.
+  inspect_on: Inspector activado. Haz clic en un bloque para ver su historial.
+  inspect_off: Inspector desactivado.
+  executed: Comando de registro ejecutado.
+  rollback_done: 'Restauración completada: %s cambios revertidos.'
+  menu:
+    title: Registro de Acciones
+    header: Inspecciona historial de bloques y revierte daños.
+    inspect: Herramienta de Inspección
+    inspect_tip: Alternar inspección por clic en bloques
+    lookup: Consultar Historial
+    lookup_tip: Buscar modificaciones recientes de bloques
+    rollback: Revertir Cambios
+    rollback_tip: Revertir cambios de bloques en el área
+  restore_done: 'Restauración completada: %s cambios reaplicados.'
+  preview_ready: 'Vista previa de %s cambios; solo tú los ves. Usa /zg log apply para aplicarlos o /zg log cancel para descartar la vista previa.'
+  preview_none: 'No hay ninguna vista previa de rollback pendiente.'
+  preview_cancelled: 'Vista previa descartada; los bloques que ves vuelven a ser los reales.'
+  purge_done: 'Se eliminaron %s registros.'
+  menu_preview: 'Vista previa de rollback'
+  menu_preview_tip: 'Muestra lo que cambiaría un rollback antes de aplicarlo'
+  menu_preview_field: 'Filtros, por ejemplo u:Steve t:1h r:10'
+  menu_restore: 'Vista previa de restauración'
+  page_more: 'Página %s. Añade p:%s a la misma búsqueda para ver resultados más antiguos.'
+  page_last: 'Página %s, no hay resultados más antiguos.'
+  menu_restore_tip: 'Muestra lo que devolvería deshacer un rollback antes de aplicarlo'
+  menu_apply: 'Aplicar vista previa'
+  menu_apply_tip: 'Aplica el rollback que estás previsualizando'
+  menu_cancel: 'Descartar vista previa'
+  menu_cancel_tip: 'Vuelve a mostrar los bloques reales'
+  menu_purge: 'Purgar registros antiguos'
+  menu_purge_tip: 'Borra todas las entradas más antiguas que un tiempo, por ejemplo t:30d'
+  menu_purge_field: 'Más antiguas que, por ejemplo t:30d'
+  menu_purge_confirm: '¿Borrar todas las entradas más antiguas que %s? No se puede deshacer.'
+combat:
+  blocked: 'No puedes hacer eso mientras estás en combate.'
+  tagged: ¡En combate por %s segundos! No te desconectes.
+  untagged: Ya no estás en combate.
+  logout_penalty: El jugador %s se desconectó mientras estaba en combate.
+  menu:
+    title: Combate y PvP
+    header: Alternancia de PvP personal y estado de combate.
+    toggle: Modo PvP
+    toggle_tip: Alternar combate personal entre jugadores
+    status: Estado de Marcado en Combate
+    status_tip: Comprobar si estás marcado en combate actualmente
+    newbie_off: 'Terminar protección de novato (quedan %s min)'
+    newbie_off_tip: Permite que otros jugadores te ataquen antes de que acabe la protección
+pvp:
+  toggled_on: PvP activado.
+  toggled_off: PvP desactivado.
+  disabled: El PvP está desactivado aquí o para este objetivo.
+  status: 'Estado de PvP: %s'
+  cooldown: 'Espera %ss antes de cambiar el PvP de nuevo.'
+  newbie_target: 'Ese jugador es nuevo y está protegido del PvP por ahora.'
+  newbie_self: 'Estás protegido como jugador nuevo %s minutos más; usa /zg pvp newbie off para pelear ya.'
+  newbie_left: 'Protección PvP de novato: quedan %s minutos. /zg pvp newbie off la termina.'
+  newbie_none: 'No tienes protección PvP de novato.'
+  newbie_ended: 'Protección PvP de novato terminada. Ya puedes pelear y ser atacado.'
+grave:
+  gone: 'Esa tumba ya no existe: se abrió o caducó.'
+  compass_name: 'Brújula de tumba'
+  compass_lore: 'Agáchate y haz clic derecho para abrir el menú de la tumba'
+  time_left: 'Desaparece en %s min.'
+  time_unlimited: 'No caduca.'
+  never: 'nunca'
+  path_shown: 'Un rastro apunta a tu tumba durante %s segundos.'
+  path_other_world: 'Tu tumba está en %s, en %s, %s, %s. Ve allí para seguir el rastro.'
+  teleported: 'Te has teletransportado a tu tumba. Haz clic derecho en ella para recuperar tus objetos.'
+  teleport_cooldown: 'Espera %s segundos antes de volver a teletransportarte a una tumba.'
+  teleport_cost: 'Necesitas %s niveles de experiencia para teletransportarte a la tumba.'
+  row: 'Tumba %s, %s, %s'
+  row_tip: 'En %s. Tiempo restante, el camino y teletransporte'
+  created: Tumba creada en el lugar de tu muerte.
+  restored: 'Tumba recuperada: objetos restaurados.'
+  not_owner: 'Esta tumba pertenece a %s.'
+  hologram: 'Tumba de %s'
+  compass_given: 'Se ha añadido a tu inventario una brújula apuntando a tu tumba (%x%, %y%, %z%).'
+  list: 'Tus tumbas activas:'
+  nearest: 'Tumba más cercana: %s en %s, %s, %s (a %s bloques)'
+  info: 'Configuración de tumbas: activas=%s, expiración=%s, XP retenida=%s%%, brújula=%s, holograma=%s'
+  menu:
+    detail: 'Tumba'
+    detail_info: 'Tumba en %s, %s, %s en %s. %s'
+    path: 'Mostrar el camino'
+    path_tip: 'Un rastro de partículas apunta a la tumba durante %s segundos'
+    teleport: 'Teletransportarse a la tumba'
+    teleport_tip: 'Cuesta %s niveles de experiencia. Espera: %s segundos'
+    title: Tumbas y Recuperación
+    header: Recupera objetos y experiencia perdidos al morir.
+    active_count: 'Tumbas activas: %s'
+    list: Mis Tumbas
+    list_tip: Ver ubicaciones de muerte activas
+    locate: Ubicar Tumba Más Cercana
+    locate_tip: Obtener coordenadas y dirección a la tumba más cercana
+    info: Datos de Recuperación
+    info_tip: Ver retención de XP y temporizador de tumba
+antixray:
+  unavailable: El monitor anti-xray está desactivado. Activa el módulo antixray para usarlo.
+  reports: Reportes de sospecha anti-rayos X.
+  menu:
+    title: Monitor Anti-Rayos X
+    header: Heurística de minería y alertas de tasa sospechosa.
+    reports: Actualizar informe
+    reports_tip: Vuelve a leer los jugadores marcados y las estadísticas de minerales
+    alerts: Alertas para Staff
+    alerts_tip: Notificaciones en tiempo real para el staff
+    threshold: Umbral Heurístico
+    threshold_tip: Umbral actual de detección de tasa
+    check: 'Revisar a %s'
+    check_tip: Muestra los minerales y la piedra de este jugador en la ventana actual
+    reset: 'Reiniciar a %s'
+    reset_tip: Borra las estadísticas de este jugador, por ejemplo tras una falsa alarma
+    reset_confirm: '¿Borrar las estadísticas anti-xray de %s?'
+  alert: '%s podría estar usando X-ray: %s vetas de mineral por %s bloques de piedra minados en los últimos %s minutos.'
+  report_header: 'Informe anti-xray de los últimos %s minutos:'
+  report_line: '%s: %s vetas, %s piedra, puntuación %s'
+  no_data: 'No hay datos de minería de ese jugador en la ventana actual.'
+  report_empty: 'Todavía no hay datos de minería en la ventana actual.'
+  reset: 'Se borraron las estadísticas anti-xray de %s.'
+prank:
+  title: Operaciones de pranks
+  title_target: 'Broma: %s'
+  select_target: Selecciona un nivel de broma para ejecutar sobre %s.
+  select: Selecciona un nivel de broma para ejecutar.
+  btn_level: Nivel de Broma %s
+  btn_level_tip: Ejecutar broma de nivel %s
+  executed: Prank ejecutada en %s (nivel %s).
+  usage: 'Uso: /zg prank <player> <level 1-5, 5.5 o 6>.'
+  invalid_level: Nivel de prank inválido. Usa 1-5, 5.5 o 6.
+  player_offline: Ese jugador no está en línea.
+  level1: 'Las pranks que me puedes hacer son pequeñas, y también acepto regalos pequeños:
+    construcciones de entre 50 y 250 bloques. No uses bloques molestos, por favor:
+    solo materiales combustibles (madera, lana...) o que se puedan instaminar (ladrillos
+    de piedra, arcilla...). Las pranks van alejadas de la zona donde acostumbro a
+    jugar. Un detalle pequeño, ya sea una prank o un regalo, nada más.'
+  level2: Las pranks que me puedes hacer son más elaboradas, y acepto regalos medianos.
+    No me importa que las pranks sean grandes u obstruyan temporalmente mi base. No
+    me importa que uses cualquier bloque o entidad, siempre y cuando no sea algo molesto.
+    Sobre todo, si me vas a hacer una prank elaborada, ¡que sea creativa!
+  level3: 'Las pranks que me puedes hacer son grandes y un poco más pillas, y además
+    acepto grandes regalos. Si quieres, puedes darle un ligero toque molesto: por
+    ejemplo, ponerme 100 carteles por la base, 100 banners, 100 entidades o cualquier
+    cosa así, además de la prank principal. No más de 100.'
+  level4: 'Puedes joderme mucho, hasta 500 elementos molestos. Puedes matarme, pero
+    tienes que devolverme todos mis ítems. Puedes hacerme una prank gigante con cualquier
+    cosa, siempre y cuando no me hagas perder materiales (explosiones, fuego, lava)
+    ni llenar mi base de obsidiana. Puedes esconderme ítems de mi base si me das pistas
+    o un rol de dónde están. Puedes hacerme un regalo gigante: darme tu base entera,
+    incluso.'
+  level5: Quiero que me hagas daño, quiero llorar jugando a Minecraft. Puedes matarme
+    si quieres y robarme mis ítems. Puedes matar a mis mascotas. Me da igual todo.
+    No me hago responsable de que explotes mi base entera si quieres. Soy tuyo, aunque
+    también puedes hacerme cualquier regalo, como darte tu cuenta de Minecraft para
+    jugar con tu usuario.
+  level6: 'Nivel más alto: si tienes esto puedes hacer lo que sea, solo si alguien
+    más tiene un nivel 6 (o sea, el mismo nivel) o un nivel 5 con 1 comodín.'
+blacklist:
+  unavailable: La lista negra de bloques está desactivada. Activa el módulo blacklist para usarla.
+  active: El módulo de lista negra está activo.
+  menu:
+    title: Bloques Restringidos
+    header: Prevenir colocación y uso de objetos en lista negra.
+    blocks: Objetos Denegados
+    blocks_tip: Ver lista de materiales de bloques en lista negra
+    notify: Alertas de Administrador
+    notify_tip: Notificar al staff cuando se intenten acciones restringidas
+    status: Estado de Lista Negra
+    status_tip: Estado actual del módulo de protección
+  denied: 'No puedes usar %s en este servidor.'
+  alert: '%s intentó usar %s, que está en la lista negra, en %s.'
+  list: 'Materiales en la lista negra: %s'
+  added: '%s se añadió a la lista negra.'
+  removed: '%s se quitó de la lista negra.'
+  already: '%s ya está en la lista negra.'
+  not_listed: '%s no está en la lista negra.'
+  invalid: '''%s'' no es un material conocido.'
+  menu_add_hand: 'Añadir el objeto en la mano'
+  menu_add_hand_tip: 'Pone en la lista negra el objeto que sostienes'
+  menu_remove: 'Quitar %s'
+  menu_add_name: 'Añadir por nombre'
+  menu_add_name_tip: 'Escribe el nombre de un material, por ejemplo TNT'
+  menu_add_name_field: 'Nombre del material'
+  menu_remove_tip: 'Vuelve a permitir este material'
+  menu_remove_confirm: '¿Quitar %s de la lista negra?'
+integrations:
+  console_summary: 'Integraciones del ecosistema: Nexus, BlockProt Reloaded, Floodgate, LuckPerms, PlaceholderAPI.'
+  status_line: '%s: %s'
+  menu:
+    title: Integraciones del Ecosistema
+    header: Estado de plugins conectados y enlaces del ecosistema.
+    connected: 'Servicios conectados: %s'
+    nexus: Zelly's Nexus
+    nexus_tip: Abrir hub central de nexus y enlace de red
+    blockprot_tip: Protecciones avanzadas de cofres y puertas
+    floodgate: Bedrock y Floodgate
+    floodgate_tip: Renderizado de formularios Geyser para Bedrock
+    perms: LuckPerms
+    perms_tip: Integración del sistema de permisos
+    papi: PlaceholderAPI
+    papi_tip: Soporte de expansión de placeholders
+    blockprot_reloaded: BlockProt Reloaded
+
+modules:
+  title: Módulos
+  header: 'Módulos activos: %s de %s'
+  group: '%s'
+  line: '  %s: %s - %s'
+  footer_admin: 'Activa o desactiva un módulo con /zg config enable <módulo> o /zg config disable <módulo>, o con el botón Configurar de esta pantalla.'
+  footer_player: 'Un módulo desactivado no está disponible en este servidor. Pide a un admin que lo active.'
+  configure: Configurar módulos
+  configure_tip: Abre el editor de ajustes para activar o desactivar módulos y cambiar sus opciones
+import:
+  usage: 'Uso: /zg import <griefprevention|worldguard>'
+  not_found: No se encontraron datos de claims de GriefPrevention en %s.
+  regions_disabled: El módulo de regiones está desactivado; actívalo antes de importar claims.
+  done: Importados %s claims; %s omitidos porque se solapan con una región existente o su mundo no está cargado; %s claims de administración, subdivisiones o archivos ilegibles ignorados.
+  worldguard_missing: 'WorldGuard no está instalado o no está activo, así que no hay nada que importar.'
+  worldguard_done: 'Se importaron %s regiones de WorldGuard; %s omitidas porque se solapan con una región existente o su nombre ya existe; %s regiones globales o no compatibles ignoradas.'
+help:
+  usage:
+    menu: '/zg menu'
+    admin: '/zg admin'
+    about: '/zg about'
+    modules: '/zg modules'
+    reload: '/zg reload'
+    user: '/zg user'
+    blockprot: '/zg blockprot'
+    config: '/zg config [module]'
+    integrations: '/zg integrations'
+    debug: '/zg debug [run] [group]'
+    help: '/zg help [command]'
+    lang: '/zg lang [en|es|menu]'
+    prank: '/zg prank <player> <1-6>'
+    pvp: '/zg pvp [on|off|toggle|status|newbie|menu]'
+    stone: '/zg stone [info|list|buy|give|tier]'
+    graves: '/zg graves'
+    antixray: '/zg antixray [reports|check <player>|reset <player>|menu]'
+    blacklist: '/zg blacklist [list|add <material>|remove <material>|menu]'
+    import: '/zg import <griefprevention|worldguard>'
+    log: '/zg log <inspect|lookup|rollback|restore|apply|cancel|purge> [filters]'
+    region: '/zg region <here|info|list|create|delete|flag|tp|sethome|show> [name] [value]'
+    claim: '/zg claim [menu|wand|list|blocks|trust|untrust|members|rename|borders|locate|locks|flags|transfer|abandon] [claim]'
+    recommended: '/zg recommended [undo] <all|module> [force]'
+  example:
+    menu: '/zg menu'
+    admin: '/zg admin'
+    about: '/zg about'
+    modules: '/zg modules'
+    reload: '/zg reload'
+    user: '/zg user'
+    blockprot: '/zg blockprot'
+    config: '/zg config claims'
+    integrations: '/zg integrations'
+    debug: '/zg debug run persistence'
+    help: '/zg help claim'
+    lang: '/zg lang es'
+    prank: '/zg prank Steve 2'
+    pvp: '/zg pvp off'
+    stone: '/zg stone info'
+    graves: '/zg graves'
+    antixray: '/zg antixray check Steve'
+    blacklist: '/zg blacklist add TNT'
+    import: '/zg import griefprevention'
+    log: '/zg log lookup u:Steve t:2h'
+    region: '/zg region create spawn 30'
+    claim: '/zg claim trust Steve'
+    recommended: '/zg recommended claims'
+  usage_legend: '<valor> es obligatorio, [valor] es opcional, a|b significa elegir uno.'
+  example_label: 'Ejemplo: %s'
+  unknown_topic: 'No hay ayuda para %s. Usa /zg help para ver todos los comandos.'
+  claim_howto_1: 'Cómo reclamar terreno:'
+  claim_howto_2: '1. Usa /zg claim wand para obtener la pala dorada.'
+  claim_howto_3: '2. Haz clic derecho en la primera esquina y luego en la esquina opuesta.'
+  claim_howto_4: '3. Usa Mayús+clic derecho, o /zg claim confirm, para conservar la selección previsualizada.'
+  claim_howto_5: '4. Adminístrala con /zg claim menu; añade amigos con /zg claim trust <jugador>.'
+  title: Comandos de Zelly's Guard
+  hint: Pulsa un comando para escribirlo. Abre el menú con /zg menu.
+  claim_title: Reclamos
+  claim_hint: Marca dos esquinas con la varita de reclamos (pala dorada); usa /zg claim menu para todo lo demás.
+  cmd:
+    menu: Abrir el menú principal
+    admin: Abrir el menú de administración
+    about: Versión y créditos
+    modules: Módulos por grupo, activos o no
+    reload: Recargar la configuración
+    user: Abrir el menú principal
+    reloaded_bridge: Puente con BlockProt Reloaded
+    config: Editar la configuración
+    integrations: Revisar integraciones externas
+    debug: Ejecutar diagnósticos
+    help: Esta lista
+    lang: Cambiar el idioma
+    prank: Hacer una broma a un jugador
+    pvp: Activar o desactivar tu PvP
+    stone: Piedras de protección
+    graves: Encontrar tus tumbas
+    antixray: Informes anti-xray
+    blacklist: Objetos bloqueados
+    import: Importar reclamos de otros plugins
+    log: Consultar y revertir acciones
+    region: Crear y gestionar regiones
+    claim: Reclamar y proteger terreno
+    recommended: Aplicar la configuración recomendada
+  claim_example:
+    locks: '/zg claim locks'
+    menu: '/zg claim menu'
+    wand: '/zg claim wand'
+    create: '/zg claim create'
+    confirm: '/zg claim confirm'
+    cancel: '/zg claim cancel'
+    select: '/zg claim select Casa'
+    list: '/zg claim list'
+    rename: '/zg claim rename Casa'
+    borders: '/zg claim borders Casa'
+    locate: '/zg claim locate Casa'
+    flags: '/zg claim flags'
+    flag: '/zg claim flag pvp deny'
+    members: '/zg claim members'
+    trust: '/zg claim trust Steve build'
+    untrust: '/zg claim untrust Steve'
+    greeting: '/zg claim greeting ¡Bienvenido a mi base!'
+    farewell: '/zg claim farewell ¡Hasta pronto!'
+    subdivide: '/zg claim subdivide'
+    blocks: '/zg claim blocks'
+    transfer: '/zg claim transfer Steve'
+    abandon: '/zg claim abandon Casa'
+  claim:
+    locks: 'Lista los bloques con candado de un claim y abre sus menús; añade open <x> <y> <z> para abrir uno, o strangers para quitar los de quienes no son miembros'
+    cancel: 'Cancelar la selección de la varita (o Mayús+clic izquierdo)'
+    rename: 'Renombrar un reclamo: /zg claim rename <nombre|reset>'
+    borders: 'Mostrar los bordes de un reclamo: /zg claim borders [reclamo]'
+    locate: 'Encontrar un reclamo con un haz: /zg claim locate [reclamo]'
+    flags: 'Abrir los permisos de un reclamo: /zg claim flags [reclamo]'
+    greeting: 'Poner la bienvenida: /zg claim greeting <texto|on|off>'
+    farewell: 'Poner la despedida: /zg claim farewell <texto|on|off>'
+    transfer: 'Dar un reclamo a otro jugador: /zg claim transfer <jugador>'
+    menu: Abrir el menú de reclamos (elige uno si no estás dentro)
+    wand: Obtener la varita de reclamos
+    create: 'Conseguir la varita y ver cómo reclamar terreno'
+    abandon: Abandonar un reclamo
+    trust: Dar acceso a un jugador en tu reclamo
+    untrust: Quitar a un jugador de tu reclamo
+    members: Ver quién puede usar tu reclamo
+    subdivide: Dividir una parte de tu reclamo
+    flag: Cambiar una bandera del reclamo
+    list: Listar tus reclamos
+    blocks: Ver tus bloques de reclamo
+    help: Esta lista
+    select: 'Elegir sobre qué reclamo actúan los demás comandos'
+    confirm: 'Confirmar la selección previa de la varita'
+menu:
+  worlds:
+    title: 'Mundos'
+    header_on: 'Mundos está activado. Pulsa un mundo para elegir su perfil y cambiar sus reglas.'
+    header_off: 'Mundos está desactivado: no se aplica ningún perfil. Puedes preparar y asignar perfiles.'
+    toggle: 'Módulo: %s'
+    toggle_tip: 'Activa o desactiva los perfiles de mundo al momento'
+    reload: 'Recargar perfiles'
+    reload_tip: 'Vuelve a leer modules/worlds/config.yml'
+    profiles: 'Perfiles (%s)'
+    profiles_tip: 'Ver, crear, editar y borrar perfiles'
+    profiles_header: 'Pulsa un perfil para editarlo. Los perfiles en rojo están desactivados.'
+    create: 'Nuevo perfil'
+    create_tip: 'Crea un perfil con las reglas por defecto'
+    new_id: 'Nombre del perfil (letras, números, _ o -)'
+    rename: 'Renombrar perfil'
+    rename_tip: 'Cambia su nombre; las listas de transferencia se actualizan'
+    delete: 'Borrar perfil'
+    delete_tip: 'Elimina este perfil y sus reglas'
+    delete_confirm: '¿Borrar el perfil %s? Su mundo pierde estas reglas. No se puede deshacer.'
+    world_row: '%s: %s'
+    world_tip: 'Elige el perfil y cambia sus reglas'
+    profile_tip: 'Edita todas las reglas de este perfil'
+    profile_header: 'Perfil %s. Pulsa un valor para cambiarlo.'
+    assign: 'Asignar perfil'
+    assign_tip: 'Elige qué perfil se aplica a este mundo'
+    edit: 'Editar %s'
+    none: 'ninguno'
+  delivery:
+    title: 'Entrega de mensajes'
+    tip: 'Chat, barra de acción, título u oculto, por tipo y por mensaje'
+    intro: 'Elige dónde leen los jugadores cada mensaje. Pulsa un botón para cambiar su canal.'
+    all_chat: 'Todo al chat'
+    all_chat_tip: 'Envía todos los tipos al chat y quita las elecciones por mensaje'
+    recommended: 'Recomendado'
+    recommended_tip: 'Avisos cortos en la barra de acción, el resto en el chat'
+    reset: 'Restablecer mensajes'
+    reset_tip: 'Cada mensaje vuelve a seguir su tipo'
+    confirm: 'Esto cambia muchos ajustes a la vez. ¿Continuar?'
+    per_message: 'Por mensaje'
+    per_message_tip: 'Elige el canal de un solo mensaje'
+    group_tip: '%s mensajes'
+    from_kind: '(tipo)'
+    from_override: '(propio)'
+    message_tip: "%s\nMensaje: %s\nTipo: %s\nClic: chat, barra de acción, título, oculto y volver a seguir el tipo"
+    page: 'Página %s de %s'
+    throttle: 'Límite de repetición'
+    throttle_tip: 'Milisegundos antes de repetir el mismo aviso en barra de acción o título. 0 = sin límite.'
+    fade_in: 'Aparición del título'
+    stay: 'Duración del título'
+    fade_out: 'Desaparición del título'
+    ticks_tip: 'Tiempo en ticks (20 ticks = 1 segundo).'
+delivery:
+  kind:
+    denied:
+      name: 'Acciones denegadas'
+      desc: 'Acciones bloqueadas, como construir en un terreno, entrar en él o no tener permiso.'
+    notice:
+      name: 'Avisos cortos'
+      desc: 'Avisos que ocurren solos, como el saludo de un terreno o la marca de combate.'
+    cooldown:
+      name: 'Esperas y enfriamientos'
+      desc: 'Esperas, como el teletransporte a la tumba o el cambio de PvP.'
+    result:
+      name: 'Resultados'
+      desc: 'Confirmaciones de algo que hiciste, como un terreno creado.'
+    error:
+      name: 'Errores'
+      desc: 'Errores y fallos, como jugador no encontrado.'
+    info:
+      name: 'Ayuda y listas'
+      desc: 'Ayuda, líneas de uso, listas y estados. Los textos largos siempre quedan en el chat.'
+  channel:
+    chat: 'chat'
+    actionbar: 'barra de acción'
+    title: 'título'
+    none: 'oculto'
+  value: '%s: %s'
+  all_chat: 'Ahora todos los mensajes van al chat.'
+  recommended: 'Entrega recomendada restaurada. Se conservaron las elecciones por mensaje.'
+  reset: 'Elecciones por mensaje eliminadas; cada mensaje sigue su tipo.'
+  confirm: 'Esto cambia muchos ajustes. Repite para confirmar: %s'
+  unknown: 'Tipo o mensaje desconocido ''%s''. Pulsa Tab para verlos.'
+  not_a_number: '''%s'' no es un número. Escribe solo dígitos.'
+  usage: 'Usa /zg messages delivery [tipo|mensaje] [chat|actionbar|title|none|default], all-chat -y, recommended, reset -y, throttle <ms> o title <fade_in|stay|fade_out> <ticks>.'
+  group:
+    update: "Actualizaciones"
+    config_cli: 'Control desde la consola'
+    data: 'Datos de jugador'
+    network: 'Conexiones salientes'
+    mydata: 'Mis datos'
+    dialog: 'Menús'
+    worlds: 'Mundos'
+    antixray: 'Anti-Xray'
+    blacklist: 'Lista negra'
+    boot: 'Versión'
+    modules: 'Resumen de módulos'
+    claim: 'Terrenos'
+    cmd: 'Comandos'
+    combat: 'Combate'
+    debug: 'Diagnósticos'
+    delivery: 'Entrega de mensajes'
+    grave: 'Tumbas'
+    help: 'Ayuda'
+    hub: 'Menús'
+    integrations: 'Integraciones'
+    lang: 'Idiomas'
+    link: 'Enlaces con plugins'
+    lock: 'BlockProt Reloaded'
+    log: 'Registros'
+    prank: 'Bromas'
+    pvp: 'PvP'
+    region: 'Regiones'
+    stone: 'Piedras de protección'
+worlds:
+  usage: 'Uso: /zg worlds [list|enable|disable|reload] | info|delete <perfil> | create <perfil> [mundo] | rename <perfil> <nuevo> | set <perfil> <clave> <valor> | <mundo> profile <perfil|none> | <mundo> flag <clave> <valor>'
+  module_on: 'Mundos está activado.'
+  module_off: 'Mundos está desactivado. Usa /zg worlds enable para aplicar los perfiles.'
+  reload_done: 'Se han recargado %s perfiles de mundo.'
+  created: 'Se ha creado el perfil %s. Abre /zg worlds para editarlo.'
+  rename_done: 'El perfil %s ahora se llama %s.'
+  deleted: 'Se ha borrado el perfil %s.'
+  delete_hint: 'Ejecuta %s para borrar este perfil.'
+  saved: 'Se ha guardado el perfil %s (%s).'
+  assign_done: 'El perfil %s se aplica ahora a %s.'
+  unassign_done: 'Ya no se aplica ningún perfil a %s.'
+  unknown_world: 'No hay ningún mundo cargado llamado %s. Mundos cargados: %s'
+  no_profile: '%s no tiene perfil. Asigna uno con /zg worlds <mundo> profile <perfil>.'
+  unknown_key: 'No existe la clave de perfil %s. Pulsa Tab para verlas.'
+  invalid_value: '%s no es un valor válido para %s.'
+  unknown_profile: 'No hay ningún perfil llamado %s. Usa /zg worlds list.'
+  invalid_id: 'Los nombres de perfil usan de 1 a 32 letras, números, _ o -.'
+  exists: 'Ya existe un perfil con ese nombre. Elige otro.'
+  failed: 'No se ha podido guardar el archivo de mundos. Revisa si modules/worlds/config.yml tiene errores.'
+  empty: 'Aún no hay perfiles de mundo. Crea uno con /zg worlds create <nombre>.'
+  row: '%s: mundo %s, %s'
+  info_header: 'Perfil %s:'
+  info_row: '%s: %s'
+  locks_blocked: 'Los bloqueos de bloques están desactivados en este mundo.'
+  locks_limit: 'Llegaste al límite de %1$s bloqueos en este mundo. Desbloquea un bloque primero.'
+  pranks_blocked: 'Las bromas están desactivadas en el mundo de ese jugador.'
+  field:
+    enabled: 'Perfil activo'
+    enabled_tip: 'Desactivado, el perfil se guarda pero no se aplica nada.'
+    world: 'Mundo'
+    world_tip: 'Mundo al que se aplica este perfil. Los demás perfiles pierden ese mundo. Escribe - para ninguno.'
+    alias: 'Nombre visible'
+    alias_tip: 'Segundo nombre del perfil en comandos y otros plugins.'
+    pvp: 'PvP'
+    pvp_tip: 'Desactivado, bloquea el daño entre jugadores aquí. Se aplica con el módulo PvP activo.'
+    claims_enabled: 'Reclamos'
+    claims_enabled_tip: 'Desactivado, los jugadores no pueden crear reclamos aquí.'
+    max_claims: 'Reclamos por jugador'
+    max_claims_tip: 'Unidad: reclamos. 0 es sin límite. Si se cambió el límite global, se aplica el menor.'
+    max_claim_size: 'Lado máximo del reclamo'
+    max_claim_size_tip: 'Unidad: bloques. 0 es sin límite. Si se cambió el límite global, se aplica el menor.'
+    keep_inventory: 'Conservar inventario'
+    keep_inventory_tip: 'Al morir aquí se conservan objetos y experiencia y no hay tumba. Se aplica con Tumbas activo.'
+    allow_pranks: 'Bromas'
+    allow_pranks_tip: 'Desactivado, bloquea las bromas a jugadores en este mundo, de Guard y de Zelly''s Nexus.'
+    explosions: 'Explosiones'
+    explosions_tip: 'Desactivado, ninguna explosión destruye bloques, cuadros ni marcos aquí. Sigue haciendo daño.'
+    mob_spawning: 'Aparición natural de criaturas'
+    mob_spawning_tip: 'Desactivado, las criaturas no aparecen solas aquí. Generadores, huevos, cría y comandos siguen funcionando.'
+    difficulty: 'Dificultad'
+    difficulty_tip: 'Clic para cambiar. Guard la aplica al cargar el mundo o cambiar el perfil. - deja el mundo como está.'
+    game_mode: 'Modo de juego'
+    game_mode_tip: 'Clic para cambiar. Se aplica al entrar, salvo a jugadores con zguard.bypass. - no cambia nada.'
+    respawn_world: 'Mundo de reaparición'
+    respawn_world_tip: 'Nombre del mundo. Quien muere aquí sin cama ni nexo reaparece allí. Escribe - para las reglas normales.'
+    spawn_x: 'Reaparición X'
+    spawn_x_tip: 'Unidad: bloques. Punto de reaparición tras morir, en el mundo de reaparición o aquí. Requiere X, Y y Z. - lo borra.'
+    spawn_y: 'Reaparición Y'
+    spawn_y_tip: 'Unidad: bloques. Punto de reaparición tras morir, en el mundo de reaparición o aquí. Requiere X, Y y Z. - lo borra.'
+    spawn_z: 'Reaparición Z'
+    spawn_z_tip: 'Unidad: bloques. Punto de reaparición tras morir, en el mundo de reaparición o aquí. Requiere X, Y y Z. - lo borra.'
+    spawn_yaw: 'Giro al reaparecer'
+    spawn_yaw_tip: 'Unidad: grados, de -180 a 180. Dirección al reaparecer en ese punto. - equivale a 0.'
+    spawn_pitch: 'Inclinación al reaparecer'
+    spawn_pitch_tip: 'Unidad: grados, de -90 a 90. Ángulo de visión al reaparecer en ese punto. - equivale a 0.'
+    border_size: 'Tamaño del borde'
+    border_size_tip: 'Unidad: bloques, lado del cuadrado. Guard fija el borde de este mundo. - deja el borde como está.'
+    border_center_x: 'Centro del borde X'
+    border_center_x_tip: 'Unidad: bloques. Se usa si hay un tamaño de borde. - equivale a 0.'
+    border_center_z: 'Centro del borde Z'
+    border_center_z_tip: 'Unidad: bloques. Se usa si hay un tamaño de borde. - equivale a 0.'
+    blockprot_enabled: 'Bloqueos de bloques'
+    blockprot_enabled_tip: 'Desactivado, nadie puede bloquear bloques aquí. Requiere BlockProt Reloaded y el módulo de Regiones.'
+    max_locks: 'Bloqueos por jugador'
+    max_locks_tip: 'Unidad: bloqueos en este mundo. 0 significa sin límite. Requiere BlockProt Reloaded y el módulo de Regiones.'
+console:
+  antixray_read_failed: 'No se pudieron leer las estadísticas de anti-xray: %s'
+  antixray_save_failed: 'No se pudieron guardar las estadísticas de anti-xray: %s'
+  antixray_unknown_ore: 'Mineral desconocido en %s (tracked_ores): %s'
+  boot_contribution_ignored: 'Se ignora la contribución de arranque de %s: no es un mapa.'
+  markers_enabled: 'Marcadores de parcelas activados para %s.'
+  markers_unavailable: 'Los marcadores de parcelas para %s no están disponibles: %s'
+  markers_update_failed: 'No se pudieron actualizar los marcadores de parcelas: %s'
+  recommended_applied: 'Se aplicó la configuración global recomendada.'
+  recommended_module: 'Se activó el módulo recomendado %s.'
+  recommended_restored: 'Se restauró la configuración global guardada antes de la configuración recomendada.'
+  recommended_module_restored: 'Se restauró el módulo %s al estado guardado antes de la configuración recomendada.'
+  recommended_start_failed: 'La configuración recomendada no se pudo aplicar al arrancar.'
+  recommended_defaults_failed: 'No se pudieron escribir los ajustes por defecto de %s: %s'
+  save_failed: 'No se pudo guardar %s: %s'
+  dialog_api_missing: 'La API de diálogos de Paper no está disponible en este servidor; los diálogos no están disponibles.'
+  nexus_link_failed: 'No se pudo enlazar el plugin Nexus: %s'
+  grave_corrupt: 'Se omite una entrada de tumba dañada: %s'
+  layout_migration_failed: 'Falló la migración de la estructura de la carpeta de datos: %s'
+  folders_grouped: 'Se agruparon las carpetas de módulos y los archivos de datos; copia de seguridad en %s'
+  legacy_moved: 'Se movieron los archivos antiguos a data/; copia de seguridad en %s'
+  reloaded: 'Recargado en %s ms'
+  auto_reload: 'Configuración de Guard recargada automáticamente por cambios en disco.'
+  commands_redacted: 'Se censuraron %s entradas guardadas del registro de comandos.'
+  recommended_on_start: 'apply_recommended_on_start es true; se aplica la configuración recomendada.'

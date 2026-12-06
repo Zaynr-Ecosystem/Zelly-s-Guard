@@ -1,0 +1,211 @@
+# Copyright (c) 2026 Zar
+#
+# This file is part of Zelly's Guard <https://github.com/Zaynr-Ecosystem/Zelly-s-Guard>.
+#
+# Zelly's Guard is free software: you can redistribute it and/or modify it
+# under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version. It is distributed WITHOUT ANY
+# WARRANTY. See the LICENSE file at the root of this repository.
+
+# Whether the claims module is active. Requires a full server restart.
+# Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+enabled: true
+
+# Material of the wand item used to select and create region corners
+# Type: text, any Bukkit material name. Default: "GOLDEN_SHOVEL". Allowed values: any block or item material. Recommended: "GOLDEN_SHOVEL".
+tool_material: "GOLDEN_SHOVEL"
+
+# Particle displayed at selected corners during claim creation
+# Type: text, any Bukkit particle name. Default: "HAPPY_VILLAGER". Allowed values: any loaded particle name. Recommended: "HAPPY_VILLAGER".
+selection_corner_particle: "HAPPY_VILLAGER"
+
+# Days a claim owner may stay offline before their claims and subdivisions are removed
+# Type: integer. Default: 0. Allowed values: 0 to 3650 (0 turns expiry off). Recommended: 0.
+expiration_days: 0
+
+# Whether claim size is limited by claim blocks earned through playtime
+# Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+blocks:
+  enabled: true
+  # Claim blocks every player starts with
+  # Type: integer. Default: 150. Allowed values: 0 to 1000000. Recommended: 150.
+  starting: 150
+  # Claim blocks earned per hour of time online, credited every minute
+  # Type: integer. Default: 100. Allowed values: 0 to 100000. Recommended: 100.
+  per_hour: 100
+  # Highest number of claim blocks that playtime alone can accrue (admin bonus blocks are extra)
+  # Type: integer. Default: 20000. Allowed values: 0 to 10000000. Recommended: 20000.
+  max_accrued: 20000
+
+trust:
+  # Trust level granted by /zg claim trust <player> when no level is given
+  # Type: text. Default: "BUILD". Allowed values: ACCESS, CONTAINER, BUILD, MANAGE. Recommended: "BUILD".
+  default_level: "BUILD"
+
+map_markers:
+  # Draw claims on BlueMap or squaremap when one of them is installed
+  # Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+  enabled: true
+  # Name of the marker layer shown in the web map
+  # Type: text. Default: "Claims". Allowed values: any text. Recommended: "Claims".
+  label: "Claims"
+  # Outline and fill colour of claim areas, as a hex RGB value
+  # Type: text. Default: "#F2D16B". Allowed values: any #RRGGBB value. Recommended: "#F2D16B".
+  color: "#F2D16B"
+
+wand:
+  # Remove the claim wand from the inventory after a claim is confirmed or the selection is cancelled
+  # Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+  remove_after_use: true
+  # Show the selection progress and how to confirm or cancel it above the hotbar
+  # Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+  selection_action_bar: true
+
+names:
+  # Longest name a player can give a claim with /zg claim rename
+  # Type: integer. Default: 32. Allowed values: 4 to 64. Recommended: 32.
+  max_length: 32
+
+borders:
+  # Seconds the claim borders stay visible after Show borders
+  # Type: integer, seconds. Default: 15. Allowed values: 1 to 300. Recommended: 15.
+  duration_seconds: 15
+  # Blocks below the player's feet where the border columns start
+  # Type: integer, blocks. Default: 5. Allowed values: 0 to 64. Recommended: 5.
+  below: 5
+  # Blocks above the player's feet where the border columns end
+  # Type: integer, blocks. Default: 10. Allowed values: 0 to 64. Recommended: 10.
+  above: 10
+  # Particle used to draw the border columns
+  # Type: text, any Bukkit particle name. Default: "END_ROD". Allowed values: any particle without extra data. Recommended: "END_ROD".
+  particle: "END_ROD"
+  # Distance between two particles, along the edges and up the columns
+  # Type: integer, blocks. Default: 2. Allowed values: 1 to 8. Recommended: 2.
+  step: 2
+  # How often the borders are redrawn while shown (20 ticks = 1 second)
+  # Type: integer, ticks. Default: 10. Allowed values: 2 to 100. Recommended: 10.
+  refresh_ticks: 10
+
+locate:
+  # Seconds the locate beam stays visible
+  # Type: integer, seconds. Default: 20. Allowed values: 1 to 300. Recommended: 20.
+  duration_seconds: 20
+  # Particle used to draw the locate beam
+  # Type: text, any Bukkit particle name. Default: "END_ROD". Allowed values: any particle without extra data. Recommended: "END_ROD".
+  particle: "END_ROD"
+  # Distance between two particles in the beam
+  # Type: integer, blocks. Default: 2. Allowed values: 1 to 8. Recommended: 2.
+  step: 2
+  # How often the beam is redrawn while shown (20 ticks = 1 second)
+  # Type: integer, ticks. Default: 10. Allowed values: 2 to 100. Recommended: 10.
+  refresh_ticks: 10
+  # Also draw a beam at each of the four claim corners
+  # Type: boolean. Default: false. Allowed values: true, false. Recommended: false.
+  corners: false
+
+greetings:
+  # Whether claim greeting and farewell messages are allowed at all
+  # Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+  enabled: true
+  # Longest greeting or farewell text a player can set
+  # Type: integer, characters. Default: 64. Allowed values: 8 to 256. Recommended: 64.
+  max_length: 64
+  # Whether players may use & colour codes in greetings and farewells
+  # Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+  allow_colors: true
+  # Seconds before the same player sees another greeting
+  # Type: integer, seconds. Default: 3. Allowed values: 0 to 600. Recommended: 3.
+  cooldown_seconds: 3
+
+# What the protected-blocks flag covers: players below Build trust cannot place or lock these in a claim or stone.
+protected_blocks:
+  # Cover every block BlockProt Reloaded can lock
+  # Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+  use_blockprot_lockables: true
+  # Cover armor stands and item frames that BlockProt Reloaded can protect
+  # Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+  use_blockprot_entities: true
+  # Extra blocks from any plugin
+  # Type: list of Bukkit material names. Default: SPAWNER, BEACON, CONDUIT, RESPAWN_ANCHOR, ENDER_CHEST. Allowed values: any material. Recommended: the default.
+  materials:
+    - "SPAWNER"
+    - "BEACON"
+    - "CONDUIT"
+    - "RESPAWN_ANCHOR"
+    - "ENDER_CHEST"
+  # Named block groups; containers is every block with an inventory
+  # Type: list. Default: shulker_boxes, containers. Allowed values: shulker_boxes, containers. Recommended: both.
+  groups:
+    - "shulker_boxes"
+    - "containers"
+  # Ask other plugins, through GuardProtectedBlockEvent, whether a visitor may place a block
+  # Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+  plugin_hooks: true
+  # Seconds before the same player sees another denial notice
+  # Type: integer, seconds. Default: 3. Allowed values: 0 to 60. Recommended: 3.
+  notice_cooldown_seconds: 3
+
+# Link with BlockProt Reloaded: block locks inside a claim follow the claim.
+block_locks:
+  # Locks follow claim trust, and the claim menu lists them
+  # Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+  enabled: true
+  # A lock made by a member with Build trust or more belongs to the claim owner
+  # Type: boolean. Default: false. Allowed values: true, false. Recommended: false.
+  bind_member_locks: false
+  # What happens to the owner's locks when a claim is abandoned, expires or is deleted
+  # Type: text. Default: "keep". Allowed values: keep, unlock. Recommended: "keep".
+  on_abandon: "keep"
+  # Seconds the lock count of a claim is cached
+  # Type: integer, seconds. Default: 30. Allowed values: 0 to 600. Recommended: 30.
+  count_cache_seconds: 30
+  # Locks shown on one page of the claim locks menu
+  # Type: integer. Default: 8. Allowed values: 1 to 30. Recommended: 8.
+  locks_per_page: 8
+  # Remember lock changes for areas that are not loaded and apply them when they load
+  # Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+  queue_unloaded: true
+
+# Protection every claim and protection stone has for visitors (non-members) until its owner changes that flag.
+# true blocks the action for visitors; members and the owner follow their trust level.
+default_protection:
+  # Block placing and breaking blocks
+  # Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+  build: true
+  # Block visitors placing or locking protected blocks, even where they may build
+  # Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+  protected_blocks: true
+  # Block doors, buttons and levers
+  # Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+  interact: true
+  # Block blocks that are not containers
+  # Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+  use: true
+  # Block chests and other containers
+  # Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+  chest_access: true
+  # Block players hurting each other
+  # Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+  pvp: true
+  # Block explosions breaking blocks and hurting entities
+  # Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+  explosions: true
+  # Block fire spreading and burning blocks
+  # Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+  fire: true
+  # Block hostile mobs changing blocks
+  # Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+  mob_griefing: true
+  # Block hostile mobs spawning naturally
+  # Type: boolean. Default: false. Allowed values: true, false. Recommended: false.
+  mob_spawning: false
+  # Block visitors walking in
+  # Type: boolean. Default: false. Allowed values: true, false. Recommended: false.
+  entry: false
+  # Block visitors dropping items
+  # Type: boolean. Default: false. Allowed values: true, false. Recommended: false.
+  item_drop: false
+  # Block visitors picking up items
+  # Type: boolean. Default: false. Allowed values: true, false. Recommended: false.
+  item_pickup: false

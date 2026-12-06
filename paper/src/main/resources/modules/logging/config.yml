@@ -1,0 +1,71 @@
+# Copyright (c) 2026 Zar
+#
+# This file is part of Zelly's Guard <https://github.com/Zaynr-Ecosystem/Zelly-s-Guard>.
+#
+# Zelly's Guard is free software: you can redistribute it and/or modify it
+# under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version. It is distributed WITHOUT ANY
+# WARRANTY. See the LICENSE file at the root of this repository.
+
+# Action logging and rollback settings
+# Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+enabled: true
+
+# Days to keep logged actions in the database; older entries are purged automatically
+# Type: integer. Default: 30. Allowed values: 1-365. Recommended: 30.
+retention_days: 30
+
+# Number of logged actions to buffer in memory before flushing to database
+# Type: integer. Default: 100. Allowed values: 10-10000. Recommended: 100.
+queue_batch_size: 100
+
+# Most log entries one /zg log rollback or restore can undo or reapply
+# Type: integer. Default: 5000. Allowed values: 1-1000000. Recommended: 5000.
+rollback_limit: 5000
+
+# What is recorded besides block breaks and placements. Each switch can be turned off on its own.
+# Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+track:
+  # Items put into or taken out of containers (rollback puts them back)
+  containers: true
+  # Chat messages
+  chat: true
+  # Commands typed by players
+  commands: true
+  # Players and mobs killed by players
+  kills: true
+  # Text written on signs
+  signs: true
+  # Blocks destroyed by fire
+  fire: true
+  # Blocks destroyed by explosions, logged as #creeper, #tnt, #explosion and so on
+  explosions: true
+  # Blocks washed away by water or lava, logged as #water or #lava
+  liquids: true
+  # Blocks taken or placed by mobs such as endermen or ravagers
+  mobs: true
+  # Commands whose arguments are stored as <redacted> (passwords, private messages).
+  # Matches the command label or its first argument, with or without a plugin: prefix
+  # Type: list of command labels. Default: the auth and private-message commands below.
+  command_redact:
+    - login
+    - l
+    - register
+    - reg
+    - changepassword
+    - changepass
+    - unregister
+    - totp
+    - 2fa
+    - msg
+    - tell
+    - w
+    - whisper
+    - m
+    - t
+    - pm
+    - dm
+    - r
+    - reply
+    - mail

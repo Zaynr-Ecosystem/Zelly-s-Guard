@@ -1,0 +1,57 @@
+# Copyright (c) 2026 Zar
+#
+# This file is part of Zelly's Guard <https://github.com/Zaynr-Ecosystem/Zelly-s-Guard>.
+#
+# Zelly's Guard is free software: you can redistribute it and/or modify it
+# under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version. It is distributed WITHOUT ANY
+# WARRANTY. See the LICENSE file at the root of this repository.
+
+# Combat tag and combat log prevention settings
+# Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+enabled: true
+
+# Duration in seconds of the combat tag after dealing or taking damage
+# Type: integer. Default: 15. Allowed values: 1-300. Recommended: 15.
+tag_duration_seconds: 15
+
+# Prevent players from flying with elytra while combat-tagged
+# Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+disable_elytra: true
+
+# Punish players who disconnect while combat-tagged
+# Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+punish_disconnect: true
+
+# Action taken on combat disconnect. WARN announces it to the server and logs it. KILL kills the player.
+# DROP_INVENTORY drops the items where they logged out and keeps the XP. DROP_ALL drops items and XP.
+# COMMANDS runs punish_commands from the console. NONE does nothing.
+# Type: text. Default: "WARN". Allowed values: WARN, KILL, DROP_INVENTORY, DROP_ALL, COMMANDS, NONE. Recommended: "WARN".
+punish_action: "WARN"
+
+# Console commands run when punish_action is COMMANDS. <player> is replaced with the player's name.
+# Type: list of commands without the leading slash. Default: empty.
+punish_commands: []
+
+# Display a live countdown timer in the player's action bar
+# Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+actionbar_timer: true
+
+# Commands a combat-tagged player cannot run until the tag ends; ender pearls and chorus fruit are blocked too.
+# Matches the command label or its first argument, with or without a plugin: prefix. Staff with zguard.bypass are exempt.
+# Type: list of command labels. Default: teleport, home, warp and ender chest commands below.
+blocked_commands:
+  - spawn
+  - home
+  - homes
+  - warp
+  - tpa
+  - tpaccept
+  - tpahere
+  - tp
+  - back
+  - rtp
+  - wild
+  - ec
+  - enderchest

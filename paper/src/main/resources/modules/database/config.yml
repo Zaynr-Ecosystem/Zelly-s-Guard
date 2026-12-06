@@ -1,0 +1,42 @@
+# Copyright (c) 2026 Zar
+#
+# This file is part of Zelly's Guard <https://github.com/Zaynr-Ecosystem/Zelly-s-Guard>.
+#
+# Zelly's Guard is free software: you can redistribute it and/or modify it
+# under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version. It is distributed WITHOUT ANY
+# WARRANTY. See the LICENSE file at the root of this repository.
+
+
+storage:
+  # Storage engine: "sqlite" or "mysql".
+  # Type: text. Default: "sqlite". Allowed values: sqlite, mysql. Recommended: "sqlite" for a single server, "mysql" for a shared database.
+  type: "sqlite"
+
+  # SQLite specific configuration
+  sqlite:
+    # Database filename inside the plugin data directory.
+    # Type: text, relative file name. Default: "guard.db". Allowed values: any writable file name. Recommended: "guard.db".
+    file: "guard.db"
+
+  # MySQL / MariaDB specific configuration
+  mysql:
+    # Remote hostname or IP address of the MySQL server.
+    # Type: text, host name or IP address. Default: "localhost". Allowed values: any reachable host. Recommended: "localhost" when the database runs on the same machine.
+    host: "localhost"
+    # Port of the MySQL service (default: 3306).
+    # Type: integer. Default: 3306. Allowed values: 1-65535. Recommended: 3306.
+    port: 3306
+    # Database schema name.
+    # Type: text. Default: "guard". Allowed values: any existing schema name. Recommended: "guard".
+    database: "guard"
+    # Database authentication username.
+    # Type: text. Default: "guard". Allowed values: any MySQL user. Recommended: a dedicated user with rights only on this schema.
+    user: "guard"
+    # Database authentication password.
+    # Type: text. Default: "" (empty). Allowed values: any password accepted by the server. Recommended: a unique password.
+    password: ""
+    # HikariCP connection pool size.
+    # Type: integer. Default: 10. Allowed values: 2-64. Recommended: 10.
+    pool_size: 10

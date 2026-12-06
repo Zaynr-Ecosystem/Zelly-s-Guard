@@ -1,0 +1,38 @@
+# Copyright (c) 2026 Zar
+#
+# This file is part of Zelly's Guard <https://github.com/Zaynr-Ecosystem/Zelly-s-Guard>.
+#
+# Zelly's Guard is free software: you can redistribute it and/or modify it
+# under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version. It is distributed WITHOUT ANY
+# WARRANTY. See the LICENSE file at the root of this repository.
+
+# Anti-Xray suspicion heuristics and staff alerts
+# Type: boolean. Default: false. Allowed values: true, false. Recommended: false.
+enabled: true
+
+# Send an alert to online staff with permission when abnormal mining is detected
+# Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+alert_staff: true
+
+# Suspicious ore-mining rate threshold before triggering an alert
+# Type: integer. Default: 10. Allowed values: 1-100. Recommended: 10.
+suspicion_threshold: 10
+
+# Minimum number of separate ore veins found inside the window before an alert can fire
+# Type: integer. Default: 3. Allowed values: 1-100. Recommended: 3.
+min_veins: 3
+
+# Length of the rolling window, in minutes, used to compare ore veins with stone mined
+# Type: integer. Default: 30. Allowed values: 1-1440. Recommended: 30.
+window_minutes: 30
+
+# Ores counted as finds. Blocks of the same ore within 4 blocks of each other count as one vein.
+# Type: list of block material names. Default: diamond, emerald and ancient debris ores.
+tracked_ores:
+  - DIAMOND_ORE
+  - DEEPSLATE_DIAMOND_ORE
+  - EMERALD_ORE
+  - DEEPSLATE_EMERALD_ORE
+  - ANCIENT_DEBRIS

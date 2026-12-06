@@ -1,0 +1,2030 @@
+# Copyright (c) 2026 Zar
+#
+# This file is part of Zelly's Guard <https://github.com/Zaynr-Ecosystem/Zelly-s-Guard>.
+#
+# Zelly's Guard is free software: you can redistribute it and/or modify it
+# under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version. It is distributed WITHOUT ANY
+# WARRANTY. See the LICENSE file at the root of this repository.
+
+prefix: '[Zelly''s Guard]'
+boot:
+  version: Zelly's Guard v%s
+  build: 'Build of %s: %s compiled, %s published'
+  platform: Minecraft 26.x (Paper family)
+  language: 'Language: English'
+  tagline: All-in-one protection for Paper and Folia
+  mojang_notice: 'Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.'
+  detecting: Detecting integrations...
+  manager: (ModuleManager) -> Enabling manager...
+  summary: '%s/%s modules loaded in %sms (%s disabled, %s failed)'
+  network_title: 'Outgoing network calls (one list for every Zaynr plugin)'
+  network_sends: 'sends: %s'
+  module_failed: Module %s failed to enable
+  group_land: 'Land & Protection'
+  group_combat: 'Combat & PvP'
+  group_world: 'World & Safety'
+  group_admin: 'Admin & Tools'
+  group_other: 'Other'
+status:
+  loaded_in: loaded in %sms
+  disabled: disabled
+  failed: failed
+  found: found
+  not_found: not found
+  "on": "ON"
+  "off": "OFF"
+state:
+  enabled: Enabled
+  disabled: Disabled
+plugin:
+  disabled: Zelly's Guard disabled.
+update:
+  available: 'Zelly''s Guard %s is available: %s'
+  check_failed: 'Could not check for updates (%1$s). Turn the check off with network.update_checks if this server has no internet.'
+  uptodate: Zelly's Guard %s is up to date.
+  no_releases: 'Zelly''s Guard %s: no public releases to compare with yet.'
+config:
+  invalid: '%s in %s has an invalid value (%s); using the default %s.'
+  added: Added %s missing keys to %s.
+  saved: Saved %s = %s.
+  restart_required: '%s changes after a restart.'
+config_cli:
+  usage: 'Usage: /zg config modules | enable <module> | disable <module> | get <module> [setting] | set <module> <setting> <value>'
+  module: '%s: %s'
+  toggled: 'Module ''%s'' is now %s.'
+  value: '%s %s = %s'
+  saved: '%s: %s set to %s.'
+  unknown_module: 'Unknown module ''%s''. List them with /zg config modules.'
+  unknown_key: '''%s'' has no setting ''%s''. List them with /zg config get %s.'
+  bad_value: '''%s'' is not valid for %s. Expected something like: %s.'
+  no_switch: 'Module ''%s'' cannot be turned on or off. Change its settings with /zg config set.'
+  blocked: 'Console control is limited: change console_control in config.yml (full, toggles or off).'
+  'on': 'enabled'
+  'off': 'disabled'
+storage:
+  connected: Storage ready (%s).
+  failed: 'Storage could not start: %s'
+  retry: 'Database write failed, retrying in %ss: %s'
+  unwritten: '%s queued database writes could not be written before shutdown.'
+link:
+  nexus_found: Zelly's Nexus detected, link active.
+  nexus_absent: Zelly's Nexus not installed, running standalone.
+  nexus_opened: Nexus interface opened.
+cmd:
+  no_permission: No permission. Ask an admin, or use /zg help.
+  auth_required: You must authenticate first before using Zelly's Guard.
+  dialogs_unavailable: 'This server cannot show menus. Update Paper to the latest build, or set use-menus: false in config.yml and use the /zg commands.'
+  players_only: Only players can use this.
+  unknown: Unknown subcommand. Use /zg help.
+  lock_moved: 'Locks moved to BlockProt Reloaded. Use /zg blockprot or its own commands.'
+  reloaded: Configuration reloaded in %sms.
+  usage: 'Usage: %s'
+  subcommands: 'Subcommands:'
+  none: None
+  recommended_applied: The recommended setup of %s has been applied.
+  recommended_already: The recommended setup of %s was already applied. Use force
+    to apply it again.
+  recommended_undone: The values saved before the recommended setup of %s were restored.
+  recommended_nothing: There is nothing to undo for %s.
+  recommended_unknown: Unknown target %s. Use all, config, modules or a module name.
+  recommended_failed: The recommended setup of %s could not be applied. Check the
+    console.
+  recommended_restart: A full server restart is required for the changes to take effect.
+  recommended_usage: 'Usage: %s'
+  recommended_cascade: 'Also triggered recommended (%s) for: %s'
+  dialogs_old_client: 'Your Minecraft version cannot show menus; they need 1.21.6 or newer. Use the /zg commands instead, for example /zg claim members.'
+setup:
+  guide_title: 'Zelly''s Guard - First Start Guide'
+  guide_step_1: '%s recommended modules are disabled.'
+  guide_step_2: 'Review every module in plugins/ZellysGuard/config.yml or plugins/ZellysGuard/modules/<module>/config.yml.'
+  guide_step_3: 'Apply the recommended setup:'
+  guide_step_4: 'Documentation:'
+  guide_click: 'Click to run this command'
+  guide_open: 'Click to open the documentation'
+dialog:
+  module_help: 'What is this?'
+  search_title: 'Search results'
+  search_field: 'Setting name or word'
+  search_button: 'Search'
+  search_hint: 'Type part of a name, key or description. Both languages work.'
+  search_count: 'Results for "%2$s": %1$s'
+  search_empty: 'No results. Try a shorter word.'
+  search_short: 'Type at least %s characters.'
+  search_recent: 'Recent'
+  search_recent_tip: 'Settings you changed last, until the server restarts.'
+  search_no_recent: 'You have not changed any setting yet.'
+  search_console: '%s = %s'
+  search_usage: 'Usage: /zg config search <text>'
+  form_edit: 'Edit this page'
+  form_edit_tip: 'Change the switches, numbers and choices of this page and save them at once.'
+  form_body: 'Nothing changes until you press Save.'
+  value_long: 'see tooltip'
+  value_entries: '%s entries'
+  close: Close
+  back: Back
+  home: Home
+  home_tip: Return to the main menu
+  vanilla_menu: "Vanilla menu"
+  return_to: Return to %s
+  return_previous: Return to the previous screen
+  previous: "◄ Previous"
+  next: "Next ►"
+  page: "Page %s of %s"
+  section_general: "General"
+  section_actions: "Module actions"
+  section_options: "Options"
+  section_overview: "Overview"
+  section_use: "Use"
+  section_protection: "Protection"
+  section_people: "People and access"
+  section_setup: "Setup"
+  section_maintenance: "Maintenance"
+  section_danger: "Danger zone"
+  sections_hint: "Pick a section to edit its options."
+  section_count: "%s options in this section"
+  confirm_title: "Confirm"
+  confirm_bulk: "This changes many settings or reloads the plugin at once. Continue?"
+  empty_value: "(empty)"
+  unit:
+    seconds: "Unit: seconds"
+    minutes: "Unit: minutes"
+    hours: "Unit: hours"
+    days: "Unit: days"
+    ticks: "Unit: ticks (20 per second)"
+    blocks: "Unit: blocks"
+    ms: "Unit: milliseconds"
+    percent: "Unit: percent"
+  toggle_all_enable: "Enable All"
+  toggle_all_disable: "Disable All"
+  toggle_all_tip: "Enable or disable all plugin modules at once"
+  global_settings: "Global Settings"
+  global_settings_tip: "Core system, UI dialogs and language preferences"
+  apply_recommended: "Apply Recommended Defaults"
+  apply_recommended_tip: "Apply recommended defaults across all Guard modules"
+  module_status_on: "● %s: ON"
+  module_status_off: "○ %s: OFF"
+  click_to_open: Click to open
+  click_to_toggle: Click to toggle
+  click_to_edit: Click to edit
+  value_current: "Current: %s"
+  save: Save
+  status: 'Status: '
+  value_range: 'Value must be between %s and %s'
+  value_invalid_int: 'Invalid number: %s'
+  value_invalid_decimal: 'Invalid decimal: %s'
+  value_valid_options: 'Valid options: %s'
+  module_settings: 'Module Settings'
+  module_settings_tip: 'Edit every option of this module'
+data:
+  usage: 'Usage: /zg data (opens the menu), /zg data <view|export|delete> <player|uuid> [-y], /zg data network, /zg data purge'
+  purged: 'Purged %1$s log files and %2$s audit lines past their retention time.'
+  exported: 'Exported the data of %1$s to %2$s.'
+  export_disabled: 'Export is turned off. An administrator can turn it on with privacy.export_enabled in /zg config.'
+  export_failed: 'The data could not be read or written. Check the console and run the command again.'
+  view_none: 'Guard stores nothing about %1$s.'
+  view_header: 'Data Guard stores about %1$s:'
+  view_name: 'Claim name: %1$s'
+  view_blocks: 'Claim blocks: %1$s earned, %2$s bonus.'
+  view_regions: 'Regions and claims you own or are trusted in: %1$s.'
+  view_logs: 'Logged actions: %1$s (first %2$s, last %3$s).'
+  view_graves: 'Graves: %1$s.'
+  delete_hint: 'This permanently deletes everything Guard stored about %1$s, including their claims and graves with the items inside. Confirm with %2$s'
+  delete_prompt: 'Player name or UUID'
+  delete_confirm: 'Delete everything Guard stored about %1$s? Their claims and graves, with the items inside, are removed. This cannot be undone.'
+  deleted: 'Deleted the data of %1$s: %2$s claims removed, %3$s regions edited, %4$s graves removed.'
+  audit: '%1$s deleted the stored data of %2$s.'
+  unknown_player: 'Guard knows no player named %1$s. Use their UUID.'
+  invalid_name: 'Type one player name or UUID, without spaces.'
+  failed: 'The player data could not be deleted. Check the console and run the command again.'
+
+network:
+  title: 'Outgoing connections'
+  header: 'Outgoing connections of Guard. A call is only made while its switch is on:'
+  boot_header: 'Outgoing connections:'
+  footer: 'Turn a switch off in /zg config (network). Nothing else leaves this server.'
+  line: '%1$s (%2$s): %3$s. Sends: %4$s. Switch: %5$s'
+  'on': 'ON'
+  'off': 'OFF'
+  fixed: 'always on'
+  no_switch: 'none (Paper loads the libraries)'
+  call:
+    updater:
+      name: 'Update check'
+      sends: 'a request for the public list of releases, nothing about players'
+    metrics:
+      name: 'bStats statistics'
+      sends: 'anonymous server and plugin statistics, no player names or addresses'
+    database:
+      name: 'Remote database'
+      sends: 'everything Guard stores, to the host you chose, only with storage type mysql'
+    libraries:
+      name: 'Library download'
+      sends: 'nothing about you; Paper fetches the database drivers once and keeps them'
+
+privacy:
+  title: 'Privacy and player data'
+  hub_tip: 'Outgoing connections, and view, export, purge or delete the data Guard stores.'
+  body: 'What Guard stores, for how long and what it sends out is explained on the wiki page Privacy.'
+  network: 'Outgoing connections'
+  network_tip: 'Every call Guard makes to another server and the switch that turns it off.'
+  view: 'View player data'
+  view_tip: 'Shows what Guard stored about one player, online or offline, in chat.'
+  export: 'Export player data'
+  export_tip: 'Writes what Guard stored about one player to a file in data/exports/.'
+  purge: 'Purge expired data now'
+  purge_tip: 'Deletes log files and audit lines past their retention time and shows how many.'
+
+mydata:
+  usage: 'Usage: /zg mydata [view|export]'
+  title: 'My data'
+  tip: 'See what Guard stored about you and export it to a file.'
+  export: 'Export my data'
+  export_tip: 'Writes your data to a file in data/exports/ that the server operator can hand to you.'
+  exported: 'Your data was written to %1$s. Ask the server operator for the file.'
+  footer: 'Only an administrator can erase it: ask the server operator.'
+
+hub:
+  data: 'Delete player data'
+  data_tip: 'Erases everything Guard stored about one player, online or offline. Cannot be undone.'
+  worlds: 'Worlds'
+  worlds_tip: 'World profiles: rules, limits and which world uses them'
+  stats:
+    claims: 'Claim blocks used: %s / %s · Claims: %s'
+    stones: 'Protection stones: %s / %s'
+  placements:
+    open: Placements
+    tip: Your claims and protection stones, with coordinates and dimension.
+    title: Your placements
+    empty: You have no claims or protection stones yet. Use /zg help claim to learn how to claim land.
+    stone_row: '%s, %s, %s · %s'
+    claim_tip: Click to open this claim's settings.
+    stone_tip: Protection stone. Break it to free the area.
+  user:
+    title: Zelly's Guard
+    header: Your protection at a glance.
+  admin:
+    title: Guard Administration
+    header: Server-wide protection controls.
+    open: Administration
+  config: Configuration
+  languages: Languages
+  languages_tip: Switch active plugin language file
+  nexus: Open Zelly's Nexus
+  regions: Regions & Claims
+  regions_tip: Inspect claims, members, flags and boundaries
+  stones: Protection Stones
+  stones_tip: View placed protection stones and limits
+  pranks: Pranks Hub
+  pranks_tip: Interactive prank levels and fun utilities
+  blockprot: BlockProt Reloaded
+  blockprot_tip: Open your BlockProt Reloaded lock menu
+  blockprot_admin_tip: Open the BlockProt Reloaded admin menu
+  connected_section: 'Connected plugins'
+  nexus_link: "Zelly's Nexus"
+  nexus_link_tip: "Connected. Open the Zelly's Nexus admin menu"
+  about: About Zelly's Guard
+  modules: Modules
+  modules_tip: Which modules are on, grouped, with what each one does
+  version: 'Version: %s'
+  project: Ecosystem protection by Zar
+  close_tip: Exit menu
+  admin_tip: System configurations, debug and reload
+  nexus_tip: Switch to Zelly's Nexus ecosystem menu
+  reload: Reload Configurations
+  reload_tip: Reload all root and modular configurations
+  reload_run_tip: Click to reload
+  config_tip: Inspect and modify system parameters
+  back_tip: Return to Main Menu
+  integrations: Integrations
+  integrations_tip: Connected plugins and ecosystem
+  graves: Graves & Recovery
+  graves_tip: Recover lost items and locate death spots
+  combat: Combat & PvP
+  combat_tip: Personal PvP mode and combat tagging
+  logging: Action Logging
+  logging_tip: Inspect block changes and rollbacks
+  antixray: Anti-Xray Monitor
+  antixray_tip: Mining suspicion reports and alerts
+  blacklist: Restricted Blocks
+  blacklist_tip: Prevent restricted block placement
+  debug: Diagnostics
+  debug_tip: Run the Guard self-check and print the results in chat
+  dialogs_available: 'Dialog menus: available on this server.'
+  dialogs_missing: 'Dialog menus: not available on this server. Update Paper, or set use-menus: false in config.yml.'
+lang:
+  title: Languages
+  entry: '%s (%s%%)'
+  active: 'Active language: %s'
+  enable_all: Enable all
+  disable_all: Disable all
+  replace: 'Update language files on start: %s'
+  option_en: English (en)
+  option_en_tip: Switch language to English
+  option_es: Español (es)
+  option_es_tip: Switch language to Spanish
+  option_other_tip: 'Switch Guard to the language file "%s".'
+  invalid: 'Unsupported language ''%s''. Use: en, es.'
+  following: 'Following the language of Zelly''s Nexus. Picking a language here turns following off.'
+  follow_off: 'Guard no longer follows the Nexus language. Turn nexus.follow_language back on in the settings.'
+editor:
+  title: 'Configuration: %s'
+  module: Module %s
+  value: Value
+  invalid: 'Invalid value for %s: %s'
+module:
+  integrations:
+    title: Integrations
+    description: Connections with other plugins and mods.
+    what: 'Detects Zelly''s Nexus, Floodgate, PlaceholderAPI, LuckPerms and BlockProt Reloaded and connects Guard to them.'
+    usage: '/zg integrations'
+    example: '/zg integrations'
+  updater:
+    title: Updates
+    description: "Reports newer releases."
+    what: "Compares this version with the release tags on GitHub and tells the console and admins. It never downloads anything."
+    usage: '/zg config updater'
+    example: '/zg config updater'
+  debug:
+    title: Diagnostics
+    description: Self-check and debug tools.
+    what: 'Runs self-checks that tell an admin what is broken.'
+    usage: '/zg debug [run] [group]'
+    example: '/zg debug run persistence'
+  regions:
+    title: Regions
+    description: Protected areas with flags and members.
+    what: 'Admins protect areas such as the spawn and set what is allowed inside with flags.'
+    usage: '/zg region <here|info|list|create|delete|flag|tp|sethome|show>'
+    example: '/zg region create spawn 30'
+  stones:
+    title: Protection Stones
+    description: Blocks that protect an area when placed.
+    what: 'A player places a protection stone and the area around it becomes protected.'
+    usage: '/zg stone [info|list|buy|give|tier]'
+    example: '/zg stone list'
+  claims:
+    title: Claims
+    description: Player claims made with the golden shovel wand.
+    what: 'Players mark two corners with the golden shovel to protect their land and choose who may build there.'
+    usage: '/zg claim [menu|wand|list|trust|untrust|flags|abandon]'
+    example: '/zg claim trust Steve'
+  blacklist:
+    title: Restricted Blocks
+    description: Blocks players may not place.
+    what: 'Stops players from placing the blocks on the list.'
+    usage: '/zg blacklist [list|add <material>|remove <material>|menu]'
+    example: '/zg blacklist add TNT'
+  logging:
+    title: Action Logging
+    description: Block, container and chat history with rollback.
+    what: 'Records who changed blocks and containers, so an admin can look it up and undo it.'
+    usage: '/zg log <inspect|lookup|rollback|restore|apply|cancel|purge> [filters]'
+    example: '/zg log lookup u:Steve t:2h'
+  combat:
+    title: Combat
+    description: Combat tag and anti-escape rules.
+    what: 'Tags players who are fighting: it blocks escape commands and can punish logging out.'
+    usage: '/zg config combat'
+    example: '/zg config set combat tag_duration_seconds 20'
+  pvp:
+    title: PvP
+    description: Personal PvP mode and newbie protection.
+    what: 'Each player chooses whether other players can fight them; new players can start protected.'
+    usage: '/zg pvp [on|off|toggle|status|newbie|menu]'
+    example: '/zg pvp off'
+  graves:
+    title: Graves
+    description: Death drops kept in a grave.
+    what: 'When a player dies, their items wait in a grave they can find again.'
+    usage: '/zg graves [list|info|locate|menu]'
+    example: '/zg graves list'
+  antixray:
+    title: Anti-Xray
+    description: Mining suspicion reports and alerts.
+    what: 'Watches how players mine rare ores and warns staff about suspicious patterns. It does not hide ores.'
+    usage: '/zg antixray [reports|check <player>|reset <player>|menu]'
+    example: '/zg antixray check Steve'
+  database:
+    title: Database
+    description: SQLite or MySQL storage.
+    what: 'Where Guard keeps its data: SQLite (a local file) or MySQL. Changes apply after a restart.'
+    usage: '/zg config database'
+    example: '/zg config get database storage.type'
+  worlds:
+    title: Worlds
+    description: Per-world protection rules.
+    what: 'Gives chosen worlds their own rules: PvP, claims, inventory, difficulty and more.'
+    usage: '/zg worlds [list|info|create|set|enable|disable]'
+    example: '/zg worlds list'
+debug:
+  pass: 'PASS %s: %s'
+  fail: 'FAIL %s: %s'
+  finished: 'Guard diagnostics finished: %s passed, %s failed (%s total)'
+  unknown_group: Unknown diagnostics group %s.
+config_sections:
+  network: "Outgoing connections"
+  privacy: "Privacy"
+  admin_tiers: "Admin tiers"
+  auto_reload: "Auto reload"
+  backups: "Backups"
+  logs: "Log files"
+  messages: "Messages"
+  nexus: "Zelly's Nexus"
+  theme: "Chat look"
+  tiers: "Stone tiers"
+  dialog: "Menus"
+  config_search: "Search"
+  protected_blocks: "Protected blocks"
+  block_locks: "Block locks"
+  block: "Block"
+  blocks: "Claim blocks"
+  borders: "Borders"
+  compass_menu: "Compass menu"
+  default_protection: "Default protection"
+  greetings: "Greetings"
+  locate: "Locate"
+  map_markers: "Map markers"
+  names: "Names"
+  path: "Path"
+  storage: "Storage"
+  teleport: "Teleport"
+  track: "Tracking"
+  trust: "Trust"
+  wand: "Claim tool"
+  worlds: "Worlds"
+config_keys:
+  updater__check_on_start:
+    label: "Check on start"
+    description: "Looks for a newer version shortly after the server starts"
+  updater__check_interval_hours:
+    label: "Hours between checks"
+    description: "Hours between later checks; 0 checks only on start"
+  updater__repository:
+    label: "Release repository"
+    description: "GitHub repository (owner/name) whose release tags are compared"
+  updater__notify_admins:
+    label: "Notify admins"
+    description: "Tells players with zguard.admin on join when a newer version exists"
+  console_control:
+    label: 'Console control'
+    description: 'What the server console may do with /zg config: full, toggles (no set) or off.'
+  theme_prefix:
+    label: 'Chat prefix'
+    description: "Prefix of every chat message (MiniMessage); empty hides it"
+  theme_colors_text:
+    label: 'Chat colour: text'
+    description: "Hex colour (#RRGGBB) of text in chat and menus"
+  theme_colors_muted:
+    label: 'Chat colour: muted'
+    description: "Hex colour (#RRGGBB) of muted text in chat and menus"
+  theme_colors_success:
+    label: 'Chat colour: success'
+    description: "Hex colour (#RRGGBB) of success lines in chat and menus"
+  theme_colors_warning:
+    label: 'Chat colour: warning'
+    description: "Hex colour (#RRGGBB) of warnings in chat and menus"
+  theme_colors_error:
+    label: 'Chat colour: error'
+    description: "Hex colour (#RRGGBB) of errors in chat and menus"
+  theme_colors_highlight:
+    label: 'Chat colour: highlight'
+    description: "Hex colour (#RRGGBB) of highlighted values in chat and menus"
+  theme_colors_accent:
+    label: 'Chat colour: accent'
+    description: "Hex colour (#RRGGBB) of main details in chat and menus"
+  setup_notice:
+    label: 'First-start notice'
+    description: "Admins see the first-start notice until the recommended setup is applied or this key is false"
+  apply_recommended_on_start:
+    label: 'Recommended on next start'
+    description: "Apply recommended all on the next start, then reset to false"
+  admin_tiers_enabled:
+    label: 'Admin tiers'
+    description: "Segment admin capabilities by tier. False means zguard.admin grants every admin capability"
+  blockprot_recommendation:
+    label: 'Suggest BPR'
+    description: "Show the recommendation to install BlockProt Reloaded when it is absent. It never controls the link when BlockProt Reloaded is present"
+  colorblind_default:
+    label: 'Colorblind by default'
+    description: "Default colorblind display mode"
+  network_update_checks:
+    label: 'Update checks'
+    description: 'Ask GitHub for newer Guard releases. Off means Guard never contacts api.github.com. Applies on reload.'
+  network_metrics_enabled:
+    label: 'bStats statistics'
+    description: 'Send anonymous server and plugin statistics to bstats.org. Off means none are sent. Applies on restart.'
+  privacy_export_enabled:
+    label: 'Allow data export'
+    description: 'Let players and admins write the stored data of a player to a file in data/exports/.'
+  privacy_audit_days:
+    label: 'Audit days'
+    description: 'Days to keep the lines of logs/data-deletions.log. 0 keeps them forever. Unit is days.'
+  privacy_pii_warn:
+    label: 'Warn about personal data'
+    description: 'Show a reminder not to type real names, addresses, e-mails or phone numbers in text boxes players fill in.'
+  privacy_pii_mode:
+    label: 'Personal data filter'
+    description: 'What to do with an e-mail or phone number typed in a text box: block (ask again), mask (replace with ***) or off.'
+  privacy_pii_min_phone_digits:
+    label: 'Phone number digits'
+    description: 'A group of digits counts as a phone number from this many digits. Unit is digits.'
+  pranks_enabled:
+    label: 'Admin pranks'
+    description: "Allows the administrator prank commands"
+  nexus_integrate_command_and_menu:
+    label: 'Join the Nexus menu'
+    description: "Register Guard inside Zelly's Nexus user/admin hubs when both plugins run"
+  auto_reload_enabled:
+    label: 'Reload changed files'
+    description: "Automatically watch and hot-reload changed configuration files"
+  auto_reload_check_interval_seconds:
+    label: 'File check interval'
+    description: "Polling interval in seconds for configuration file watching"
+  auto_reload_notify_admins:
+    label: 'Tell admins on reload'
+    description: "Notify online admins when automatic reloads trigger"
+  enabled:
+    label: 'Module on'
+    description: "Module switch; requires a restart"
+  alert_staff:
+    label: 'Alert staff'
+    description: "Alert staff upon suspicious mining patterns"
+  suspicion_threshold:
+    label: 'Suspicion threshold'
+    description: "Ore-mining rate threshold"
+  min_veins:
+    label: 'Fewest veins'
+    description: "Separate ore veins needed in the window before an alert"
+  window_minutes:
+    label: 'Time window (minutes)'
+    description: "Minutes of the window comparing ores with stone mined"
+  tracked_ores:
+    label: 'Tracked ores'
+    description: "Ores watched by the anti X-ray"
+  notify_admins:
+    label: 'Tell admins'
+    description: "Notify admins on blocked item/block actions"
+  denied_blocks:
+    label: 'Blocked blocks'
+    description: "List of restricted material names"
+  tool_material:
+    label: 'Claim tool item'
+    description: "Material of the claim creation wand"
+  selection_corner_particle:
+    label: 'Corner particle'
+    description: "Particle displayed at selected corners"
+  expiration_days:
+    label: 'Claim expiry (days)'
+    description: "Days offline after which a claim expires; 0 never"
+  blocks_enabled:
+    label: 'Claim block limit'
+    description: "Limits claim size with claim blocks"
+  blocks_starting:
+    label: 'Starting blocks'
+    description: "Claim blocks a new player starts with"
+  blocks_per_hour:
+    label: 'Blocks per hour'
+    description: "Claim blocks earned per hour played"
+  blocks_max_accrued:
+    label: 'Most earned blocks'
+    description: "Most claim blocks that can be earned by playing"
+  trust_default_level:
+    label: 'Default trust level'
+    description: "Trust level granted when none is given"
+  map_markers_enabled:
+    label: 'Map markers'
+    description: "Shows claims on supported web maps"
+  map_markers_label:
+    label: 'Map marker text'
+    description: "Name of the claim layer on the map"
+  map_markers_color:
+    label: 'Map marker colour'
+    description: "Claim colour on the map (#RRGGBB)"
+  wand_remove_after_use:
+    label: 'Take the tool after use'
+    description: "Removes the claim wand after confirming or cancelling the selection"
+  wand_selection_action_bar:
+    label: 'Selection bar'
+    description: "Shows the selection size above the hotbar"
+  names_max_length:
+    label: 'Longest claim name'
+    description: "Maximum characters of a claim name"
+  borders_duration_seconds:
+    label: 'Border time (seconds)'
+    description: "Seconds claim borders stay visible"
+  borders_below:
+    label: 'Border depth below'
+    description: "Blocks the border reaches below the player"
+  borders_above:
+    label: 'Border height above'
+    description: "Blocks the border reaches above the player"
+  borders_particle:
+    label: 'Border particle'
+    description: "Particle used to draw the border"
+  borders_step:
+    label: 'Border spacing'
+    description: "Spacing in blocks between border particles"
+  borders_refresh_ticks:
+    label: 'Border refresh (ticks)'
+    description: "Ticks between border redraws (20 = 1 s)"
+  locate_duration_seconds:
+    label: 'Locate time (seconds)'
+    description: "Seconds the claim locate marker lasts"
+  locate_particle:
+    label: 'Locate particle'
+    description: "Particle of the locate marker"
+  locate_step:
+    label: 'Locate spacing'
+    description: "Spacing in blocks between marker particles"
+  locate_refresh_ticks:
+    label: 'Locate refresh (ticks)'
+    description: "Ticks between marker redraws (20 = 1 s)"
+  locate_corners:
+    label: 'Show corners'
+    description: "Also marks the claim corners when locating it"
+  greetings_enabled:
+    label: 'Claim greetings'
+    description: "Allows welcome and farewell messages on claims"
+  greetings_max_length:
+    label: 'Longest greeting'
+    description: "Maximum characters of a greeting"
+  greetings_allow_colors:
+    label: 'Colours in greetings'
+    description: "Allows colours in greetings"
+  greetings_cooldown_seconds:
+    label: 'Greeting pause'
+    description: "Seconds between two greetings to the same player"
+  tag_duration_seconds:
+    label: 'Combat tag (seconds)'
+    description: "Combat tag duration after dealing or receiving damage"
+  disable_elytra:
+    label: 'No elytra in combat'
+    description: "Prevent elytra flight while tagged"
+  punish_disconnect:
+    label: 'Punish disconnect'
+    description: "Punish combat disconnects"
+  actionbar_timer:
+    label: 'Action bar countdown'
+    description: "Display combat timer in action bar"
+  blocked_commands:
+    label: 'Blocked commands'
+    description: "Commands that cannot be used during combat"
+  storage_sqlite_file:
+    label: 'SQLite file'
+    description: "SQLite file name"
+  storage_mysql_host:
+    label: 'Database host'
+    description: "MySQL host"
+  storage_mysql_port:
+    label: 'Database port'
+    description: "MySQL port"
+  storage_mysql_database:
+    label: 'Database name'
+    description: "MySQL database"
+  storage_mysql_user:
+    label: 'Database user'
+    description: "MySQL user"
+  storage_mysql_password:
+    label: 'Database password'
+    description: "MySQL password"
+  storage_mysql_pool_size:
+    label: 'Connections'
+    description: "MySQL pool size"
+  retain_xp_percent:
+    label: 'Experience kept (%)'
+    description: "Percentage of experience preserved in the grave"
+  give_compass:
+    label: 'Give a compass'
+    description: "Give player a compass pointing to their grave"
+  retention_days:
+    label: 'Keep logs (days)'
+    description: "Days to retain logged actions in database"
+  queue_batch_size:
+    label: 'Write batch size'
+    description: "In-memory action buffer flush size"
+  rollback_limit:
+    label: 'Rollback limit'
+    description: "Most changes a single rollback can undo"
+  track_containers:
+    label: 'Log containers'
+    description: "Logs changes to chests and containers"
+  track_chat:
+    label: 'Log chat'
+    description: "Logs chat"
+  track_commands:
+    label: 'Log commands'
+    description: "Logs commands used"
+  track_kills:
+    label: 'Log kills'
+    description: "Logs players and mobs killed by players"
+  track_signs:
+    label: 'Log signs'
+    description: "Logs sign texts"
+  track_fire:
+    label: 'Log fire'
+    description: "Logs fire damage"
+  track_explosions:
+    label: 'Log explosions'
+    description: "Logs explosion damage"
+  track_liquids:
+    label: 'Log liquids'
+    description: "Logs liquid placement and flow"
+  track_mobs:
+    label: 'Log mob changes'
+    description: "Logs blocks changed by mobs"
+  track_command_redact:
+    label: 'Hidden commands'
+    description: "Commands whose arguments are stored redacted (passwords and private messages)"
+  default_enabled:
+    label: 'PvP on by default'
+    description: "Default PvP state for new players"
+  toggle_cooldown_seconds:
+    label: 'PvP toggle pause'
+    description: "Cooldown period between /zg pvp toggles"
+  newbie_protection_minutes:
+    label: 'Newcomer shield (min)'
+    description: "Minutes after first join with no PvP either way; 0 turns it off"
+  min_size:
+    label: 'Smallest region'
+    description: "Minimum claim size in X and Z"
+  max_size:
+    label: 'Largest region'
+    description: "Maximum claim size in X and Z"
+  default_auto_expand_vertical:
+    label: 'Expand full height'
+    description: "Expand claims from bedrock to sky"
+  entry_titles:
+    label: 'Entry titles'
+    description: "Titles on region enter and leave"
+  visualizer_duration_seconds:
+    label: 'Outline time (seconds)'
+    description: "Boundary particle duration"
+  visualizer_particle:
+    label: 'Outline particle'
+    description: "Boundary particle type"
+  regions__max_per_player:
+    label: 'Regions per player'
+    description: 'Regions one player may own at the same time.'
+  tiers_any_material:
+    label: 'Block'
+    description: "Block placed as this stone tier"
+  tiers_any_radius:
+    label: 'Radius'
+    description: "Protected area radius in blocks (X, Y, Z)"
+  tiers_any_name:
+    label: 'Name'
+    description: "Name of the stone item; empty uses the language name"
+  tiers_any_lore:
+    label: 'Item lore'
+    description: "Lore of the stone item"
+  tiers_any_glow:
+    label: 'Glow'
+    description: "Makes the stone item glint"
+  tiers_any_price:
+    label: 'Price'
+    description: "Stone price in the server economy; 0 is free"
+  worlds_any_enabled:
+    label: 'Profile on'
+    description: "Whether the profile applies"
+  worlds_any_world:
+    label: 'World'
+    description: "World the profile applies to"
+  worlds_any_alias:
+    label: 'Alias'
+    description: "Display name, used by Zelly's Nexus"
+  worlds_any_pvp:
+    label: 'PvP'
+    description: "PvP between players (PvP module)"
+  worlds_any_claims_enabled:
+    label: 'Claims'
+    description: "Claims can be created"
+  worlds_any_claims_max-claims:
+    label: 'Claim limit'
+    description: "Claims per player; 0 no limit"
+  worlds_any_claims_max-size:
+    label: 'Claim size'
+    description: "Largest claim side in blocks; 0 no limit"
+  worlds_any_keep-inventory:
+    label: 'Keep inventory'
+    description: "Keep items and experience on death (Graves module)"
+  worlds_any_allow-pranks:
+    label: 'Pranks'
+    description: "Pranks allowed (Guard and Zelly's Nexus)"
+  worlds_any_explosions:
+    label: 'Explosions'
+    description: "false: explosions destroy no blocks, paintings or item frames"
+  worlds_any_mob-spawning:
+    label: 'Mob spawning'
+    description: "false: no natural mob spawning"
+  worlds_any_difficulty:
+    label: 'Difficulty'
+    description: "PEACEFUL, EASY, NORMAL, HARD; empty leaves the world as it is"
+  worlds_any_game-mode:
+    label: 'Game mode'
+    description: "Mode set on entering, except with zguard.bypass; empty changes nothing"
+  worlds_any_respawn-world:
+    label: 'Respawn world'
+    description: "World where players who die here respawn (bed and anchor win)"
+  worlds_any_spawn_x:
+    label: 'Spawn X'
+    description: "Respawn point X; needs X, Y and Z"
+  worlds_any_spawn_y:
+    label: 'Spawn Y'
+    description: "Respawn point Y"
+  worlds_any_spawn_z:
+    label: 'Spawn Z'
+    description: "Respawn point Z"
+  worlds_any_spawn_yaw:
+    label: 'Spawn yaw'
+    description: "Direction faced, degrees"
+  worlds_any_spawn_pitch:
+    label: 'Spawn pitch'
+    description: "Look angle, degrees"
+  worlds_any_border_size:
+    label: 'Border size'
+    description: "World border width in blocks; empty leaves the border"
+  worlds_any_border_center-x:
+    label: 'Border center X'
+    description: "Border centre X"
+  worlds_any_border_center-z:
+    label: 'Border center Z'
+    description: "Border centre Z"
+  worlds_any_blockprot-reloaded_enabled:
+    label: 'BPR locks'
+    description: "Players may lock blocks (BlockProt Reloaded)"
+  worlds_any_blockprot-reloaded_max-locks:
+    label: 'BPR lock limit'
+    description: "Block locks per player in this world; 0 no limit"
+  dialog_sprites:
+    label: 'Button pictures'
+    description: 'Item pictures before button labels in vanilla dialogs.'
+  dialog_sprite_min_protocol:
+    label: 'Oldest client with pictures'
+    description: 'Clients below this protocol see no pictures. 773 is Minecraft 1.21.9.'
+  dialog_button_width:
+    label: 'Button width'
+    description: 'Width of grid buttons in pixels. A row never passes the widest button row.'
+  dialog_fixed_size:
+    label: 'Fixed dialog size'
+    description: 'Every dialog keeps the same width and two columns, so you do not move the mouse between screens. Turn off to let each screen fit its content.'
+  dialog_body_width:
+    label: 'Text width'
+    description: 'Width in pixels of the text above the buttons.'
+  dialog_page_size:
+    label: 'Entries per page'
+    description: 'Entries per list page, rounded up to complete rows. The settings hub counts its action buttons too.'
+  dialog_text_max_length:
+    label: 'Text box length'
+    description: 'Most characters a text box of the configuration editor accepts.'
+  dialog_text_lines:
+    label: 'Text box lines'
+    description: 'Visible lines of the boxes for lists, lore and messages.'
+  dialog_colors_on:
+    label: 'Colour: on'
+    description: 'Hex colour of a switch that is on.'
+  dialog_colors_off:
+    label: 'Colour: off'
+    description: 'Hex colour of a switch that is off.'
+  dialog_colors_number:
+    label: 'Colour: numbers'
+    description: 'Hex colour of numbers on buttons.'
+  dialog_colors_text:
+    label: 'Colour: texts'
+    description: 'Hex colour of text values on buttons.'
+  config_search_page_size:
+    label: 'Results per page'
+    description: 'Search results on each page.'
+  config_search_min_chars:
+    label: 'Shortest search'
+    description: 'Characters needed before searching.'
+  config_search_recent_size:
+    label: 'Recent settings kept'
+    description: 'Last changed settings remembered per admin until restart. 0 turns it off.'
+  dialog_max_row_width:
+    label: 'Widest button row'
+    description: 'Vanilla dialog buttons grow to fit their label, up to a row of this many pixels. 600 fits GUI Scale 3; use 460 for GUI Scale 4.'
+  expiration_minutes:
+    label: 'Grave expiry'
+    description: 'Minutes before an unopened grave breaks and drops its items and experience on the ground. 0 = never.'
+  hologram:
+    label: 'Grave hologram'
+    description: 'Floating text above the grave showing the owner''s name.'
+  protected_blocks_use_blockprot_lockables:
+    label: 'Cover BPR lockables'
+    description: 'Visitors cannot place or lock any block BlockProt Reloaded can lock.'
+  protected_blocks_use_blockprot_entities:
+    label: 'Cover BPR entities'
+    description: 'Visitors cannot place armor stands and item frames that BlockProt Reloaded can protect.'
+  protected_blocks_materials:
+    label: 'Extra protected blocks'
+    description: 'Material names separated by commas, for example SPAWNER, BEACON.'
+  protected_blocks_groups:
+    label: 'Protected block groups'
+    description: 'shulker_boxes and containers (every block with an inventory), separated by commas.'
+  protected_blocks_plugin_hooks:
+    label: 'Ask other plugins'
+    description: 'Lets other plugins deny a visitor placing their own protected blocks.'
+  protected_blocks_notice_cooldown_seconds:
+    label: 'Denial notice pause'
+    description: 'Time before the same player sees another denial notice. Unit is seconds.'
+  block_locks_queue_unloaded:
+    label: 'Queue lock changes'
+    description: 'Lock changes in areas that are not loaded wait and run when the area loads. Off: those locks stay as they are.'
+  default_protection_protected_blocks:
+    label: 'Protected blocks by default'
+    description: 'Visitors cannot place or lock protected blocks in a claim until its owner changes the flag.'
+  block_locks_enabled:
+    label: 'Locks follow claims'
+    description: 'Claim trust opens the owner''s locks and the claim menu lists them.'
+  block_locks_bind_member_locks:
+    label: 'Member locks go to the owner'
+    description: 'A lock made by a member with Build trust or more belongs to the claim owner.'
+  block_locks_on_abandon:
+    label: 'Locks of removed claims'
+    description: 'KEEP leaves them with their owner. UNLOCK removes them when the claim is abandoned, expires or is deleted.'
+  block_locks_count_cache_seconds:
+    label: 'Lock count cache'
+    description: 'How long a claim''s lock count is reused. Unit is seconds.'
+  block_locks_locks_per_page:
+    label: 'Locks per page'
+    description: 'Rows on one page of the claim locks menu.'
+  default_protection_protected_blocks:
+    label: 'Protect protected blocks'
+    description: 'Block visitors from placing and locking protected blocks, even where they may build.'
+  require_tag:
+    label: 'Only tagged stones'
+    description: 'Only items given by /zg stone create a protected area. Off: any block of a stone material does.'
+  drop_on_break:
+    label: 'Return the stone on break'
+    description: 'Breaking a protection stone drops its item again. It never drops ore.'
+  punish_action:
+    label: Combat log punishment
+    description: 'What happens when a tagged player disconnects. WARN announces and logs it. KILL kills them. DROP_INVENTORY drops items and keeps XP. DROP_ALL drops items and XP. COMMANDS runs the punishment commands. NONE does nothing.'
+  punish_commands:
+    label: Punishment commands
+    description: 'Console commands run when the punishment is COMMANDS, separated by commas. <player> becomes the player name.'
+  logs_keep_days:
+    label: Log retention
+    description: Days to keep the daily files in logs/ before they are deleted. Unit is days.
+  logs_debug:
+    label: Debug log file
+    description: Also write detailed lines to logs/debug/. Turn it on only while diagnosing a problem.
+  backups_keep:
+    label: Backups to keep
+    description: How many timestamped folders to keep in backups/. Unit is folders.
+  language_file:
+    label: Language
+    description: Language code of the active translation file.
+  fallback_string:
+    label: Fallback text
+    description: Shown when a text is missing in every language file.
+  replace_translations:
+    label: Update language files
+    description: Add new texts to language files on start, keeping edited ones.
+  dialogs:
+    label: Dialog menus
+    description: Use native dialog menus for Java players.
+  use-menus:
+    label: Use menus
+    description: Bare /zg opens the user menu. Off prints the help; every feature stays available by command.
+  bedrock_forms:
+    label: Bedrock forms
+    description: Use native forms for Bedrock players through Floodgate.
+  storage_type:
+    label: Storage
+    description: sqlite or mysql.
+  nexus_follow_language:
+    label: Follow Nexus language
+    description: Use the language selected in Zelly's Nexus when it is installed. Applied on start and on /zg reload.
+  block_enabled:
+    label: 'Grave block'
+    description: 'Place a real grave block where the player died.'
+  block_material:
+    label: 'Grave block material'
+    description: 'Block on top of the grave. Default: a player head.'
+  block_base:
+    label: 'Grave base material'
+    description: 'Block under the grave block. Leave empty for no base.'
+  compass_menu_enabled:
+    label: 'Grave compass menu'
+    description: 'Sneak and right-click with the grave compass to open the grave menu.'
+  path_enabled:
+    label: 'Trail to the grave'
+    description: 'Offer a particle trail to the grave in the grave menu.'
+  path_duration_seconds:
+    label: 'Trail duration'
+    description: 'How long the trail stays visible. Unit is seconds.'
+  path_particle:
+    label: 'Trail particle'
+    description: 'Particle used to draw the trail.'
+  path_length_blocks:
+    label: 'Trail length'
+    description: 'Longest stretch of trail drawn in front of the player. Unit is blocks.'
+  teleport_enabled:
+    label: 'Teleport to grave'
+    description: 'Offer teleporting to the grave. Players need zguard.graves.teleport.'
+  teleport_cost_levels:
+    label: 'Teleport cost'
+    description: 'Experience levels a teleport costs.'
+  teleport_cooldown_seconds:
+    label: 'Teleport cooldown'
+    description: 'Time before the same player can teleport to a grave again. Unit is seconds.'
+  default_protection_build:
+    label: 'Protect building'
+    description: 'Block visitors from placing and breaking blocks in claims without their own setting. Members follow their trust level.'
+  default_protection_interact:
+    label: 'Protect interaction'
+    description: 'Block visitors from using doors, buttons and levers.'
+  default_protection_use:
+    label: 'Protect use'
+    description: 'Block visitors from using blocks that are not containers.'
+  default_protection_chest_access:
+    label: 'Protect containers'
+    description: 'Block visitors from opening chests, barrels and other containers.'
+  default_protection_pvp:
+    label: 'Block PvP'
+    description: 'Stop players from hurting each other inside claims.'
+  default_protection_explosions:
+    label: 'Block explosions'
+    description: 'TNT, creepers and other explosions break no blocks and hurt no one inside claims.'
+  default_protection_fire:
+    label: 'Block fire spread'
+    description: 'Fire does not spread or burn blocks inside claims. Members can still light fire.'
+  default_protection_mob_griefing:
+    label: 'Block mob griefing'
+    description: 'Endermen, ravagers, withers and other hostile mobs cannot change blocks inside claims.'
+  default_protection_mob_spawning:
+    label: 'Block hostile mob spawns'
+    description: 'Hostile mobs do not spawn naturally inside claims.'
+  default_protection_entry:
+    label: 'Block entry'
+    description: 'Visitors cannot walk into claims.'
+  default_protection_item_drop:
+    label: 'Block item drops'
+    description: 'Visitors cannot drop items inside claims.'
+  default_protection_item_pickup:
+    label: 'Block item pickup'
+    description: 'Visitors cannot pick up items inside claims.'
+  max_per_player:
+    label: Stones per player
+    description: Protection stones one player may have at the same time.
+  messages_delivery_kinds_denied:
+    label: 'Denied actions channel'
+    description: 'Where this kind of message appears: chat, actionbar, title or none.'
+  messages_delivery_kinds_notice:
+    label: 'Short notices channel'
+    description: 'Where this kind of message appears: chat, actionbar, title or none.'
+  messages_delivery_kinds_cooldown:
+    label: 'Cooldowns channel'
+    description: 'Where this kind of message appears: chat, actionbar, title or none.'
+  messages_delivery_kinds_result:
+    label: 'Results channel'
+    description: 'Where this kind of message appears: chat, actionbar, title or none.'
+  messages_delivery_kinds_error:
+    label: 'Errors channel'
+    description: 'Where this kind of message appears: chat, actionbar, title or none.'
+  messages_delivery_kinds_info:
+    label: 'Help and lists channel'
+    description: 'Where this kind of message appears: chat, actionbar, title or none.'
+  messages_delivery_throttle_ms:
+    label: 'Repeat limit'
+    description: 'Milliseconds before the same action bar or title notice shows again. 0 = no limit.'
+  messages_delivery_title_times_fade_in:
+    label: 'Title fade in (ticks)'
+    description: 'Time of the title in ticks, 20 ticks = 1 second.'
+  messages_delivery_title_times_stay:
+    label: 'Title stay (ticks)'
+    description: 'Time of the title in ticks, 20 ticks = 1 second.'
+  messages_delivery_title_times_fade_out:
+    label: 'Title fade out (ticks)'
+    description: 'Time of the title in ticks, 20 ticks = 1 second.'
+region:
+  admin: Region Administration
+  menu:
+    title: Region Menu
+    header: Manage and inspect claim regions.
+    my_regions: My Regions
+    here: Current Location
+    here_tip: Check region at current block
+    tp: 'Teleport to %s'
+    tp_tip: Go to the teleport point of this region
+    show: Show Borders
+    show_tip: Draw the borders of the region you stand in with particles
+    create: 'Create Region'
+    create_tip: 'Name and optional radius; without a radius your WorldEdit selection is used'
+    create_field: 'Name and radius, for example spawn 25'
+    flags: 'Region Flags'
+    flags_tip: 'Choose a region, a flag and its state'
+    delete: 'Delete Region'
+    delete_tip: 'Choose a region and delete it'
+    delete_confirm: 'Delete region %s? This cannot be undone.'
+    region_select: 'Region'
+    flag_select: 'Flag'
+    state_select: 'State'
+    apply: 'Set Flag'
+    apply_tip: 'Apply the chosen state to the flag'
+  denied: 'You cannot do that here: this area is protected.'
+  loaded: '%s regions loaded.'
+  none_here: No regions at this location.
+  list_here: 'Regions here:'
+  list_entry: '  - %s (priority: %s)'
+  list: 'Regions:'
+  list_locks: '- %s (locks: %s)'
+  info: 'Region: %s (World: %s, Priority: %s)'
+  created: 'Region ''%s'' created (radius %s).'
+  exists: 'A region named ''%s'' already exists.'
+  deleted: 'Region ''%s'' deleted.'
+  not_found: 'Region ''%s'' not found.'
+  invalid_radius: 'Radius must be a positive integer.'
+  too_large: 'Region exceeds maximum size (%s blocks per side).'
+  limit_reached: 'You have reached the maximum number of regions (%s).'
+  flag_set: 'Flag ''%s'' set to %s on region ''%s''.'
+  flag_cleared: 'Flag ''%s'' cleared from region ''%s''.'
+  teleported: 'Teleported to region ''%s''.'
+  shown: 'Showing the borders of ''%s'' for %s seconds.'
+  no_selection: 'Select an area with the WorldEdit wand (//wand) first, or give a radius: /zg region create <name> <radius>.'
+  created_selection: 'Region ''%s'' created from your WorldEdit selection (%s x %s x %s blocks).'
+  title_claim: '%s''s claim'
+  title_subclaim: 'Subdivision of %s'
+  title_stone: 'Protected area'
+  no_home: 'Region ''%s'' has no place to teleport to.'
+  home_set: 'Teleport point of region ''%s'' set to where you stand.'
+  home_outside: 'Stand inside region ''%s'' to set its teleport point.'
+  protected_blocks:
+    place_denied: 'You can''t place a %s in %s. Ask %s for Build trust (/zg claim trust).'
+    lock_denied: 'You can''t lock this %s in %s. Ask %s for Build trust (/zg claim trust).'
+stone:
+  unknown_tier: 'This protection stone is outdated or no longer exists. Ask an admin for a new one.'
+  unknown_name: 'There is no stone called %s. Use /zg stone list.'
+  cannot_craft: 'A protection stone cannot be used as a material.'
+  cannot_smelt: 'A protection stone cannot be smelted or used as fuel.'
+  given: 'Gave %s × %s to %s.'
+  received: 'You received %s × %s. Place it to protect the area.'
+  player_offline: '%s is not online. Try again when they join.'
+  usage_give: 'Usage: /zg stone give <player> <stone|all> [amount 1-640]'
+  usage_tier: 'Usage: /zg stone tier set <stone> <field> <value> | /zg stone tier delete <stone> confirm'
+  edit_saved: 'Stone saved.'
+  edit_invalid: 'That value is not valid for this setting. The stone was not changed.'
+  edit_duplicate: 'Another stone already uses that block. Choose a different one.'
+  edit_bad_id: 'Stone names use 1-32 lowercase letters, numbers or _ and cannot be ''all''.'
+  edit_failed: 'The stone settings could not be saved. Check the console.'
+  delete_confirm_hint: 'Run /zg stone tier delete %s confirm to delete this stone.'
+  deleted: 'Stone deleted. Placed stones keep protecting but drop nothing.'
+  list:
+    header: 'Protection stones (name, area, price):'
+    row: '%s: %s, %s×%s, price %s'
+  buy:
+    ok: 'You bought %s for %s.'
+    no_money: 'You do not have %s. Earn more and try again.'
+    disabled: 'That stone is not for sale.'
+  item:
+    name:
+      small: 'Protection Stone (small)'
+      medium: 'Protection Stone (medium)'
+      large: 'Protection Stone (large)'
+      custom: 'Protection Stone (%s×%s)'
+    lore:
+      small: "Place it to protect a %s×%s area.\nBreak it to remove the protection."
+      medium: "Place it to protect a %s×%s area.\nBreak it to remove the protection."
+      large: "Place it to protect a %s×%s area.\nBreak it to remove the protection."
+      custom: "Place it to protect a %s×%s area.\nBreak it to remove the protection."
+  field:
+    material: 'Block'
+    material_tip: 'Block the stone looks like (material name, unique per stone)'
+    radius_x: 'Radius X'
+    radius_x_tip: 'Blocks protected on each side east and west (1-256)'
+    radius_y: 'Radius Y'
+    radius_y_tip: 'Blocks protected above and below (1-512)'
+    radius_z: 'Radius Z'
+    radius_z_tip: 'Blocks protected on each side north and south (1-256)'
+    name: 'Item name'
+    name_tip: 'MiniMessage text; empty or - uses the language file'
+    lore: 'Item lore'
+    lore_tip: 'MiniMessage lines separated by |; empty or - uses the language file'
+    glow: 'Glow'
+    glow_tip: 'Show the enchantment glint on the item'
+    price: 'Price'
+    price_tip: 'Cost in economy money; 0 means it cannot be bought'
+    item_model: 'Item model'
+    item_model_tip: 'Optional resource pack model (namespace:key); - clears it'
+  created: Protection stone placed. This area is now protected.
+  removed: Protection stone removed. The area is no longer protected.
+  overlap: This protection area would overlap a region you do not own.
+  limit: You reached the limit of %s protection stones.
+  not_owner: Only the owner can break this protection stone.
+  limit_info: 'Protection stone limit: %s'
+  menu:
+    empty: 'No stones are configured yet.'
+    give_all: 'Give me all stones'
+    give_all_tip: 'One of each configured stone goes to your inventory'
+    reload: 'Reload'
+    reload_tip: 'Reload the configuration and language files'
+    tier: '%s · %s×%s · %s'
+    tier_tip: 'Edit this stone: block, size, name, lore, price and more'
+    new: 'New stone'
+    new_tip: 'Create a stone with its own block and size'
+    new_id: 'New stone name (lowercase letters, numbers, _)'
+    buy: 'Buy %s (%s)'
+    buy_tip: 'Pay with your balance and receive one stone'
+    give_me: 'Give to me'
+    give_me_tip: 'One stone goes to your inventory'
+    give_player: 'Give to a player'
+    give_player_tip: 'Pick an online player and an amount'
+    player: 'Player'
+    amount: 'Amount'
+    give: 'Give'
+    delete: 'Delete stone'
+    delete_tip: 'Remove this stone from the configuration'
+    delete_confirm: 'Delete %s? Placed stones keep protecting but drop nothing.'
+    price_free: 'not for sale'
+    tier_button: '%s · %s×%s'
+    short:
+      small: 'Small'
+      medium: 'Medium'
+      large: 'Large'
+    default: 'language default'
+    title: Protection Stones
+    header: Auto-protect areas by placing protection stones.
+    info: Stone Limits
+    info_tip: View protection radius and placement limits
+    regions: My Protected Areas
+    regions_tip: List your active protection stone claims
+    here: Check Current Location
+    here_tip: Inspect protection at this block
+stones:
+  economy_failed: 'A stone purchase could not reach the economy: %s'
+  save_failed: 'The stone settings file could not be saved: %s'
+  migrated: 'Protection stones migrated to tagged items: %s stone types converted, %s placed stones kept. Backup: %s'
+  migration_failed: 'Protection stones could not be migrated and no stone will work until this is fixed: %s'
+  invalid_tier: 'Skipped protection stone %s: check its block (unique) and its radius.'
+claim:
+  default_name: 'Claim of %s #%s'
+  default_subname: 'Subclaim of %s #%s'
+  dimension_overworld: 'Overworld'
+  dimension_nether: 'Nether'
+  dimension_end: 'The End'
+  selection_cancelled: 'Claim selection cancelled. The preview is cleared. Use /zg claim wand to get the wand again.'
+  borders_shown: 'Showing the borders of %s for %s seconds.'
+  locate_shown: '%s is at %s, %s, %s (%s blocks away, %s). A beam marks it for %s seconds.'
+  locate_other_world: '%s is at %s, %s, %s in %s (%s). Go to that world to see its beam.'
+  rename_invalid: 'A claim name needs 1 to %s characters, without colour codes or the | sign.'
+  renamed: 'Claim renamed to %s.'
+  transfer_denied: 'Only the owner can do that, and the new owner must be someone else.'
+  transferred: '%s now belongs to %s.'
+  greetings_unavailable: 'Greeting and farewell messages are turned off on this server.'
+  greeting_too_long: 'A message needs 1 to %s characters. Use on or off to switch it.'
+  greeting_updated: 'Greeting message: %s.'
+  farewell_updated: 'Farewell message: %s.'
+  state_on: 'on'
+  state_off: 'off'
+  member_line: '- %s: %s'
+  wand_name: 'Claim wand'
+  wand_lore: 'Right-click two corners. Shift+right-click confirms; Shift+left-click cancels.'
+  progress_first: 'Selecting land… 1/2 · Right-click the other corner · Shift+left-click cancels'
+  progress_ready: 'Selecting land… 2/2 · Shift+right-click confirms · Shift+left-click cancels'
+  progress_resize: 'Resizing claim… Right-click the new corner · Shift+left-click cancels'
+  progress_done: 'Done'
+  menu_flags_page: 'Permissions'
+  menu_flags_page_tip: 'What visitors may do in this claim'
+  menu_flags_header: '%s: click a permission to switch between default, denied and allowed.'
+  menu_rename: 'Name'
+  menu_rename_tip: 'Give this claim a name you will recognise. Type reset for the default name.'
+  menu_locate: 'Locate'
+  menu_locate_tip: 'Shows a beam at the claim centre and its coordinates'
+  menu_blocks: 'Claim blocks'
+  menu_blocks_tip: 'How many claim blocks you have, use and can still spend'
+  menu_transfer: 'Transfer'
+  menu_transfer_tip: 'Type the name of the player who will own this claim'
+  menu_transfer_confirm: 'Give %s to %s? You will no longer own it.'
+  selector_row: '%s, %s · %s · %s blocks'
+  first_point: First claim point set.
+  second_point: Second claim point set. Selection ready.
+  reset: Claim selection reset. First point set.
+  created: Claim created (%s blocks).
+  abandoned: Claim abandoned.
+  trusted: Player %s trusted in claim.
+  untrusted: Player %s untrusted from claim.
+  list: 'Claim list:'
+  not_in_claim: You are not standing inside a claim you own.
+  select_prompt: 'You are not inside a claim. Pick one with /zg claim list or /zg claim select <number|name>.'
+  selected: 'Selected claim: %s.'
+  select_invalid: 'No claim matches that number or name. Use /zg claim list.'
+  info: '%s (%s): x %s to %s, z %s to %s, %s blocks'
+  first_claim_hint: 'You have no claims yet. Get the tool with /zg claim wand, right-click two opposite corners, then Shift+right-click or type /zg claim confirm.'
+  preview: 'Preview: %s x %s = %s blocks, %s left afterwards. Shift+right-click (or /zg claim confirm) confirms; right-click another block to start over.'
+  confirm_none: 'Nothing to confirm. Select two corners with the claim wand first.'
+  confirm_expired: 'Your selection expired. Select the corners again.'
+  create_hint: 'Right-click two opposite corners, then confirm with Shift+right-click (or /zg claim confirm).'
+  too_far: 'That corner is too far away (maximum %s blocks).'
+  menu_select_title: 'Choose a claim'
+  menu_select_header: 'Pick the claim you want to manage. You do not need to stand in it.'
+  privacy_warning: 'Do not type your real name, address, e-mail or phone number here. Other players can read this text.'
+  privacy_blocked: 'That text looks like an e-mail address or phone number, so it was not saved. Write a nickname or a general description instead.'
+  privacy_masked: 'An e-mail address or phone number was hidden with *** before saving. Do not share personal data.'
+  menu_section_view: 'Overview'
+  menu_section_people: 'People and access'
+  menu_section_edit: 'Edit and tools'
+  flags_group_build: 'Building and use'
+  flags_group_damage: 'Damage and combat'
+  flags_group_visitors: 'Visitors and items'
+  selector_here: '(you are here)'
+  list_header: 'Your claims (%s of %s blocks used):'
+  list_select: 'Click to select this claim'
+  too_small: 'Claim is too small: minimum size is %s blocks.'
+  overlap: This area overlaps an existing claim.
+  world_mismatch: Claim corners must be in the same world.
+  wand_given: 'Claim wand given (%s). Right-click two corners to claim.'
+  too_large: 'Claim exceeds maximum size (%s blocks per side).'
+  limit_reached: 'You have reached the maximum number of claims (%s).'
+  disabled_world: 'Claims are disabled in this world.'
+  flag_set: 'Flag ''%s'' set to %s on your claim.'
+  flag_cleared: 'Flag ''%s'' cleared from your claim.'
+  flag_invalid: 'Invalid flag or value. Use allow, deny, or none.'
+  trust_set: '%s now has %s trust in this claim.'
+  trust_invalid: 'Unknown trust level. Use access, container, build or manage.'
+  trust_denied: 'You cannot change that player''s trust in this claim.'
+  members: 'Members of %s:'
+  blocks_disabled: 'Claim blocks are disabled on this server.'
+  blocks_invalid_amount: 'The amount must be a whole number above zero.'
+  blocks_adjusted: 'Claim blocks of %s changed by %s; the total is now %s.'
+  blocks_status: 'Claim blocks: %s available, %s used, %s total.'
+  blocks_insufficient: 'Not enough claim blocks: this claim needs %s and you have %s available.'
+  entry_denied: 'You are not allowed to enter this claim.'
+  menu_title: 'Claim Settings'
+  menu_header: 'Owner: %s. Area: %s blocks. Members: %s.'
+  menu_open: 'Claim settings here'
+  menu_open_tip: 'Members, trust levels and flags of the claim you stand in'
+  menu_members: 'Members'
+  menu_members_tip: 'Change or remove the trust of each member'
+  menu_add: 'Add member'
+  menu_add_tip: 'Trust a player by name'
+  menu_add_label: 'Player name'
+  menu_member_header: 'Choose the trust level of %s.'
+  menu_remove: 'Remove from claim'
+  menu_member_select: 'Member'
+  menu_level_select: 'Trust level'
+  menu_apply_level: 'Set level'
+  menu_player_select: 'Online player'
+  menu_type_name: 'Type a name'
+  menu_type_name_tip: 'Add a player who is offline by typing the name'
+  menu_apply_level_tip: 'Give the chosen member the chosen trust level'
+  menu_remove_tip: 'Take the chosen member out of the claim'
+  menu_remove_confirm: 'Remove %s from this claim?'
+  menu_abandon: 'Abandon claim'
+  menu_abandon_tip: 'Delete this claim and its subdivisions and get the claim blocks back'
+  menu_abandon_confirm: 'Abandon %s and all its subdivisions? This cannot be undone.'
+  menu_confirm_yes: 'Yes, do it'
+  menu_confirm_no: 'No, go back'
+  menu_borders: 'Show borders'
+  menu_borders_tip: 'Draw the borders of this claim with particles'
+  menu_wand: 'Get the claim tool'
+  menu_wand_tip: 'Claim: right-click two corners and confirm. Resize: right-click a corner of your claim, then the new corner. Subdivide: turn on subdivide mode first.'
+  menu_greeting: 'Welcome message'
+  menu_farewell: 'Goodbye message'
+  menu_text_tip: 'Shown when a player walks in or out; & colour codes work, leave it empty to remove it'
+  menu_text_save: 'Save'
+  flag_name_build: 'Building for everyone'
+  flag_name_interact: 'Using blocks for everyone'
+  menu_flag: '%s: %s'
+  menu_flag_tip: 'What visitors (non-members) may do here. Members follow their trust level. Click to cycle: default, blocked, allowed'
+  menu_no_claim_help: 'You have no claims yet. Get the claim tool, right-click two opposite corners of the area, then Shift+right-click (or type /zg claim confirm) to confirm.'
+  state_default: '(default)'
+  state_allow: 'allowed'
+  state_deny: 'blocked'
+  level_access: 'Access (doors, buttons)'
+  level_container: 'Containers'
+  level_build: 'Build'
+  level_manage: 'Manage'
+  flag_name_pvp: 'PvP'
+  flag_name_mob_spawning: 'Monster spawning'
+  flag_name_mob_griefing: 'Mob griefing'
+  flag_name_fire: 'Fire'
+  flag_name_explosions: 'Explosions'
+  flag_name_entry: 'Entry by strangers'
+  flag_name_use: 'Doors, buttons and levers'
+  flag_name_chest_access: 'Chests for everyone'
+  flag_name_item_drop: 'Item dropping'
+  flag_name_item_pickup: 'Item pickup'
+  invalid_name: '''%s'' is not a valid player name.'
+  resize_start: 'Resizing this claim: right-click where the new corner goes.'
+  resized: 'Claim resized to %s blocks.'
+  resize_cuts_subdivision: 'The new size would cut through a subdivision; shrink or remove the subdivision first.'
+  subdivide_on: 'Subdivision mode on: right-click two corners inside your claim. Run /zg claim subdivide again to leave it.'
+  subdivide_off: 'Subdivision mode off.'
+  subdivided: 'Subdivision created (%s blocks).'
+  subdivide_outside: 'A subdivision must be completely inside your claim.'
+  expired: 'Removed claim %s; every owner was inactive for more than %s days.'
+  menu_subdivide: 'Start subdivision mode'
+  menu_subdivide_stop: 'Stop subdivision mode'
+  menu_subdivide_tip: 'Split part of the claim into an area with its own members and flags'
+  menu_resize_hint: 'To resize, right-click a corner of the claim with the claim wand and then the new corner.'
+  menu_adjust_blocks: 'Adjust claim blocks'
+  menu_adjust_blocks_tip: 'Give or take bonus claim blocks: a player name and an amount, negative to take'
+  menu_adjust_blocks_label: 'Player and amount, for example Steve 500'
+  flag_name_inherit: 'Inherit parent trust'
+  flag_name_protected_blocks: 'Protected blocks for everyone'
+  flag_desc_protected_blocks: 'Separate from Building: when denied, visitors cannot place or lock chests, spawners and other protected blocks, even where they may build.'
+  locks:
+    api_old: 'This BlockProt Reloaded is older than 1.4.7; only its menus are linked. Update it to 1.4.7 or later.'
+    update_failed: 'A claim lock update failed. Check the lock in game and read the error below.'
+    queue_broken: 'The pending lock queue could not be read. It was kept as %s and a new one starts empty.'
+    no_strangers: 'There are no locks of strangers in %s.'
+    name: 'Locks'
+    button: 'Locks (%s)'
+    button_tip: 'Locked blocks of this claim. Click one to open its lock menu.'
+    count_tip: 'Locked blocks: %s'
+    title: 'Locks of %s'
+    header: '%s: %s claim locks, %s member locks.'
+    row: '(%s, %s, %s) · %s'
+    row_tip: 'Open the BlockProt Reloaded lock menu of this block.'
+    empty: 'No locked blocks here yet. Place a chest and sneak right-click it to lock it.'
+    transferred: 'Locks moved to the new owner: %s done, %s waiting for their area to load.'
+    manage_denied: 'Only the lock owner or a claim member with Manage trust can change this lock.'
+    remove_strangers: 'Remove locks of strangers (%s)'
+    remove_strangers_tip: 'Unlocks the blocks locked by players who are not members of this claim.'
+    remove_strangers_confirm: 'Remove %s locks of players who are not members of %s? The blocks stay, unlocked.'
+    removed: 'Locks of strangers removed: %s done, %s waiting for their area to load.'
+    audit: '%s removed %s stranger locks in %s (%s); %s waiting.'
+    open_failed: 'That lock menu could not be opened. Check that the block is still locked and that you may use BlockProt Reloaded.'
+    unavailable: 'Claim locks need BlockProt Reloaded with the claim lock API, and block_locks.enabled on in the claim settings.'
+  greeting_message: 'Claim greeting'
+  farewell_message: 'Claim farewell'
+lock:
+  blockprot_linked: 'BlockProt Reloaded detected: advanced block protection linked.'
+  blockprot_active: BlockProt Reloaded is active. Sneak and right-click to manage
+    your lock.
+  blockprot_recommended: BlockProt Reloaded is recommended for full container locking.
+  blockprot_missing: BlockProt Reloaded is not installed; individual block locks are
+    unavailable.
+  blockprot_disabled: BlockProt Reloaded is installed but disabled. Enable it to manage
+    locks.
+  blockprot_use_commands: 'BlockProt uses commands on this server: type /bp help to protect and share your containers.'
+  blockprot_menus_disabled: 'BlockProt Reloaded menus are off. Set use_menus: true in plugins/BlockProtReloaded/config.yml.'
+log:
+  unavailable: Action logging is turned off. Enable the logging module to use it.
+  inspect_on: Inspector enabled. Click a block to view history.
+  inspect_off: Inspector disabled.
+  executed: Log command executed.
+  rollback_done: 'Rollback completed: %s changes reverted.'
+  menu:
+    title: Action Logging
+    header: Inspect block history and roll back griefing.
+    inspect: Inspect Tool
+    inspect_tip: Toggle click inspection on blocks
+    lookup: Lookup History
+    lookup_tip: Search recent block modifications
+    rollback: Rollback Changes
+    rollback_tip: Revert block changes in area
+  restore_done: 'Restore completed: %s changes reapplied.'
+  preview_ready: 'Previewing %s changes; only you can see them. Use /zg log apply to apply them or /zg log cancel to discard the preview.'
+  preview_none: 'There is no pending rollback preview.'
+  preview_cancelled: 'Preview discarded; the blocks you see are real again.'
+  purge_done: 'Purged %s log entries.'
+  menu_preview: 'Preview Rollback'
+  menu_preview_tip: 'Show what a rollback would change before applying it'
+  menu_preview_field: 'Filters, for example u:Steve t:1h r:10'
+  menu_restore: 'Preview Restore'
+  page_more: 'Page %s. Add p:%s to the same lookup for older results.'
+  page_last: 'Page %s, no older results.'
+  menu_restore_tip: 'Show what undoing a rollback would put back before applying it'
+  menu_apply: 'Apply Preview'
+  menu_apply_tip: 'Apply the rollback you are previewing'
+  menu_cancel: 'Discard Preview'
+  menu_cancel_tip: 'Show the real blocks again'
+  menu_purge: 'Purge Old Logs'
+  menu_purge_tip: 'Delete every log entry older than a time, for example t:30d'
+  menu_purge_field: 'Older than, for example t:30d'
+  menu_purge_confirm: 'Delete every log entry older than %s? This cannot be undone.'
+combat:
+  blocked: 'You cannot do that while in combat.'
+  tagged: In combat for %s seconds! Do not log out.
+  untagged: You are no longer in combat.
+  logout_penalty: Player %s logged out while in combat.
+  menu:
+    title: Combat & PvP
+    header: Personal PvP toggles and combat status.
+    toggle: PvP Mode
+    toggle_tip: Toggle personal player versus player combat
+    status: Combat Tag Status
+    status_tip: Check if currently tagged in combat
+    newbie_off: 'End newbie protection (%s min left)'
+    newbie_off_tip: Let other players fight you before the protection runs out
+pvp:
+  toggled_on: PvP enabled.
+  toggled_off: PvP disabled.
+  disabled: PvP is disabled here or for this target.
+  status: 'PvP status: %s'
+  cooldown: 'Wait %ss before toggling PvP again.'
+  newbie_target: 'That player is new and protected from PvP for now.'
+  newbie_self: 'You are protected as a new player for %s more minutes; use /zg pvp newbie off to fight now.'
+  newbie_left: 'Newbie PvP protection: %s minutes left. /zg pvp newbie off ends it.'
+  newbie_none: 'You have no newbie PvP protection.'
+  newbie_ended: 'Newbie PvP protection ended. You can fight and be attacked.'
+grave:
+  gone: 'That grave is gone: it was opened or it expired.'
+  compass_name: 'Grave compass'
+  compass_lore: 'Sneak and right-click to open the grave menu'
+  time_left: 'Disappears in %s min.'
+  time_unlimited: 'It never expires.'
+  never: 'never'
+  path_shown: 'A trail points to your grave for %s seconds.'
+  path_other_world: 'Your grave is in %s at %s, %s, %s. Go there to follow the trail.'
+  teleported: 'Teleported to your grave. Right-click it to recover your items.'
+  teleport_cooldown: 'Wait %s seconds before teleporting to a grave again.'
+  teleport_cost: 'You need %s experience levels to teleport to the grave.'
+  row: 'Grave %s, %s, %s'
+  row_tip: 'In %s. Time left, the way there and teleport'
+  created: Grave created at your death location.
+  restored: 'Grave recovered: items restored.'
+  not_owner: 'This grave belongs to %s.'
+  hologram: '%s''s grave'
+  compass_given: 'A recovery compass pointing to your grave (%x%, %y%, %z%) was added to your inventory.'
+  list: 'Your active graves:'
+  nearest: 'Nearest grave: %s at %s, %s, %s (%s blocks away)'
+  info: 'Grave settings: active=%s, expiration=%s, XP retained=%s%%, compass=%s, hologram=%s'
+  menu:
+    detail: 'Grave'
+    detail_info: 'Grave at %s, %s, %s in %s. %s'
+    path: 'Show the way'
+    path_tip: 'A particle trail points to the grave for %s seconds'
+    teleport: 'Teleport to the grave'
+    teleport_tip: 'Costs %s experience levels. Cooldown: %s seconds'
+    title: Graves & Recovery
+    header: Recover items and experience lost upon death.
+    active_count: 'Active graves: %s'
+    list: My Graves
+    list_tip: View active death locations
+    locate: Locate Nearest Grave
+    locate_tip: Get coordinates and direction to nearest grave
+    info: Recovery Info
+    info_tip: View XP retention and grave timer
+antixray:
+  unavailable: Anti-xray monitoring is turned off. Enable the antixray module to use it.
+  reports: Anti-xray suspicion reports.
+  menu:
+    title: Anti-Xray Monitor
+    header: Ore mining heuristics and suspicious rate alerts.
+    reports: Refresh Report
+    reports_tip: Reload the flagged players and ore statistics
+    alerts: Staff Alerts
+    alerts_tip: Real-time notifications for staff
+    threshold: Heuristic Threshold
+    threshold_tip: Current rate detection threshold
+    check: 'Check %s'
+    check_tip: Show the ore and stone counts of this player in the current window
+    reset: 'Reset %s'
+    reset_tip: Clear the statistics of this player, for example after a false alarm
+    reset_confirm: 'Clear the anti-xray statistics of %s?'
+  alert: '%s may be using X-ray: %s ore veins for %s stone blocks mined in the last %s minutes.'
+  report_header: 'Anti-xray report for the last %s minutes:'
+  report_line: '%s: %s veins, %s stone, score %s'
+  no_data: 'No mining data recorded for that player in the current window.'
+  report_empty: 'No mining data recorded in the current window yet.'
+  reset: 'Anti-xray statistics of %s cleared.'
+prank:
+  title: Prank Operations
+  title_target: 'Prank: %s'
+  select_target: Select a prank level to execute on %s.
+  select: Select a prank level to execute.
+  btn_level: Prank Level %s
+  btn_level_tip: Execute level %s prank
+  executed: Prank executed on %s (level %s).
+  usage: 'Usage: /zg prank <player> <level 1-5, 5.5 or 6>.'
+  invalid_level: Invalid prank level. Use 1-5, 5.5 or 6.
+  player_offline: That player is not online.
+  level1: 'The pranks you can do to me are small, and I also accept small gifts: builds
+    between 50 and 250 blocks. Don''t use annoying blocks, please: only flammable
+    materials (wood, wool...) or instantly minable ones (stone bricks, clay...). Pranks
+    go far from the area where I usually play. Just one small thing, a prank or a
+    gift, nothing more.'
+  level2: The pranks you can do to me are more elaborate, and I accept medium gifts.
+    I don't mind pranks being big or temporarily blocking my base. I don't mind what
+    block or entity you use, as long as it's not something annoying. Above all, if
+    you're going to prank me elaborately, make it creative!
+  level3: 'The pranks you can do to me are big and a bit more mischievous, and I also
+    accept big gifts. If you want, you can give it a light annoying touch: for example,
+    100 signs around my base, 100 banners, 100 entities or anything like that, besides
+    the main prank. No more than 100.'
+  level4: 'You can mess with me hard, up to 500 annoying elements. You can kill me,
+    but you have to give me back all my items. You can pull a giant prank with anything,
+    as long as you don''t make me lose materials (explosions, fire, lava) or fill
+    my base with obsidian. You can hide items from my base if you give me hints or
+    a role about where they are. You can give me a giant gift: even giving me your
+    whole base.'
+  level5: I want you to hurt me, I want to cry playing Minecraft. You can kill me
+    if you want and steal my items. You can kill my pets. I don't care about anything.
+    I won't blame you if you blow up my whole base. I'm yours, though you can also
+    give me any gift, like giving me your Minecraft account to play as your user.
+  level6: 'Highest level: if you have this you can do anything, only if someone else
+    has a level 6 (that is, the same level) or a level 5 with 1 wildcard.'
+blacklist:
+  unavailable: The block blacklist is turned off. Enable the blacklist module to use it.
+  active: Blacklist module is active.
+  menu:
+    title: Restricted Blocks
+    header: Prevent placement and usage of blacklisted items.
+    blocks: Denied Items
+    blocks_tip: View list of blacklisted block materials
+    notify: Admin Alerts
+    notify_tip: Notify staff when players attempt restricted actions
+    status: Blacklist Status
+    status_tip: Current protection module status
+  denied: 'You are not allowed to use %s on this server.'
+  alert: '%s tried to use the blacklisted %s at %s.'
+  list: 'Blacklisted materials: %s'
+  added: '%s added to the blacklist.'
+  removed: '%s removed from the blacklist.'
+  already: '%s is already on the blacklist.'
+  not_listed: '%s is not on the blacklist.'
+  invalid: '''%s'' is not a known material.'
+  menu_add_hand: 'Add item in hand'
+  menu_add_hand_tip: 'Blacklist the item you are holding'
+  menu_remove: 'Remove %s'
+  menu_add_name: 'Add by name'
+  menu_add_name_tip: 'Type a material name, for example TNT'
+  menu_add_name_field: 'Material name'
+  menu_remove_tip: 'Allow this material again'
+  menu_remove_confirm: 'Remove %s from the blacklist?'
+integrations:
+  console_summary: 'Ecosystem integrations: Nexus, BlockProt Reloaded, Floodgate, LuckPerms, PlaceholderAPI.'
+  status_line: '%s: %s'
+  menu:
+    title: Ecosystem Integrations
+    header: Status of connected plugins and ecosystem bridges.
+    connected: 'Connected services: %s'
+    nexus: Zelly's Nexus
+    nexus_tip: Open core nexus hub and network bridge
+    blockprot_tip: Advanced container and door protections
+    floodgate: Bedrock & Floodgate
+    floodgate_tip: Geyser form rendering for Bedrock players
+    perms: LuckPerms
+    perms_tip: Permission system integration
+    papi: PlaceholderAPI
+    papi_tip: Placeholder expansion support
+    blockprot_reloaded: BlockProt Reloaded
+
+modules:
+  title: Modules
+  header: 'Modules on: %s of %s'
+  group: '%s'
+  line: '  %s: %s - %s'
+  footer_admin: 'Turn a module on or off with /zg config enable <module> or /zg config disable <module>, or in the Configure button of this screen.'
+  footer_player: 'A module that is off is not available on this server. Ask an admin to turn it on.'
+  configure: Configure modules
+  configure_tip: Open the settings editor to turn modules on or off and change their options
+import:
+  usage: 'Usage: /zg import <griefprevention|worldguard>'
+  not_found: No GriefPrevention claim data found in %s.
+  regions_disabled: The regions module is off; turn it on before importing claims.
+  done: Imported %s claims; %s skipped because they overlap an existing region or their world is not loaded; %s admin claims, subdivisions or unreadable files ignored.
+  worldguard_missing: 'WorldGuard is not installed or not enabled, so there is nothing to import.'
+  worldguard_done: 'Imported %s WorldGuard regions; %s skipped because they overlap an existing region or their name is taken; %s global or unsupported regions ignored.'
+help:
+  usage:
+    menu: '/zg menu'
+    admin: '/zg admin'
+    about: '/zg about'
+    modules: '/zg modules'
+    reload: '/zg reload'
+    user: '/zg user'
+    blockprot: '/zg blockprot'
+    config: '/zg config [module]'
+    integrations: '/zg integrations'
+    debug: '/zg debug [run] [group]'
+    help: '/zg help [command]'
+    lang: '/zg lang [en|es|menu]'
+    prank: '/zg prank <player> <1-6>'
+    pvp: '/zg pvp [on|off|toggle|status|newbie|menu]'
+    stone: '/zg stone [info|list|buy|give|tier]'
+    graves: '/zg graves'
+    antixray: '/zg antixray [reports|check <player>|reset <player>|menu]'
+    blacklist: '/zg blacklist [list|add <material>|remove <material>|menu]'
+    import: '/zg import <griefprevention|worldguard>'
+    log: '/zg log <inspect|lookup|rollback|restore|apply|cancel|purge> [filters]'
+    region: '/zg region <here|info|list|create|delete|flag|tp|sethome|show> [name] [value]'
+    claim: '/zg claim [menu|wand|list|blocks|trust|untrust|members|rename|borders|locate|locks|flags|transfer|abandon] [claim]'
+    recommended: '/zg recommended [undo] <all|module> [force]'
+  example:
+    menu: '/zg menu'
+    admin: '/zg admin'
+    about: '/zg about'
+    modules: '/zg modules'
+    reload: '/zg reload'
+    user: '/zg user'
+    blockprot: '/zg blockprot'
+    config: '/zg config claims'
+    integrations: '/zg integrations'
+    debug: '/zg debug run persistence'
+    help: '/zg help claim'
+    lang: '/zg lang es'
+    prank: '/zg prank Steve 2'
+    pvp: '/zg pvp off'
+    stone: '/zg stone info'
+    graves: '/zg graves'
+    antixray: '/zg antixray check Steve'
+    blacklist: '/zg blacklist add TNT'
+    import: '/zg import griefprevention'
+    log: '/zg log lookup u:Steve t:2h'
+    region: '/zg region create spawn 30'
+    claim: '/zg claim trust Steve'
+    recommended: '/zg recommended claims'
+  usage_legend: '<value> is required, [value] is optional, a|b means pick one.'
+  example_label: 'Example: %s'
+  unknown_topic: 'No help for %s. Use /zg help to see every command.'
+  claim_howto_1: 'How to claim land:'
+  claim_howto_2: '1. Run /zg claim wand to get the golden shovel.'
+  claim_howto_3: '2. Right-click the first corner, then the opposite corner.'
+  claim_howto_4: '3. Shift+right-click, or run /zg claim confirm, to keep the previewed selection.'
+  claim_howto_5: '4. Manage it with /zg claim menu; add friends with /zg claim trust <player>.'
+  title: Zelly's Guard commands
+  hint: Click a command to type it. Open the menu with /zg menu.
+  claim_title: Claims
+  claim_hint: Select two corners with the claim wand (golden shovel); use /zg claim menu for everything else.
+  cmd:
+    menu: Open the main menu
+    admin: Open the admin menu
+    about: Version and credits
+    modules: Modules by group, on or off
+    reload: Reload the configuration
+    user: Open the main menu
+    reloaded_bridge: BlockProt Reloaded bridge
+    config: Edit the configuration
+    integrations: Check external integrations
+    debug: Run diagnostics
+    help: This list
+    lang: Change the language
+    prank: Prank a player
+    pvp: Toggle your PvP state
+    stone: Protection stones
+    graves: Find your graves
+    antixray: Anti-xray reports
+    blacklist: Blocked items
+    import: Import claims from other plugins
+    log: Look up and roll back actions
+    region: Create and manage regions
+    claim: Claim and protect land
+    recommended: Apply the recommended setup
+  claim_example:
+    locks: '/zg claim locks'
+    menu: '/zg claim menu'
+    wand: '/zg claim wand'
+    create: '/zg claim create'
+    confirm: '/zg claim confirm'
+    cancel: '/zg claim cancel'
+    select: '/zg claim select Home'
+    list: '/zg claim list'
+    rename: '/zg claim rename Home'
+    borders: '/zg claim borders Home'
+    locate: '/zg claim locate Home'
+    flags: '/zg claim flags'
+    flag: '/zg claim flag pvp deny'
+    members: '/zg claim members'
+    trust: '/zg claim trust Steve build'
+    untrust: '/zg claim untrust Steve'
+    greeting: '/zg claim greeting Welcome to my base!'
+    farewell: '/zg claim farewell See you soon!'
+    subdivide: '/zg claim subdivide'
+    blocks: '/zg claim blocks'
+    transfer: '/zg claim transfer Steve'
+    abandon: '/zg claim abandon Home'
+  claim:
+    locks: 'List the locked blocks of a claim and open their lock menus; add open <x> <y> <z> to open one, or strangers to remove the locks of non-members'
+    cancel: 'Cancel the wand selection (or Shift+left-click)'
+    rename: 'Rename a claim: /zg claim rename <name|reset>'
+    borders: 'Show the borders of a claim: /zg claim borders [claim]'
+    locate: 'Find a claim with a beam: /zg claim locate [claim]'
+    flags: 'Open the permissions of a claim: /zg claim flags [claim]'
+    greeting: 'Set the greeting: /zg claim greeting <text|on|off>'
+    farewell: 'Set the farewell: /zg claim farewell <text|on|off>'
+    transfer: 'Give a claim to another player: /zg claim transfer <player>'
+    menu: Open the claim menu (choose a claim if you are not in one)
+    wand: Get the claim wand
+    create: 'Get the wand and see how to claim land'
+    abandon: Give up a claim
+    trust: Give a player access to your claim
+    untrust: Remove a player from your claim
+    members: See who can use your claim
+    subdivide: Split a part of your claim
+    flag: Change a claim flag
+    list: List your claims
+    blocks: See your claim blocks
+    help: This list
+    select: 'Choose which claim the other commands act on'
+    confirm: 'Confirm the previewed wand selection'
+menu:
+  worlds:
+    title: 'Worlds'
+    header_on: 'Worlds is enabled. Click a world to choose its profile and switch its rules.'
+    header_off: 'Worlds is disabled: no profile applies. You can still prepare and assign profiles.'
+    toggle: 'Module: %s'
+    toggle_tip: 'Turn world profiles on or off at once'
+    reload: 'Reload Profiles'
+    reload_tip: 'Read modules/worlds/config.yml again'
+    profiles: 'Profiles (%s)'
+    profiles_tip: 'List, create, edit and delete profiles'
+    profiles_header: 'Click a profile to edit it. Red profiles are disabled.'
+    create: 'New Profile'
+    create_tip: 'Create a profile with default rules'
+    new_id: 'Profile name (letters, numbers, _ or -)'
+    rename: 'Rename Profile'
+    rename_tip: 'Change its name; item transfer lists follow'
+    delete: 'Delete Profile'
+    delete_tip: 'Remove this profile and its rules'
+    delete_confirm: 'Delete the profile %s? Its world loses these rules. This cannot be undone.'
+    world_row: '%s: %s'
+    world_tip: 'Choose the profile and switch its rules'
+    profile_tip: 'Edit every rule of this profile'
+    profile_header: 'Profile %s. Click a value to change it.'
+    assign: 'Assign Profile'
+    assign_tip: 'Choose which profile applies to this world'
+    edit: 'Edit %s'
+    none: 'none'
+  delivery:
+    title: 'Message Delivery'
+    tip: 'Chat, action bar, title or hidden, per kind and per message'
+    intro: 'Choose where players read each message. Click a button to change its channel.'
+    all_chat: 'All To Chat'
+    all_chat_tip: 'Send every kind to chat and remove single message choices'
+    recommended: 'Recommended'
+    recommended_tip: 'Short notices in the action bar, the rest in chat'
+    reset: 'Reset Message Choices'
+    reset_tip: 'Every message follows its kind again'
+    confirm: 'This changes many settings at once. Continue?'
+    per_message: 'Per Message'
+    per_message_tip: 'Choose the channel of one message'
+    group_tip: '%s messages'
+    from_kind: '(kind)'
+    from_override: '(own)'
+    message_tip: "%s\nMessage: %s\nKind: %s\nClick: chat, action bar, title, hidden, then follow the kind"
+    page: 'Page %s of %s'
+    throttle: 'Repeat Limit'
+    throttle_tip: 'Milliseconds before the same action bar or title notice shows again. 0 = no limit.'
+    fade_in: 'Title Fade In'
+    stay: 'Title Stay'
+    fade_out: 'Title Fade Out'
+    ticks_tip: 'Time in ticks (20 ticks = 1 second).'
+delivery:
+  kind:
+    denied:
+      name: 'Denied actions'
+      desc: 'Blocked actions, such as building in a claim, entering it or no permission.'
+    notice:
+      name: 'Short notices'
+      desc: 'Notices that happen by themselves, such as claim greetings or the combat tag.'
+    cooldown:
+      name: 'Waits and cooldowns'
+      desc: 'Cooldowns and waits, such as grave teleport or PvP toggle.'
+    result:
+      name: 'Results'
+      desc: 'Confirmations of something you did, such as claim created.'
+    error:
+      name: 'Errors'
+      desc: 'Mistakes and failures, such as player not found.'
+    info:
+      name: 'Help and lists'
+      desc: 'Help, usage lines, lists and status. Long texts always stay in chat.'
+  channel:
+    chat: 'chat'
+    actionbar: 'action bar'
+    title: 'title'
+    none: 'hidden'
+  value: '%s: %s'
+  all_chat: 'Every message goes to chat now.'
+  recommended: 'Recommended delivery restored. Single message choices were kept.'
+  reset: 'Single message choices removed; every message follows its kind.'
+  confirm: 'This changes many settings. Repeat to confirm: %s'
+  unknown: 'Unknown kind or message ''%s''. Press Tab to see them.'
+  not_a_number: '''%s'' is not a number. Type digits only.'
+  usage: 'Use /zg messages delivery [kind|message] [chat|actionbar|title|none|default], all-chat -y, recommended, reset -y, throttle <ms> or title <fade_in|stay|fade_out> <ticks>.'
+  group:
+    update: "Updates"
+    config_cli: 'Console control'
+    data: 'Player data'
+    network: 'Outgoing connections'
+    mydata: 'My data'
+    dialog: 'Menus'
+    worlds: 'Worlds'
+    antixray: 'Anti-Xray'
+    blacklist: 'Blacklist'
+    boot: 'Version'
+    modules: 'Modules overview'
+    claim: 'Claims'
+    cmd: 'Commands'
+    combat: 'Combat'
+    debug: 'Diagnostics'
+    delivery: 'Message delivery'
+    grave: 'Graves'
+    help: 'Help'
+    hub: 'Menus'
+    integrations: 'Integrations'
+    lang: 'Languages'
+    link: 'Plugin links'
+    lock: 'BlockProt Reloaded'
+    log: 'Logging'
+    prank: 'Pranks'
+    pvp: 'PvP'
+    region: 'Regions'
+    stone: 'Protection stones'
+worlds:
+  usage: 'Usage: /zg worlds [list|enable|disable|reload] | info|delete <profile> | create <profile> [world] | rename <profile> <new> | set <profile> <key> <value> | <world> profile <profile|none> | <world> flag <key> <value>'
+  module_on: 'Worlds is enabled.'
+  module_off: 'Worlds is disabled. Use /zg worlds enable to apply the profiles.'
+  reload_done: 'Reloaded %s world profiles.'
+  created: 'Created the profile %s. Open /zg worlds to edit it.'
+  rename_done: 'Renamed the profile %s to %s.'
+  deleted: 'Deleted the profile %s.'
+  delete_hint: 'Run %s to delete this profile.'
+  saved: 'Saved the profile %s (%s).'
+  assign_done: 'The profile %s now applies to %s.'
+  unassign_done: 'No profile applies to %s now.'
+  unknown_world: 'There is no loaded world called %s. Loaded worlds: %s'
+  no_profile: '%s has no profile. Assign one with /zg worlds <world> profile <profile>.'
+  unknown_key: 'There is no profile key called %s. Press Tab to list them.'
+  invalid_value: '%s is not a valid value for %s.'
+  unknown_profile: 'There is no profile called %s. Use /zg worlds list.'
+  invalid_id: 'Profile names use 1-32 letters, numbers, _ or -.'
+  exists: 'A profile with that name already exists. Choose another one.'
+  failed: 'The worlds file could not be saved. Check modules/worlds/config.yml for errors.'
+  empty: 'There are no world profiles yet. Create one with /zg worlds create <name>.'
+  row: '%s: world %s, %s'
+  info_header: 'Profile %s:'
+  info_row: '%s: %s'
+  locks_blocked: 'Block locks are turned off in this world.'
+  locks_limit: 'You reached the limit of %1$s block locks in this world. Unlock a block first.'
+  pranks_blocked: 'Pranks are turned off in the world that player is in.'
+  field:
+    enabled: 'Profile active'
+    enabled_tip: 'Off keeps the profile saved but applies none of it.'
+    world: 'World'
+    world_tip: 'World this profile applies to. Other profiles lose that world. Type - for none.'
+    alias: 'Display name'
+    alias_tip: 'Second name this profile answers to in commands and other plugins.'
+    pvp: 'PvP'
+    pvp_tip: 'Off blocks damage between players here. Applies while the PvP module is on.'
+    claims_enabled: 'Claims'
+    claims_enabled_tip: 'Off stops players from creating claims here.'
+    max_claims: 'Claims per player'
+    max_claims_tip: 'Unit: claims. 0 means no limit. If the global limit was changed, the lower one applies.'
+    max_claim_size: 'Largest claim side'
+    max_claim_size_tip: 'Unit: blocks. 0 means no limit. If the global limit was changed, the lower one applies.'
+    keep_inventory: 'Keep inventory'
+    keep_inventory_tip: 'Players keep items and experience on death here and get no grave. Applies while Graves is on.'
+    allow_pranks: 'Pranks'
+    allow_pranks_tip: 'Off blocks pranks on players in this world, from Guard and from Zelly''s Nexus.'
+    explosions: 'Explosions'
+    explosions_tip: 'Off stops every explosion from destroying blocks, paintings and item frames here. They still hurt.'
+    mob_spawning: 'Natural mob spawning'
+    mob_spawning_tip: 'Off stops mobs from appearing on their own here. Spawners, eggs, breeding and commands still work.'
+    difficulty: 'Difficulty'
+    difficulty_tip: 'Click to cycle. Guard sets it when the world loads or the profile changes. - leaves the world as it is.'
+    game_mode: 'Game mode'
+    game_mode_tip: 'Click to cycle. Set on join and on entering the world, except for players with zguard.bypass. - changes nothing.'
+    respawn_world: 'Respawn world'
+    respawn_world_tip: 'World name. Players who die here without a bed or anchor respawn there. Type - for the normal rules.'
+    spawn_x: 'Respawn X'
+    spawn_x_tip: 'Unit: blocks. Respawn point after death, in the respawn world or here. Needs X, Y and Z. - clears it.'
+    spawn_y: 'Respawn Y'
+    spawn_y_tip: 'Unit: blocks. Respawn point after death, in the respawn world or here. Needs X, Y and Z. - clears it.'
+    spawn_z: 'Respawn Z'
+    spawn_z_tip: 'Unit: blocks. Respawn point after death, in the respawn world or here. Needs X, Y and Z. - clears it.'
+    spawn_yaw: 'Respawn yaw'
+    spawn_yaw_tip: 'Unit: degrees, -180 to 180. Direction faced after respawning at that point. - means 0.'
+    spawn_pitch: 'Respawn pitch'
+    spawn_pitch_tip: 'Unit: degrees, -90 to 90. Look angle after respawning at that point. - means 0.'
+    border_size: 'World border size'
+    border_size_tip: 'Unit: blocks, width of the square. Guard sets the border of this world. - leaves the border as it is.'
+    border_center_x: 'Border centre X'
+    border_center_x_tip: 'Unit: blocks. Used when a border size is set. - means 0.'
+    border_center_z: 'Border centre Z'
+    border_center_z_tip: 'Unit: blocks. Used when a border size is set. - means 0.'
+    blockprot_enabled: 'Block locks'
+    blockprot_enabled_tip: 'Off stops players from locking blocks here. Needs BlockProt Reloaded and the Regions module.'
+    max_locks: 'Block locks per player'
+    max_locks_tip: 'Unit: locks in this world. 0 means no limit. Needs BlockProt Reloaded and the Regions module.'
+console:
+  antixray_read_failed: 'Could not read the anti-xray statistics: %s'
+  antixray_save_failed: 'Could not save the anti-xray statistics: %s'
+  antixray_unknown_ore: 'Unknown ore in %s (tracked_ores): %s'
+  boot_contribution_ignored: 'Boot contribution of %s ignored: it is not a map.'
+  markers_enabled: 'Claim markers enabled for %s.'
+  markers_unavailable: 'Claim markers for %s are unavailable: %s'
+  markers_update_failed: 'Could not update the claim markers: %s'
+  recommended_applied: 'Applied the recommended global configuration.'
+  recommended_module: 'Enabled the recommended module %s.'
+  recommended_restored: 'Restored the global configuration saved before the recommended setup.'
+  recommended_module_restored: 'Restored the module %s to the state saved before the recommended setup.'
+  recommended_start_failed: 'The recommended setup could not be applied on start.'
+  recommended_defaults_failed: 'Could not write the default settings of %s: %s'
+  save_failed: 'Could not save %s: %s'
+  dialog_api_missing: 'The Paper Dialog API is not available on this server; dialogs are unavailable.'
+  nexus_link_failed: 'Could not link the Nexus plugin: %s'
+  grave_corrupt: 'Skipping a corrupt grave entry: %s'
+  layout_migration_failed: 'Data folder layout migration failed: %s'
+  folders_grouped: 'Grouped the module folders and data files; backup in %s'
+  legacy_moved: 'Moved legacy files into data/; backup in %s'
+  reloaded: 'Reloaded in %s ms'
+  auto_reload: 'Guard configuration reloaded automatically from disk changes.'
+  commands_redacted: 'Redacted %s stored command log entries.'
+  recommended_on_start: 'apply_recommended_on_start is true; applying the recommended setup.'

@@ -1,0 +1,73 @@
+# Copyright (c) 2026 Zar
+#
+# This file is part of Zelly's Guard <https://github.com/Zaynr-Ecosystem/Zelly-s-Guard>.
+#
+# Zelly's Guard is free software: you can redistribute it and/or modify it
+# under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version. It is distributed WITHOUT ANY
+# WARRANTY. See the LICENSE file at the root of this repository.
+
+config-version: 2
+enabled: true
+
+worlds:
+  pvp:
+    enabled: true
+    world: "world_pvp"
+    alias: "PvP"
+    pvp: true
+    claims:
+      enabled: true
+      max-claims: 4
+      max-size: 64
+    keep-inventory: false
+    allow-pranks: true
+    explosions: true
+    mob-spawning: true
+    difficulty: ""
+    game-mode: ""
+    respawn-world: ""
+    spawn:
+      x: ""
+      y: ""
+      z: ""
+      yaw: 0
+      pitch: 0
+    border:
+      size: ""
+      center-x: 0
+      center-z: 0
+    blockprot-reloaded:
+      enabled: true
+      max-locks: 0
+
+  peaceful:
+    enabled: true
+    world: "world_peaceful"
+    alias: "Peaceful"
+    pvp: false
+    claims:
+      enabled: true
+      max-claims: 8
+      max-size: 64
+    keep-inventory: true
+    allow-pranks: false
+    explosions: true
+    mob-spawning: true
+    difficulty: ""
+    game-mode: ""
+    respawn-world: ""
+    spawn:
+      x: ""
+      y: ""
+      z: ""
+      yaw: 0
+      pitch: 0
+    border:
+      size: ""
+      center-x: 0
+      center-z: 0
+    blockprot-reloaded:
+      enabled: true
+      max-locks: 0

@@ -1,0 +1,41 @@
+# Copyright (c) 2026 Zar
+#
+# This file is part of Zelly's Guard <https://github.com/Zaynr-Ecosystem/Zelly-s-Guard>.
+#
+# Zelly's Guard is free software: you can redistribute it and/or modify it
+# under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version. It is distributed WITHOUT ANY
+# WARRANTY. See the LICENSE file at the root of this repository.
+
+# Regions and land claims settings
+# Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+enabled: true
+
+# Maximum number of regions/claims a player can create
+# Type: integer. Default: 3. Allowed values: 1-1000. Recommended: 3.
+max_per_player: 3
+
+# Minimum dimensions in blocks (X and Z) for a claim
+# Type: integer. Default: 4. Allowed values: 1-100. Recommended: 4.
+min_size: 4
+
+# Maximum dimensions in blocks (X and Z) for a claim
+# Type: integer. Default: 500. Allowed values: 10-100000. Recommended: 500.
+max_size: 500
+
+# Automatically expand claims vertically from bedrock to sky limit
+# Type: boolean. Default: true. Allowed values: true, false. Recommended: true.
+default_auto_expand_vertical: true
+
+# Display title and subtitle upon entering or leaving a protected region
+# Type: boolean. Default: false. Allowed values: true, false. Recommended: false.
+entry_titles: false
+
+# Seconds the boundary visualization particles remain visible
+# Type: integer. Default: 15. Allowed values: 1-120. Recommended: 15.
+visualizer_duration_seconds: 15
+
+# Particle type used to display region borders (e.g. FLAME, GLOW, HAPPY_VILLAGER)
+# Type: text, any Bukkit particle name. Default: "FLAME". Allowed values: any loaded particle name. Recommended: "FLAME".
+visualizer_particle: "FLAME"
